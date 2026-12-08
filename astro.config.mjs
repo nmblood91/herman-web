@@ -7,9 +7,10 @@ import { loadEnv } from 'vite';
 
 const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
 
-// The domain is still pending. Set SITE_URL in .env (or the deploy secrets)
-// once it is known; canonical URLs and the sitemap-style links use it.
-const site = env.SITE_URL || process.env.SITE_URL || 'https://example.com';
+// The domain is hermantherobot.com. SITE_URL in .env (or the deploy secrets)
+// overrides it, e.g. for a staging copy; canonical URLs and the sitemap-style
+// links use it.
+const site = env.SITE_URL || process.env.SITE_URL || 'https://hermantherobot.com';
 
 export default defineConfig({
   site,

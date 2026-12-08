@@ -3,9 +3,8 @@ import Base from '../layouts/Base.astro';
 import ShelfArt from '../components/ShelfArt.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { getProducts } from '../lib/shopify';
-import { site } from '../data/site';
 
-const products = await getProducts();
+const products = (await getProducts()).filter((p) => !p.addOn);
 
 const how = [
   {
@@ -26,11 +25,11 @@ const how = [
 <Base>
   <section class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
     <div>
-      <p class="text-sm font-bold uppercase tracking-widest text-leaf-600">Smart planter shelf</p>
-      <h1 class="mt-3 text-5xl font-bold leading-tight text-leaf-900 md:text-6xl">{site.tagline}</h1>
+      <p class="text-sm font-bold uppercase tracking-widest text-leaf-600">The gardening robot</p>
+      <h1 class="mt-3 text-5xl font-bold leading-tight text-leaf-900 md:text-6xl">Meet Herman. He waters your plants.</h1>
       <p class="mt-5 text-lg text-soil-700">
-        Herman fits an IKEA VITTSJÖ shelf with a moving watering arm, soil sensors and grow lights. Four plants get
-        exactly the water they need, while you're home or away.
+        A little robot rides along your IKEA VITTSJÖ shelf, checks the soil in each pot, and waters the ones that are
+        dry. Four plants get exactly the water they need, whether you're home or away.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a class="btn btn-primary" href="/shop/">Choose your kit</a>
@@ -75,6 +74,7 @@ const how = [
     <h2 class="text-3xl font-bold text-leaf-900">Two ways to build it</h2>
     <p class="mt-2 max-w-2xl text-soil-700">
       Both kits fit the same IKEA VITTSJÖ shelf, which you buy yourself. Choose how much of the making you want to do.
+      No 3D printer? Add <a href="/shop/printed-parts/">Printed Parts</a> to the Maker Kit.
     </p>
     <div class="mt-8 grid gap-6 md:grid-cols-2">
       {products.map((p) => <ProductCard product={p} />)}

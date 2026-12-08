@@ -184,7 +184,7 @@ The site is static files plus a few small PHP files for the owner sign-in. Every
 2. In GitHub, go to **Settings → Secrets and variables → Actions** and add:
    - `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD`;
    - `FTP_REMOTE_DIR` (usually `public_html`);
-   - `SITE_URL` (`https://your-domain`);
+   - `SITE_URL` (`https://hermantherobot.com`);
    - `PUBLIC_SUPPORT_EMAIL` (your Hostinger mailbox);
    - the two Shopify values.
 3. Push to `main`.

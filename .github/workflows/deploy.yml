@@ -9,7 +9,7 @@ name: Deploy to Hostinger
 #   FTP_REMOTE_DIR                     usually public_html
 #   FTP_VERIFY_CERT (optional)         set to "no" only if the upload fails on a
 #                                      certificate name mismatch for FTP_HOST
-#   SITE_URL                           https://your-domain
+#   SITE_URL                           https://hermantherobot.com
 #   PUBLIC_SHOPIFY_DOMAIN, PUBLIC_SHOPIFY_STOREFRONT_TOKEN, PUBLIC_SUPPORT_EMAIL
 #   CUSTOMER_ACCOUNT_CLIENT_ID, CUSTOMER_ACCOUNT_CLIENT_SECRET   owner sign-in
 #   KIT_PREWIRED_PRODUCTS, KIT_DIY_PRODUCTS, GUIDE_COOKIE_SECRET
