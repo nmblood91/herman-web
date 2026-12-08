@@ -52,25 +52,23 @@ try {
 $customer = $result['data']['customer'] ?? null;
 if (!$customer) locked_page($return, 'error');
 
-$ids = $c['product_ids'] ?? [];
-$titles = array_map('mb_strtolower', $c['product_titles'] ?? []);
-$owner = false;
+// Which kits does this customer own? Each kit is matched by Shopify product
+// id (gid://shopify/Product/…) or by exact product title.
+$kits = [];
 foreach ($customer['orders']['nodes'] ?? [] as $order) {
     if (!empty($order['cancelledAt'])) continue;
     if (in_array($order['financialStatus'] ?? '', ['REFUNDED', 'VOIDED'], true)) continue;
     foreach ($order['lineItems']['nodes'] ?? [] as $item) {
-        if (in_array($item['productId'] ?? '', $ids, true)
-            || in_array(mb_strtolower((string) ($item['title'] ?? '')), $titles, true)) {
-            $owner = true;
-            break 2;
-        }
+        $kit = kit_for_item((string) ($item['productId'] ?? ''), (string) ($item['title'] ?? ''));
+        if ($kit !== null) $kits[$kit] = true;
     }
 }
 
-if (!$owner) locked_page($return, 'no-order');
+if (!$kits) locked_page($return, 'no-order');
 
 set_cookie(MEMBER_COOKIE, sign([
     'cid' => hash('sha256', (string) $customer['id']), // not the id itself; nothing to identify them by
+    'kits' => array_keys($kits),
     'exp' => time() + MEMBER_DAYS * 86400,
 ]), time() + MEMBER_DAYS * 86400);
 redirect($return);

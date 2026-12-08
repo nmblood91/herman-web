@@ -6,7 +6,7 @@
 // It also writes dist/_private/config.php for the gate from environment
 // variables (GitHub secrets in the deploy workflow).
 
-import { readdirSync, statSync, mkdirSync, renameSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync, mkdirSync, renameSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dist = process.env.DIST_DIR ?? 'dist';
@@ -43,10 +43,17 @@ const config = {
   client_id: env.CUSTOMER_ACCOUNT_CLIENT_ID ?? '',
   client_secret: env.CUSTOMER_ACCOUNT_CLIENT_SECRET ?? '',
   site_url: env.SITE_URL ?? '',
-  // Either Shopify product ids (gid://shopify/Product/123) or exact product
-  // titles. An order containing any of them unlocks the guide.
-  product_ids: list(env.GUIDE_PRODUCT_IDS),
-  product_titles: list(env.GUIDE_PRODUCT_TITLES),
+  // The Shopify products that make up each kit: product ids
+  // (gid://shopify/Product/123) or exact product titles. Owning any kit opens
+  // the guide; downloads are per kit.
+  kits: {
+    prewired: list(env.KIT_PREWIRED_PRODUCTS),
+    diy: list(env.KIT_DIY_PRODUCTS),
+  },
+  // id => { file, kits }, from src/data/downloads.json.
+  downloads: Object.fromEntries(
+    JSON.parse(readFileSync('src/data/downloads.json', 'utf8')).downloads.map((d) => [d.id, { file: d.file, kits: d.kits }]),
+  ),
 };
 if (env.GUIDE_COOKIE_SECRET) config.cookie_secret = env.GUIDE_COOKIE_SECRET;
 if (env.GUIDE_TEST_ENDPOINTS) config.endpoints = JSON.parse(env.GUIDE_TEST_ENDPOINTS); // test harness only
@@ -66,5 +73,5 @@ writeFileSync(
 writeFileSync(join(dist, '_private', '.htaccess'), deny);
 
 const ready = config.shop_domain && config.client_id && config.client_secret && config.site_url &&
-  (config.product_ids.length || config.product_titles.length);
+  Object.values(config.kits).some((k) => k.length);
 console.log(`lock-guide: locked ${moved} step pages; sign-in ${ready ? 'configured' : 'NOT configured (steps will show the locked page)'}`);

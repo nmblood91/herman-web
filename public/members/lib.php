@@ -25,7 +25,24 @@ function gate_configured(): bool
 {
     $c = herman_config();
     return !empty($c['shop_domain']) && !empty($c['client_id']) && !empty($c['client_secret'])
-        && !empty($c['site_url']) && (!empty($c['product_ids']) || !empty($c['product_titles']));
+        && !empty($c['site_url']) && !empty(array_filter($c['kits'] ?? []));
+}
+
+// The kit (e.g. "diy", "prewired") a purchased line item belongs to, or null.
+function kit_for_item(string $productId, string $title): ?string
+{
+    $title = mb_strtolower(trim($title));
+    foreach (herman_config()['kits'] ?? [] as $kit => $products) {
+        foreach ($products as $p) {
+            if (str_starts_with($p, 'gid://') ? $p === $productId : mb_strtolower($p) === $title) return $kit;
+        }
+    }
+    return null;
+}
+
+function member_kits(): array
+{
+    return current_member()['kits'] ?? [];
 }
 
 function cookie_secret(): string

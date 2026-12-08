@@ -12,8 +12,10 @@ RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Locked guide steps and the gate's config are never served directly.
-RewriteRule ^(_members|_private)(/|$) - [F,L]
+# Locked guide steps, paid files and the gate's config are never served
+# directly: steps go through members/gate.php, files through
+# members/download.php.
+RewriteRule ^(_members|_private|_files)(/|$) - [F,L]
 
 # Guide steps go through the sign-in gate. The track overviews
 # (/guide/<track>/) and /guide/locked/ are ordinary public pages.

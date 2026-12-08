@@ -1,0 +1,21 @@
+{
+  "_note": "Paid downloads. 'file' is the file name in /_files/ on the server (upload it there with Hostinger's File Manager or FTP). 'kits' says who gets it: diy = Print-It-Yourself, prewired = Pre-Wired Kit. Both the downloads page and the PHP that hands out the files read this list.",
+  "downloads": [
+    {
+      "id": "print-files",
+      "title": "Print files",
+      "description": "Every printed part, ready to slice, with the print list (quantities and settings for each part).",
+      "file": "herman-print-files.zip",
+      "version": "1.0",
+      "kits": ["diy"]
+    },
+    {
+      "id": "pico-firmware",
+      "title": "Motion board firmware",
+      "description": "firmware.uf2 for the BTT SKR Pico. Copy it to the board as shown in the Flash the motion board step.",
+      "file": "firmware.uf2",
+      "version": "1.0",
+      "kits": ["diy"]
+    }
+  ]
+}

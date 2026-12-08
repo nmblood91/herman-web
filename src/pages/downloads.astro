@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import DownloadsList from '../components/DownloadsList';
+import data from '../data/downloads.json';
+
+const downloads = data.downloads.map(({ id, title, description, version, kits }) => ({ id, title, description, version, kits }));
+---
+
+<Base title="Your downloads" noindex>
+  <div class="mx-auto max-w-3xl px-4 py-10">
+    <h1 class="text-4xl font-bold text-leaf-900">Your downloads</h1>
+    <p class="mt-3 text-lg text-soil-700">
+      Files that came with your kit. Come back any time: new versions show up here, and you can download them again as often as you need.
+    </p>
+    <div class="mt-8">
+      <DownloadsList client:only="react" downloads={downloads} />
+    </div>
+    <p class="mt-10 text-sm text-soil-500">
+      Print files are for your own use: see the <a href="/legal/terms/">terms of sale</a>. Trouble downloading? <a href="/support/">Contact support</a>.
+    </p>
+  </div>
+</Base>

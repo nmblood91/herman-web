@@ -80,7 +80,7 @@ The viewer's code (Google's `model-viewer`) only loads on pages that have a mode
    - `print-it-yourself`
 
    The handles are how the site matches Shopify products to the copy in `fixtures/products.json`. Price, stock and the main image come from Shopify. The lists of what's included come from the fixture.
-3. Install Shopify's free **Digital Downloads** app and attach the print files to `print-it-yourself`.
+3. The print files are **not** delivered by Shopify. They live on your server behind the owner sign-in; see *Paid downloads*.
 4. Turn on **customer accounts**: *Settings → Customer accounts*. The site's Account link goes to `https://<store>.myshopify.com/account`.
 5. Fill in the **refund policy** and **privacy policy** in *Settings → Policies*. Shopify won't take orders without them. The drafts in `src/pages/legal/` are a starting point.
 6. Put `PUBLIC_SHOPIFY_DOMAIN` and `PUBLIC_SHOPIFY_STOREFRONT_TOKEN` in `.env` for local builds, and in the GitHub secrets for deploys.
@@ -121,7 +121,7 @@ The guide's front page and each track's step list are public, so shoppers can se
 3. Find each kit's product ID. It's the number at the end of the product's admin URL (`…/products/1234567890`), and the full ID is `gid://shopify/Product/1234567890`.
 4. Add these GitHub secrets:
    - `CUSTOMER_ACCOUNT_CLIENT_ID`, `CUSTOMER_ACCOUNT_CLIENT_SECRET`;
-   - `GUIDE_PRODUCT_IDS`: both kits, comma-separated;
+   - `KIT_PREWIRED_PRODUCTS` and `KIT_DIY_PRODUCTS`: each kit's product IDs (or exact titles), comma-separated;
    - `GUIDE_COOKIE_SECRET`: a long random string. Changing it later signs everyone out.
 5. Deploy. Then sign in with an account that has a real test order, and with one that has no order.
 
@@ -132,6 +132,28 @@ The guide's front page and each track's step list are public, so shoppers can se
 - **Photos.** Step photos are files in `/_astro/` with hashed names. They're hard to find without the page, but not locked.
 - **Videos.** Unlisted YouTube videos can be watched by anyone who has the link. If that matters, use Vimeo with domain-restricted embeds.
 - **Copying.** An owner can copy what they can read. The gate stops casual access, not a determined buyer.
+
+## Paid downloads
+
+The `/downloads/` page, also linked from **Account**, gives signed-in owners the files that came with their kit.
+
+- **The list** is `src/data/downloads.json`. Each entry has:
+  - an id, a title and a description;
+  - a version;
+  - the file name;
+  - the kits that get it: `diy` for Print-It-Yourself, `prewired` for the Pre-Wired Kit.
+
+  The downloads page and the PHP that hands out the files both read it.
+- **The files** go in `public_html/_files/` on Hostinger. Upload them through hPanel's File Manager or over FTP. They don't go in git. Apache refuses to serve that folder directly, and the deploy never touches it.
+- **Handing out a file:** `/members/download.php?id=<id>` checks the owner cookie and the kit, then streams the file. A guest is sent to sign in. A customer whose kit doesn't include the file gets a polite note instead. If a listed file isn't on the server, the customer sees "not available right now", and a `[herman-guide]` line goes to the PHP error log.
+- **Releasing a new version:**
+  1. Upload the file to `_files/`.
+  2. Bump `version` in `downloads.json`, and `file` too if the name changed.
+  3. Push.
+
+  Owners just download again.
+
+Like the guide, this stops casual sharing of the links. It can't stop an owner from passing on a file they've downloaded. The print-file license in the terms covers that.
 
 ## Hosting on Hostinger
 
@@ -146,7 +168,7 @@ The site is static files plus a few small PHP files for the owner sign-in. Every
    - the two Shopify values.
 3. Push to `main`.
 
-Until `FTP_HOST` is set, the deploy workflow only builds and doesn't upload. The upload mirrors `dist/` exactly, so files in `public_html` that aren't part of the site get deleted. Keep other things out of that folder.
+Until `FTP_HOST` is set, the deploy workflow only builds and doesn't upload. The upload mirrors `dist/` exactly, so files in `public_html` that aren't part of the site get deleted. Two folders are exempt: `.well-known/` and `_files/`, where the paid downloads live. Keep everything else out of `public_html`.
 
 ## Before launch
 

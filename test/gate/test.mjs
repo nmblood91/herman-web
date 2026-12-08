@@ -7,7 +7,7 @@
 // never touches dist/ itself.
 
 import { execFileSync } from 'node:child_process';
-import { chmodSync, cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { chmodSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -17,6 +17,7 @@ const BASE = `http://localhost:${PORT}`;
 const NAME = 'herman-gate-test';
 const here = resolve('test/gate');
 const site = mkdtempSync(join(tmpdir(), 'herman-gate-'));
+const PRINT_FILES = 'PK-not-really-a-zip-' + 'x'.repeat(5000);
 
 const sh = (cmd, args, opts = {}) => execFileSync(cmd, args, { stdio: 'pipe', encoding: 'utf8', ...opts });
 
@@ -55,6 +56,9 @@ async function main() {
   cpSync('dist', site, { recursive: true });
   cpSync(join(here, 'mock'), join(site, 'mock'), { recursive: true });
   chmodSync(site, 0o755); // mkdtemp makes it 0700, which Apache in the container can't read
+  // One paid file present (print files); the firmware is left missing on purpose.
+  mkdirSync(join(site, '_files'));
+  writeFileSync(join(site, '_files', 'herman-print-files.zip'), PRINT_FILES);
   sh('node', ['scripts/lock-guide.mjs'], {
     env: {
       ...process.env,
@@ -63,8 +67,9 @@ async function main() {
       CUSTOMER_ACCOUNT_CLIENT_ID: 'test-client',
       CUSTOMER_ACCOUNT_CLIENT_SECRET: 'test-secret',
       SITE_URL: BASE,
-      GUIDE_PRODUCT_IDS: 'gid://shopify/Product/111',
-      GUIDE_PRODUCT_TITLES: 'Herman Pre-Wired Kit',
+      // The mock's product 111 is the DIY kit; the pre-wired kit is matched by title.
+      KIT_DIY_PRODUCTS: 'gid://shopify/Product/111',
+      KIT_PREWIRED_PRODUCTS: 'Herman Pre-Wired Kit',
       GUIDE_TEST_ENDPOINTS: JSON.stringify({
         authorize: `${BASE}/mock/authorize.php`, // the browser goes here
         token: 'http://localhost/mock/token.php', // the gate calls these from inside the container
@@ -153,6 +158,29 @@ async function main() {
   r = await evil.get('/members/login.php?return=//evil.example/');
   r = await evil.get(r.location, { follow: true });
   check('off-site return falls back to /guide/', r.status === 200 && r.text.includes('Build and setup guide'));
+
+  // ---- Downloads ----
+  const dl = '/members/download.php?id=print-files';
+  r = await guest.get(dl);
+  check('guest asking for a download is sent to sign in', r.status === 302 && r.location.startsWith('/guide/locked/?return=%2Fdownloads%2F'), r.location);
+  r = await guest.get('/_files/herman-print-files.zip');
+  check('/_files/ is forbidden directly', r.status === 403, String(r.status));
+  check('downloads page is public (the list shows after sign-in)', (await guest.get('/downloads/')).status === 200);
+
+  r = await owner.get('/members/status.php');
+  check('DIY owner status lists the diy kit', r.text.includes('"kits":["diy"]'), r.text);
+  r = await owner.get(dl);
+  check('DIY owner downloads the print files intact', r.status === 200 && r.text === PRINT_FILES, `${r.status} ${r.text.length} bytes`);
+  r = await owner.get('/members/download.php?id=pico-firmware');
+  check('listed file missing on the server shows "missing"', r.status === 302 && r.location === '/downloads/?missing=pico-firmware', r.location);
+  check('unknown download id is 404', (await owner.get('/members/download.php?id=nope')).status === 404);
+  check('download id with a path is 404', (await owner.get('/members/download.php?id=../_private/config.php')).status === 404);
+
+  // The pre-wired owner (matched by title) doesn't get the DIY-only files.
+  r = await titled.get('/members/status.php');
+  check('pre-wired owner status lists the prewired kit', r.text.includes('"kits":["prewired"]'), r.text);
+  r = await titled.get(dl);
+  check('pre-wired owner is refused DIY-only print files', r.status === 302 && r.location === '/downloads/?denied=print-files', r.location);
 
   // Sign out.
   r = await owner.get('/members/logout.php');

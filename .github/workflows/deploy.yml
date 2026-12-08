@@ -12,7 +12,7 @@ name: Deploy to Hostinger
 #   SITE_URL                           https://your-domain
 #   PUBLIC_SHOPIFY_DOMAIN, PUBLIC_SHOPIFY_STOREFRONT_TOKEN, PUBLIC_SUPPORT_EMAIL
 #   CUSTOMER_ACCOUNT_CLIENT_ID, CUSTOMER_ACCOUNT_CLIENT_SECRET   owner sign-in
-#   GUIDE_PRODUCT_IDS (and/or GUIDE_PRODUCT_TITLES), GUIDE_COOKIE_SECRET
+#   KIT_PREWIRED_PRODUCTS, KIT_DIY_PRODUCTS, GUIDE_COOKIE_SECRET
 #   (see README: "Owner-only guide")
 #
 # Until FTP_HOST is set, the upload step is skipped and the run just builds.
@@ -37,8 +37,8 @@ jobs:
       # Owner sign-in for the guide (written into the gate's config at build time).
       CUSTOMER_ACCOUNT_CLIENT_ID: ${{ secrets.CUSTOMER_ACCOUNT_CLIENT_ID }}
       CUSTOMER_ACCOUNT_CLIENT_SECRET: ${{ secrets.CUSTOMER_ACCOUNT_CLIENT_SECRET }}
-      GUIDE_PRODUCT_IDS: ${{ secrets.GUIDE_PRODUCT_IDS }}
-      GUIDE_PRODUCT_TITLES: ${{ secrets.GUIDE_PRODUCT_TITLES }}
+      KIT_PREWIRED_PRODUCTS: ${{ secrets.KIT_PREWIRED_PRODUCTS }}
+      KIT_DIY_PRODUCTS: ${{ secrets.KIT_DIY_PRODUCTS }}
       GUIDE_COOKIE_SECRET: ${{ secrets.GUIDE_COOKIE_SECRET }}
       HAS_FTP: ${{ secrets.FTP_HOST != '' }}
     steps:
@@ -61,11 +61,13 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
           # mirror -R uploads dist/; --delete removes files no longer in the
-          # build. Hostinger's own files (e.g. .well-known) are excluded.
+          # build. Excluded, so never touched: Hostinger's own .well-known/,
+          # and _files/, the paid downloads you upload by hand.
           lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" -e "
             set ftp:ssl-force true;
             set ssl:verify-certificate ${FTP_VERIFY_CERT:-yes};
             mirror -R --delete --verbose --parallel=4 \
               --exclude-glob .well-known/ \
+              --exclude-glob _files/ \
               dist/ ${FTP_REMOTE_DIR:-public_html}/;
             quit"
