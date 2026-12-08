@@ -7,22 +7,25 @@ tools:
 parts:
   - WS2811 12 V LED strip, 1 m
   - 2 A fast-blow fuse and holder
-  - 3-way Wago lever connector (hardware kit)
+  - 3-way Wago for the grounds (hardware kit)
+  - 3 lever nuts, where the strip's cable meets the box wiring
   - About 2 ft of 3-conductor 20 AWG cable out to the strip, and 22 AWG for the data and ground leads at the board
 checklist:
   - The data wire is on the RGB header's middle pin (IO24)
   - The RGB header's 5V pin is empty
-  - The strip's ground, the busbar's ground and the RGB header's ground meet at the strip end
+  - The strip's ground, the busbar's ground and the RGB header's ground meet in the 3-way Wago in the electronics box
   - The strip's 12 V comes from the busbar through the 2 A fuse
+  - The strip's cable meets the box wiring in three lever nuts inside the electronics box
 walkthrough:
   format: "camera"
   length: "5 min"
   beats:
     - "Finding the RGB header by its position on the board"
     - "Data to IO24, into the strip's input end (follow the arrows)"
-    - "The three grounds meeting in a Wago at the strip end"
+    - "The three grounds meeting in their own 3-way Wago in the electronics box"
     - "12 V from the busbar through the 2 A fuse"
     - "Leaving the header's 5V pin empty"
+    - "The strip's cable meeting the box wiring in three lever nuts"
 skills:
   - stripping-wire
   - lever-connectors
@@ -38,17 +41,18 @@ The **RGB** header is one of the two 3-pin connectors set **in** from the bottom
 <Shot desc="The SKR Pico with the RGB header circled, and the data and ground wires plugged into its middle and outer pins." />
 
 ```
-Busbar +12V ──[2 A fuse]──────────────► strip +12V
-RGB "IO24" (middle) ──────────────────► strip DATA
-RGB "GND" ─────┐
-Busbar GND ────┼── 3-way Wago ────────► strip GND
-               │   (at the strip end)
+             inside the electronics box                     out to the strip
+Busbar +12V ──[2 A fuse]─────────── lever nut ─┐
+RGB "IO24" (middle) ─────────────── lever nut ─┼── 3-conductor cable ──► strip
+RGB "GND" ─────┐                               │   (+12V, DATA, GND)
+Busbar GND ────┼── 3-way Wago ───── lever nut ─┘
 ```
 
 1. **Data:** the RGB header's **middle pin (IO24)** to the strip's data input (DIN). The arrows on the strip point away from the input end.
-2. **Ground:** the RGB header's **GND**, the busbar's ground and the strip's ground all meet in a **3-way Wago at the strip end**.
+2. **Ground:** the RGB header's **GND**, the busbar's ground and the strip's ground all meet in their own **3-way Wago in the electronics box**, beside the busbar.
 3. **Power:** the strip's +12 V from the busbar, through a **2 A fuse**.
 4. **Leave the RGB header's 5V pin empty.**
+5. **The strip's cable:** its three wires, +12 V, data and ground, meet the box wiring in **three lever nuts** inside the electronics box, one per wire.
 
 <Callout type="note">
 Use a **12 V** strip. A 5 V strip would pull its power through the motion board and starve the Raspberry Pi.

@@ -9,7 +9,7 @@ tools:
 parts:
   - 12 V power supply (5 A or more)
   - 5 A fast-blow fuse and holder
-  - 5-way Wago (+12 V) and 5-way Wago (ground) for the busbar
+  - 3-way Wago (+12 V) and 5-way Wago (ground) for the busbar
   - 18 AWG wire
 checklist:
   - The 5 A main fuse is between the supply and the busbar
@@ -21,7 +21,7 @@ walkthrough:
   length: "6 min"
   beats:
     - "The power tree, from the supply to every branch"
-    - "Building the busbar from two 5-way Wagos"
+    - "Building the busbar from two Wagos"
     - "The main fuse between the supply and the busbar"
     - "Polarity at the board's POWER terminal, and the USB Power jumper off"
     - "First power-up: measuring 5 V on the board header, then unplugging"
@@ -43,7 +43,7 @@ Everything runs from one 12 V supply:
                                                  └─► HB ──[1 A fuse]──► pump
 ```
 
-The busbar is a pair of **5-way lever connectors**, one for +12 V and one for ground.
+The busbar is two **Wago lever connectors**: a **3-way for +12 V** and a **5-way for ground**.
 
 <Shot desc="The busbar Wagos with the supply, the board and the LED feed in place, and the main fuse holder." />
 
