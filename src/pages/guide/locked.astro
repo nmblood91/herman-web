@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base title="Sign in to open the guide" noindex>
+  <div class="mx-auto max-w-xl px-4 py-16 text-center">
+    <p class="text-sm font-bold uppercase tracking-widest text-leaf-600">For Herman owners</p>
+    <h1 class="mt-2 text-4xl font-bold text-leaf-900">Sign in to open this step</h1>
+
+    <p id="reason" class="mx-auto mt-6 hidden max-w-md rounded-xl border border-amber-300 bg-amber-50 p-4 text-left text-amber-900" role="alert"></p>
+
+    <p class="mt-6 text-lg text-soil-700">
+      The build and setup steps come with every Herman kit. Sign in with the email address you ordered with. We'll check your
+      order and open the guide.
+    </p>
+    <p class="mt-8">
+      <a id="signin" class="btn btn-primary" href="/members/login.php">Sign in with your order email</a>
+    </p>
+    <p class="mt-4 text-sm text-soil-500">
+      Sign-in is handled by our store provider, Shopify. You'll get a one-time code by email, so there's no password to remember. You stay signed in on this device for 30 days.
+    </p>
+
+    <div class="mt-12 border-t border-soil-100 pt-8 text-soil-700">
+      <p>Haven't bought yet? You can still <a href="/guide/">see every step's title and time</a> before you decide.</p>
+      <p class="mt-2"><a class="btn btn-secondary mt-4" href="/shop/">Go to the shop</a></p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const ret = params.get('return') ?? '/guide/';
+  const signin = document.getElementById('signin') as HTMLAnchorElement;
+  signin.href = `/members/login.php?return=${encodeURIComponent(ret.startsWith('/') && !ret.startsWith('//') ? ret : '/guide/')}`;
+
+  const messages: Record<string, string> = {
+    'no-order':
+      "We couldn't find a Herman kit order on that account. Make sure you signed in with the email address you used at checkout. If you did and it still doesn't work, contact support.",
+    cancelled: 'Sign-in was cancelled. Try again whenever you are ready.',
+    expired: 'That sign-in took too long or was opened in another browser. Please try again.',
+    error: "Something went wrong talking to the store. Please try again in a minute, and contact support if it keeps happening.",
+    'not-configured': "Owner sign-in isn't switched on yet. It will be when the store opens.",
+  };
+  const reason = params.get('reason');
+  if (reason && messages[reason]) {
+    const el = document.getElementById('reason')!;
+    el.textContent = messages[reason];
+    el.classList.remove('hidden');
+  }
+</script>

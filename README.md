@@ -20,6 +20,7 @@ npm run build        # type-check, build to dist/, then build the search index
 npm run preview      # serve dist/ (search only works here, not in dev)
 npm run linkcheck    # after a build: every internal link resolves
 npm run shotlist     # every photo, video and model still needed, plus open to-dos
+npm run test:gate    # after a build: owner sign-in, end to end, in Docker
 ```
 
 You can run it with no `.env` at all. Products then come from `fixtures/products.json`. In `npm run dev` the cart runs in **demo mode**: you can add items, but checkout is off. In a production build with no store configured, the buy button reads "Coming soon".
@@ -37,6 +38,8 @@ You can run it with no `.env` at all. Products then come from `fixtures/products
 | `src/lib/cart.ts` | Browser cart: a Shopify cart, or the demo cart |
 | `src/lib/progress.ts` | Guide progress, stored in the browser's localStorage |
 | `fixtures/products.json` | The site's copy for each product, matched to Shopify by `handle` |
+| `public/members/` | The PHP sign-in gate for the guide steps (see *Owner-only guide*) |
+| `test/gate/` | Docker test of the gate, with a stand-in for Shopify |
 | `public/.htaccess` | Apache settings for Hostinger: the 404 page, HTTPS redirect and caching |
 
 ## Writing a guide step
@@ -84,9 +87,55 @@ The viewer's code (Google's `model-viewer`) only loads on pages that have a mode
 
 **Prices are read at build time.** After changing a price in Shopify, run the deploy workflow by hand (*Actions → Deploy to Hostinger → Run workflow*). The checkout always charges Shopify's current price, whatever the page says.
 
+## Owner-only guide
+
+The guide's front page and each track's step list are public, so shoppers can see what a build involves. The step pages are for customers who have bought a kit.
+
+**How it works:**
+
+- `npm run build` ends with `scripts/lock-guide.mjs`. It moves every step page from `dist/guide/<track>/<step>/` to `dist/_members/`, which Apache refuses to serve.
+- `.htaccess` sends every `/guide/<track>/<step>/` request to `members/gate.php`. The gate serves the page only if the visitor has a valid owner cookie. Anyone else goes to `/guide/locked/`.
+- **Sign in** (`members/login.php`) uses Shopify's customer login, which emails a one-time code; there's no password. The flow is the Customer Account API's OAuth with PKCE.
+  - On return, `members/callback.php` reads the customer's orders once.
+  - If an order that isn't cancelled or refunded contains a Herman kit, it sets a signed `herman_owner` cookie, valid for 30 days.
+  - Nothing about the customer is stored on the server.
+- The step pages are marked `noindex`, so they're kept out of the public search index and out of search engines.
+
+**In `npm run dev`, nothing is locked.** Every step opens, so you can write and check them. Only the built site behind Apache is gated.
+
+**Test it:** `npm run build && npm run test:gate`. This needs Docker. It runs the built site in a PHP + Apache container against a stand-in for Shopify (`test/gate/mock/`), and checks the whole flow:
+
+- guests are locked out, and the locked folders are forbidden;
+- owners get in;
+- no order, a cancelled order or a refunded order is refused;
+- forged cookies, off-site return links and sign-out all behave.
+
+**Setting it up (after the Shopify store exists):**
+
+1. Shopify admin, *Settings → Customer accounts*: use the new **customer accounts**.
+2. In the **Headless** channel, open the storefront → **Customer Account API** → *Manage*:
+   - **Client type:** Confidential.
+   - **Callback URI:** `https://<your-domain>/members/callback.php`
+   - **Logout URI:** `https://<your-domain>/guide/`
+   - Copy the **client ID** and **client secret**.
+3. Find each kit's product ID. It's the number at the end of the product's admin URL (`…/products/1234567890`), and the full ID is `gid://shopify/Product/1234567890`.
+4. Add these GitHub secrets:
+   - `CUSTOMER_ACCOUNT_CLIENT_ID`, `CUSTOMER_ACCOUNT_CLIENT_SECRET`;
+   - `GUIDE_PRODUCT_IDS`: both kits, comma-separated;
+   - `GUIDE_COOKIE_SECRET`: a long random string. Changing it later signs everyone out.
+5. Deploy. Then sign in with an account that has a real test order, and with one that has no order.
+
+**Before launch, test this against the real store.** The mock follows Shopify's documented flow and the Customer Account API's order fields (`cancelledAt`, `financialStatus`, `lineItems.productId`). It can't prove the live API answers the same way. If sign-in fails, Hostinger's PHP error log (hPanel → Advanced → PHP error log) has lines starting `[herman-guide]`.
+
+**What it doesn't protect:**
+
+- **Photos.** Step photos are files in `/_astro/` with hashed names. They're hard to find without the page, but not locked.
+- **Videos.** Unlisted YouTube videos can be watched by anyone who has the link. If that matters, use Vimeo with domain-restricted embeds.
+- **Copying.** An owner can copy what they can read. The gate stops casual access, not a determined buyer.
+
 ## Hosting on Hostinger
 
-The site is plain static files, so any Hostinger web hosting plan serves it. The `deploy.yml` workflow builds the site on every push to `main` and uploads `dist/` over FTPS.
+The site is static files plus a few small PHP files for the owner sign-in. Every Hostinger web hosting plan runs PHP and Apache with `.htaccess`, which is all it needs. The `deploy.yml` workflow builds the site on every push to `main` and uploads `dist/` over FTPS.
 
 1. In hPanel, go to **Files → FTP Accounts** and note the host, user and password. Switch on SSL for the domain under **Security → SSL**.
 2. In GitHub, go to **Settings → Secrets and variables → Actions** and add:

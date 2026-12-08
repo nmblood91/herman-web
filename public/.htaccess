@@ -1,14 +1,30 @@
 # Hostinger serves the site with Apache; this file comes along in dist/.
 
 ErrorDocument 404 /404.html
+Options -Indexes
+
+RewriteEngine On
 
 # HTTPS only (Hostinger's free SSL must be switched on for the domain first).
-RewriteEngine On
+# Skipped for localhost, so the Docker test harness works over plain HTTP.
 RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Hashed build assets never change: cache them for a year.
+# Locked guide steps and the gate's config are never served directly.
+RewriteRule ^(_members|_private)(/|$) - [F,L]
+
+# Guide steps go through the sign-in gate. The track overviews
+# (/guide/<track>/) and /guide/locked/ are ordinary public pages.
+RewriteRule ^guide/locked/?$ - [L]
+RewriteRule ^guide/([a-z0-9-]+)/([a-z0-9-]+)/?$ members/gate.php?track=$1&step=$2 [L,QSA]
+
+# Only the gate's entry points run; lib.php is include-only.
+RewriteRule ^members/lib\.php$ - [F,L]
+
 <IfModule mod_headers.c>
+  # Hashed build assets never change: cache them for a year.
   <If "%{REQUEST_URI} =~ m#^/_astro/#">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </If>

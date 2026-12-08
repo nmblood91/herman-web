@@ -11,6 +11,9 @@ name: Deploy to Hostinger
 #                                      certificate name mismatch for FTP_HOST
 #   SITE_URL                           https://your-domain
 #   PUBLIC_SHOPIFY_DOMAIN, PUBLIC_SHOPIFY_STOREFRONT_TOKEN, PUBLIC_SUPPORT_EMAIL
+#   CUSTOMER_ACCOUNT_CLIENT_ID, CUSTOMER_ACCOUNT_CLIENT_SECRET   owner sign-in
+#   GUIDE_PRODUCT_IDS (and/or GUIDE_PRODUCT_TITLES), GUIDE_COOKIE_SECRET
+#   (see README: "Owner-only guide")
 #
 # Until FTP_HOST is set, the upload step is skipped and the run just builds.
 
@@ -31,6 +34,12 @@ jobs:
       PUBLIC_SHOPIFY_DOMAIN: ${{ secrets.PUBLIC_SHOPIFY_DOMAIN }}
       PUBLIC_SHOPIFY_STOREFRONT_TOKEN: ${{ secrets.PUBLIC_SHOPIFY_STOREFRONT_TOKEN }}
       PUBLIC_SUPPORT_EMAIL: ${{ secrets.PUBLIC_SUPPORT_EMAIL }}
+      # Owner sign-in for the guide (written into the gate's config at build time).
+      CUSTOMER_ACCOUNT_CLIENT_ID: ${{ secrets.CUSTOMER_ACCOUNT_CLIENT_ID }}
+      CUSTOMER_ACCOUNT_CLIENT_SECRET: ${{ secrets.CUSTOMER_ACCOUNT_CLIENT_SECRET }}
+      GUIDE_PRODUCT_IDS: ${{ secrets.GUIDE_PRODUCT_IDS }}
+      GUIDE_PRODUCT_TITLES: ${{ secrets.GUIDE_PRODUCT_TITLES }}
+      GUIDE_COOKIE_SECRET: ${{ secrets.GUIDE_COOKIE_SECRET }}
       HAS_FTP: ${{ secrets.FTP_HOST != '' }}
     steps:
       - uses: actions/checkout@v4

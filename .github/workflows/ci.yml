@@ -18,3 +18,4 @@ jobs:
       # Builds on fixtures: no Shopify secrets are given to PR builds.
       - run: npm run build
       - run: npm run linkcheck
+      - run: npm run test:gate

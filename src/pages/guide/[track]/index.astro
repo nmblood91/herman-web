@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import TrackSteps from '../../../components/guide/TrackSteps';
+import OwnerStatus from '../../../components/guide/OwnerStatus';
 import { tracks } from '../../../data/tracks';
 
 export function getStaticPaths() {
@@ -23,8 +24,11 @@ const others = tracks.filter((t) => t.id !== track.id);
     <h1 class="text-4xl font-bold text-leaf-900">{track.title}</h1>
     <p class="mt-2 text-sm font-semibold uppercase tracking-wide text-soil-500">{track.who}</p>
     <p class="mt-3 text-lg text-soil-700">{track.description}</p>
-    <p class="mt-2 text-sm text-soil-500">Your progress is saved in this browser only. No account needed.</p>
-    <div class="mt-8">
+    <p class="mt-2 text-sm text-soil-500">Your progress is saved in this browser only.</p>
+    <div class="mt-6">
+      <OwnerStatus client:idle returnTo={`/guide/${track.id}/`} />
+    </div>
+    <div class="mt-6">
       <TrackSteps client:load track={track.id} steps={steps} />
     </div>
     <p class="mt-10 text-sm text-soil-700">

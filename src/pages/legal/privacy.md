@@ -10,7 +10,8 @@ Herman, the device, runs entirely on your home network. It sends nothing to us o
 
 ## This website
 
-- **No tracking or ad cookies.** This site sets no cookies of its own and runs no analytics.
+- **No tracking or ad cookies.** This site runs no analytics and sets no tracking cookies.
+- **Owner sign-in.** When you sign in to open the build guide, Shopify confirms who you are, and this site checks your orders for a Herman kit. If it finds one, it sets one cookie that keeps you signed in on that device for 30 days. The cookie holds no name, email address or order details. Your orders are looked at once, at sign-in, and nothing from them is stored on our server.
 - **Saved in your browser only.** Guide progress and your cart's ID are kept in your browser's local storage. They are never sent to us, and you can clear them by clearing this site's data.
 - **Videos.** Guide videos are hosted on YouTube. Nothing loads from YouTube until you press play. After that, YouTube's privacy policy applies to the video, and it uses its privacy-enhanced (no-cookie) mode.
 

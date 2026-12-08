@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import TrackBadge from '../../components/guide/TrackBadge';
+import OwnerStatus from '../../components/guide/OwnerStatus';
 import { tracks } from '../../data/tracks';
 ---
 
@@ -11,6 +12,13 @@ import { tracks } from '../../data/tracks';
       One step per page, with photos, video and a checklist. Tick things off as you go: your progress is kept in this
       browser, so you can close the tab and pick up where you left off.
     </p>
+    <p class="mt-3 max-w-2xl text-soil-700">
+      The full steps come with every Herman kit. Anyone can browse the tracks below to see what each build involves.
+      Owners sign in with the email address they ordered with.
+    </p>
+    <div class="mt-5 max-w-2xl">
+      <OwnerStatus client:idle />
+    </div>
 
     <h2 class="mt-10 text-2xl font-bold">1. Build it</h2>
     <p class="mt-1 text-soil-700">Follow the track for the kit you bought. Both start with putting together your IKEA VITTSJÖ shelf.</p>

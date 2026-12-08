@@ -1,5 +1,6 @@
 // Checks every internal link and asset reference in the built site (dist/)
-// points at a file that exists. Run after `npm run build`.
+// points at a file that exists, including the locked step pages under
+// dist/_members/. Run after `npm run build`.
 
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -23,7 +24,10 @@ function resolves(href, fromFile) {
   if (!clean) return true; // pure #anchor
   const target = clean.startsWith('/') ? join(root, clean) : join(dirname(fromFile), clean);
   if (existsSync(target) && statSync(target).isFile()) return true;
-  return existsSync(join(target, 'index.html'));
+  if (existsSync(join(target, 'index.html'))) return true;
+  // Locked guide steps live in dist/_members/ and are served by the PHP gate.
+  const step = clean.match(/^\/guide\/([a-z0-9-]+)\/([a-z0-9-]+)\/?$/);
+  return Boolean(step && existsSync(join(root, '_members', 'guide', step[1], step[2], 'index.html')));
 }
 
 const broken = [];

@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && pagefind --site dist",
+    "build": "astro check && astro build && pagefind --site dist && node scripts/lock-guide.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "shotlist": "node scripts/shotlist.mjs",
-    "linkcheck": "node scripts/linkcheck.mjs"
+    "linkcheck": "node scripts/linkcheck.mjs",
+    "test:gate": "node test/gate/test.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
