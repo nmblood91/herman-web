@@ -1,0 +1,42 @@
+---
+// Click-to-play YouTube. Nothing loads from YouTube until the visitor
+// presses play, and the player uses the youtube-nocookie domain.
+interface Props {
+  id: string;
+  start?: number;
+  title?: string;
+}
+const { id, start = 0, title = 'Video for this step' } = Astro.props;
+const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&start=${start}`;
+const mm = Math.floor(start / 60);
+const ss = String(start % 60).padStart(2, '0');
+---
+
+<figure id="video" class="not-prose my-6 scroll-mt-24">
+  <div class="relative aspect-video overflow-hidden rounded-xl bg-soil-900" data-video={src} data-title={title}>
+    <button type="button" class="group absolute inset-0 flex flex-col items-center justify-center gap-3 text-white" aria-label={`Play: ${title}`}>
+      <span class="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-soil-900 shadow-lg transition group-hover:scale-105">
+        <svg viewBox="0 0 24 24" class="ml-1 h-7 w-7" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"></path></svg>
+      </span>
+      <span class="px-4 text-center text-sm">{title}</span>
+      <span class="text-xs text-white/70">Plays from YouTube{start ? ` at ${mm}:${ss}` : ''}</span>
+    </button>
+  </div>
+  <figcaption class="mt-2 text-sm text-soil-700">
+    <a href={`https://youtu.be/${id}${start ? `?t=${start}` : ''}`} rel="noopener">Watch on YouTube</a>
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((box) => {
+    box.querySelector('button')?.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = box.dataset.video!;
+      frame.title = box.dataset.title ?? 'Video';
+      frame.className = 'absolute inset-0 h-full w-full';
+      frame.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      box.replaceChildren(frame);
+    });
+  });
+</script>

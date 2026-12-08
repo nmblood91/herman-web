@@ -1,0 +1,60 @@
+{
+  "_note": "Stand-in for the Shopify catalog until the store exists. Prices are placeholders. The 'includes', 'youProvide' and 'blurb' fields are site copy and stay here even once Shopify is live: products are matched to Shopify by handle.",
+  "products": [
+    {
+      "handle": "pre-wired-kit",
+      "title": "Herman Pre-Wired Kit",
+      "blurb": "Every part printed and every wire run for you. You build the shelf, bolt Herman on and plug it in.",
+      "description": "The fastest way to a self-watering planter. Every printed part comes made, the gantry comes built, and the electronics come wired and tested on our bench, so there's no soldering, crimping or board flashing to do. You put together the IKEA VITTSJÖ shelf, mount the rail, gantry and electronics box, plug in four connectors and follow the setup guide.",
+      "price": { "amount": "0.00", "currencyCode": "USD" },
+      "priceLabel": "Price coming soon",
+      "variantId": "fixture-pre-wired-kit",
+      "availableForSale": false,
+      "guideTrack": "prewired",
+      "difficulty": "Weekend afternoon. Basic hand tools, no electronics experience needed.",
+      "includes": [
+        "All printed parts, ready to mount",
+        "1000 mm rail with the gantry built and the belt fitted",
+        "Electronics box, wired and bench-tested: Raspberry Pi, SKR Pico motion board, pump, wiring",
+        "Four soil moisture sensors with their cables and hubs",
+        "LED grow strip, cut to length",
+        "12 V power supply",
+        "All screws, T-nuts and fittings"
+      ],
+      "youProvide": [
+        "An IKEA VITTSJÖ shelf, bought separately",
+        "A water reservoir (any lidded jug or bottle works)",
+        "Pots, soil and plants"
+      ]
+    },
+    {
+      "handle": "print-it-yourself",
+      "title": "Herman Print-It-Yourself",
+      "blurb": "The print files plus the small, fiddly hardware nobody has in the drawer. You print, wire and build.",
+      "description": "For makers with a 3D printer. You get the print files for every part as a download, plus a hardware kit of the specialty bits that are cheap but annoying to buy in ones and twos. You source the main electronics from the shopping list in the guide, print the parts, and follow the full build track: gantry, wiring, flashing the motion board and installing the software.",
+      "price": { "amount": "0.00", "currencyCode": "USD" },
+      "priceLabel": "Price coming soon",
+      "variantId": "fixture-print-it-yourself",
+      "availableForSale": false,
+      "guideTrack": "diy",
+      "difficulty": "A few evenings. Needs a 3D printer, a soldering iron for heat-set inserts, a multimeter, and comfort with basic wiring.",
+      "includes": [
+        "Print files for every part (download after purchase)",
+        "Hardware kit: final contents being decided, see below"
+      ],
+      "kitContents": [
+        "Flyback diode for the pump",
+        "Shoulder bolts for the belt idlers",
+        "Heat-set inserts",
+        "Wago lever connectors",
+        "To be confirmed: more small hardware from the bill of materials"
+      ],
+      "youProvide": [
+        "An IKEA VITTSJÖ shelf, bought separately",
+        "A 3D printer and about 1.3 kg of PETG or PLA",
+        "The main electronics, from the shopping list in the build guide",
+        "A water reservoir, pots, soil and plants"
+      ]
+    }
+  ]
+}

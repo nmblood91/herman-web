@@ -1,0 +1,90 @@
+---
+import { getCollection, render } from 'astro:content';
+import Guide from '../../../layouts/Guide.astro';
+import StepChecklist from '../../../components/guide/StepChecklist';
+import Callout from '../../../components/guide/Callout.astro';
+import Shot from '../../../components/guide/Shot.astro';
+import Todo from '../../../components/guide/Todo.astro';
+import Photo from '../../../components/guide/Photo.astro';
+import Video from '../../../components/guide/Video.astro';
+import Model3D from '../../../components/guide/Model3D.astro';
+import { tracks } from '../../../data/tracks';
+
+export async function getStaticPaths() {
+  const all = await getCollection('steps');
+  const byId = new Map(all.map((s) => [s.id, s]));
+  return tracks.flatMap((track) => {
+    const stepTitles = track.steps.map((slug) => {
+      const entry = byId.get(slug);
+      if (!entry) throw new Error(`Track "${track.id}" lists step "${slug}", but src/content/steps/${slug}.mdx doesn't exist`);
+      return { slug, title: entry.data.title };
+    });
+    return track.steps.map((slug, i) => ({
+      params: { track: track.id, step: slug },
+      props: {
+        track,
+        entry: byId.get(slug)!,
+        index: i,
+        stepTitles,
+        prev: stepTitles[i - 1],
+        next: stepTitles[i + 1],
+      },
+    }));
+  });
+}
+
+const { track, entry, index, stepTitles, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const here = `/guide/${track.id}/${entry.id}/`;
+const nextHref = next ? `/guide/${track.id}/${next.slug}/` : `/guide/${track.id}/`;
+---
+
+<Guide title={d.title} description={d.summary} track={track} stepTitles={stepTitles} current={entry.id}>
+  <nav class="mb-4 text-sm text-soil-500" aria-label="Breadcrumb" data-pagefind-ignore>
+    <a href="/guide/">Guide</a> / <a href={`/guide/${track.id}/`}>{track.title}</a> / Step {index + 1} of {stepTitles.length}
+  </nav>
+
+  <header class="mb-6">
+    <h1 class="text-3xl font-bold text-leaf-900 sm:text-4xl" data-pagefind-meta="title">{d.title}</h1>
+    <p class="mt-2 text-lg text-soil-700">{d.summary}</p>
+    <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-soil-700" data-pagefind-ignore>
+      <span><strong>Time:</strong> {d.time}</span>
+      {d.video && <a href="#video">Jump to the video</a>}
+      <button type="button" class="underline" data-copy-link={here} data-label="Copy link to this step">Copy link to this step</button>
+    </div>
+  </header>
+
+  {
+    (d.tools.length > 0 || d.parts.length > 0) && (
+      <div class="mb-8 grid gap-4 sm:grid-cols-2">
+        {d.tools.length > 0 && (
+          <div class="rounded-2xl border border-soil-100 bg-white p-4">
+            <h2 class="mb-2 font-bold">Tools</h2>
+            <ul class="list-disc space-y-1 pl-5 text-sm">{d.tools.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        )}
+        {d.parts.length > 0 && (
+          <div class="rounded-2xl border border-soil-100 bg-white p-4">
+            <h2 class="mb-2 font-bold">Parts</h2>
+            <ul class="list-disc space-y-1 pl-5 text-sm">{d.parts.map((p) => <li>{p}</li>)}</ul>
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  {d.video && <Video id={d.video.id} start={d.video.start} title={d.video.title ?? d.title} />}
+  {d.model && <Model3D src={d.model.src} alt={d.model.alt} />}
+
+  <article class="prose prose-stone max-w-none prose-headings:text-leaf-900 prose-a:text-leaf-700 prose-pre:bg-soil-900">
+    <Content components={{ Callout, Shot, Todo, Photo, Video, Model3D }} />
+  </article>
+
+  <StepChecklist client:load track={track.id} step={entry.id} items={d.checklist} nextHref={nextHref} />
+
+  <nav class="mt-8 flex justify-between gap-4 border-t border-soil-100 pt-6" aria-label="Step navigation" data-pagefind-ignore>
+    {prev ? <a href={`/guide/${track.id}/${prev.slug}/`}>← {prev.title}</a> : <span />}
+    {next ? <a href={`/guide/${track.id}/${next.slug}/`} class="text-right">{next.title} →</a> : <a href={`/guide/${track.id}/`}>Back to the track overview</a>}
+  </nav>
+</Guide>

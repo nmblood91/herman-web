@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { accountUrl } from '../lib/shopify';
+---
+
+<Base title="Your account" noindex>
+  {accountUrl && <meta http-equiv="refresh" content={`0; url=${accountUrl}`} slot="head" />}
+  <div class="mx-auto max-w-2xl px-4 py-16 text-center">
+    <h1 class="text-4xl font-bold text-leaf-900">Your account</h1>
+    {
+      accountUrl ? (
+        <>
+          <p class="mt-4 text-lg text-soil-700">Taking you to sign in…</p>
+          <p class="mt-6">
+            <a class="btn btn-primary" href={accountUrl}>Sign in to your account</a>
+          </p>
+          <p class="mt-6 text-sm text-soil-500">
+            Accounts, orders and downloads are handled by our store provider, Shopify. Sign in with the email you ordered with.
+          </p>
+        </>
+      ) : (
+        <p class="mt-4 text-lg text-soil-700">
+          Accounts open when the store does. You'll be able to see your orders, download your print files and manage your addresses here.
+        </p>
+      )
+    }
+  </div>
+</Base>

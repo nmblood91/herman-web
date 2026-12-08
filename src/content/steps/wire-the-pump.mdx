@@ -1,0 +1,49 @@
+---
+title: Wire the pump
+summary: Connect the pump to the HB terminal through its fuse, with the flyback diode across the pump.
+time: 30 min
+tools:
+  - Small flat screwdriver
+  - Wire strippers
+  - Multimeter
+parts:
+  - 12 V peristaltic pump
+  - 1N5822 flyback diode (hardware kit)
+  - 2 × 3-way Wago lever connectors (hardware kit)
+  - 1 A fast-blow fuse and holder
+checklist:
+  - The diode's striped end is on the + block
+  - The fuse is between the board's HB 12/24V terminal and the + block
+  - With the board off, the pump terminals read the motor one way and the diode's drop the other way
+  - The + block is labeled
+---
+
+The pump plugs into the board's **HB** screw terminal. The board switches the pump's ground side, so the **HB 12/24V terminal is live whenever the board has power**, even when the pump is off.
+
+## The flyback diode is required
+
+A pump is a motor. When it switches off, it kicks back a voltage spike that can destroy the switch on the board. The diode gives that spike somewhere safe to go. It sits **across the pump**, on two lever connectors right next to the pump:
+
+```
+HB "12/24V" ──[1 A fuse]──► "+" block ──► Pump (+)
+                              │
+                         striped end
+                           1N5822
+                              │
+HB "IO21"  ──────────────► "−" block ──► Pump (−)
+```
+
+<Shot desc="The two Wago junction blocks next to the pump, with the diode across them, its striped end on the + block, and the + block labeled." />
+
+1. **+ block:** the fused lead from **HB 12/24V**, the diode's **striped end**, and the pump's **+** lead.
+2. **− block:** the lead from **HB IO21**, the diode's plain end, and the pump's **−** lead.
+3. Keep the leads from the blocks to the pump short, under 10 cm, and run them together.
+4. **Label the + block.** Putting the diode back the wrong way round is the one mistake here that costs a board.
+
+<Callout type="warning" title="Striped end to +">
+A diode fitted backwards doesn't show at power-up. It shorts the first time the pump runs, and blows the 1 A fuse, if you're lucky. Check before you power on: with the board **off**, measure across the pump terminals both ways. One way reads the motor, the other reads the diode. A dead short either way means the diode is reversed or a lead is bridged.
+</Callout>
+
+<Callout type="caution">
+Never open the junction blocks while the board has power.
+</Callout>

@@ -1,0 +1,39 @@
+---
+title: Wire the power
+summary: The 12 V supply, the main fuse, the busbar, and power to the motion board.
+time: 30 min
+tools:
+  - Wire strippers
+  - Small flat screwdriver
+  - Multimeter
+parts:
+  - 12 V power supply (5 A or more)
+  - 5 A fast-blow fuse and holder
+  - 5-way Wago (+12 V) and 5-way Wago (ground) for the busbar
+  - 18 AWG wire
+checklist:
+  - The 5 A main fuse is between the supply and the busbar
+  - The motion board's POWER input has the correct polarity
+  - The pump hangs off the board's HB terminal, not the busbar
+  - The board's USB Power jumper is OFF
+---
+
+Everything runs from one 12 V supply:
+
+```
+12 V supply ──[5 A fuse]──► busbar (+12 V and GND)
+                              ├──[2 A fuse]──► LED strip
+                              └──────────────► SKR Pico POWER
+                                                 ├─► Raspberry Pi (5-wire cable)
+                                                 └─► HB ──[1 A fuse]──► pump
+```
+
+The busbar is a pair of **5-way lever connectors**, one for +12 V and one for ground.
+
+<Shot desc="The busbar Wagos with the supply, the board and the LED feed in place, and the main fuse holder." />
+
+<Callout type="warning">
+Check the polarity at the board's **POWER** terminal before you plug in the supply. Reversed 12 V can destroy the board. Make sure the **USB Power** jumper is off.
+</Callout>
+
+**First power-up.** Before the Raspberry Pi is connected, plug in the supply and measure the board's **5V** and **GND** header pins with a multimeter: you should see about **4.9–5.1 V**. Unplug again before the next step.

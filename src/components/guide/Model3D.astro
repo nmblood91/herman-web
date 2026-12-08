@@ -1,0 +1,41 @@
+---
+// A rotatable 3D model (GLB in public/models/). The viewer's code is only
+// fetched on pages that use this component, and only once it scrolls near
+// the screen.
+interface Props {
+  src: string;
+  alt: string;
+  poster?: string;
+}
+const { src, alt, poster } = Astro.props;
+---
+
+<figure class="not-prose my-6">
+  <model-viewer
+    data-model
+    src={src}
+    alt={alt}
+    poster={poster}
+    camera-controls
+    touch-action="pan-y"
+    shadow-intensity="0.8"
+    ar
+    loading="lazy"
+    class="block aspect-[4/3] w-full rounded-xl border border-soil-100 bg-gradient-to-b from-white to-soil-50"
+  ></model-viewer>
+  <figcaption class="mt-2 text-sm text-soil-700">{alt}. Drag to turn it, pinch or scroll to zoom.</figcaption>
+</figure>
+
+<script>
+  const models = document.querySelectorAll('[data-model]');
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect();
+        import('@google/model-viewer');
+      }
+    },
+    { rootMargin: '400px' },
+  );
+  models.forEach((m) => io.observe(m));
+</script>

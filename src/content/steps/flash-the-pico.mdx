@@ -1,0 +1,37 @@
+---
+title: Flash the motion board
+summary: Load Herman's firmware onto the SKR Pico over USB, before it's wired in.
+time: 10 min
+tools:
+  - A computer with a USB-C cable
+  - 2 jumper caps
+parts:
+  - BTT SKR Pico
+  - firmware.uf2 (comes with the software)
+checklist:
+  - Flashed with 12 V unplugged and nothing else connected
+  - The RPI-RP2 drive appeared and then went away by itself after the copy
+  - Both the Boot and USB Power jumpers are removed again
+---
+
+Do this **once, before wiring the board in**. It's easiest with the board bare on the bench.
+
+<Shot desc="The SKR Pico with the Boot jumper and the USB Power jumper fitted, both circled, and the Reset button marked. (Use our own photo, not BTT's diagram.)" />
+
+1. With the board **unpowered**, **12 V unplugged and nothing else connected**, fit jumper caps on the **Boot** pins (below the BIGTREETECH logo, left of the big capacitor) and the **USB Power** pins (beside the USB-C port).
+2. Connect the board's USB-C to your computer.
+3. Press **Reset**. A USB drive named **RPI-RP2** appears.
+4. Copy **firmware.uf2** onto it. The board restarts by itself and the drive disappears.
+5. Unplug the USB cable, then **remove both jumpers**.
+
+<Callout type="warning">
+Never connect 12 V while the USB Power jumper is on, and never leave it on afterward. It joins the board's 5 V to your computer's USB port.
+</Callout>
+
+<Callout type="tip">
+You can't lock the board out. If a flash goes wrong, repeat these steps: the Boot jumper always brings back the RPI-RP2 drive.
+</Callout>
+
+<Todo>
+Say where DIY buyers get firmware.uf2: from the software download, or the public repo.
+</Todo>

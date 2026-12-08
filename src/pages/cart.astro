@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import CartView from '../components/CartView';
+---
+
+<Base title="Cart" noindex>
+  <div class="mx-auto max-w-3xl px-4 py-10">
+    <h1 class="mb-6 text-4xl font-bold text-leaf-900">Your cart</h1>
+    <CartView client:only="react" />
+    <p class="mt-8 text-sm text-soil-500">
+      Checkout, payment and your order account are handled securely by Shopify.
+    </p>
+  </div>
+</Base>

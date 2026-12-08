@@ -1,0 +1,59 @@
+---
+title: Install the software
+summary: Put Raspberry Pi OS on the SD card, then run Herman's installer.
+time: 30–45 min
+tools:
+  - A computer with Raspberry Pi Imager
+  - A microSD card reader
+parts:
+  - microSD card
+checklist:
+  - The SD card is flashed with the hostname herman and the username pi
+  - The installer finished with "GreenThumb install complete"
+  - I rebooted after the first run
+  - http://herman.local opens the app, and the motion board shows as connected
+---
+
+## 1. Flash the SD card
+
+In **[Raspberry Pi Imager](https://www.raspberrypi.com/software/)**, choose:
+
+- **OS:** Raspberry Pi OS (64-bit)
+- **Hostname:** `herman`
+- **Username:** `pi`. Exactly this; the software expects it.
+- **SSH:** on
+- **Wi-Fi:** your network and country
+
+Put the card in the Pi, power up the shelf and wait about two minutes.
+
+## 2. Run the installer
+
+From a terminal on your computer:
+
+```bash
+ssh pi@herman.local
+sudo apt update && sudo apt install -y git
+sudo mkdir -p /opt/greenthumb && sudo chown pi:pi /opt/greenthumb
+git clone --depth 1 https://github.com/nmblood91/herman.git /opt/greenthumb
+sudo bash /opt/greenthumb/deploy/pi/install-green-thumb.sh
+```
+
+<Todo>
+Confirm how DIY buyers get the software: is the herman repo public, or is it in the download? Update the clone line to match.
+</Todo>
+
+The installer takes about 15 minutes on a Pi 3. When it says **GreenThumb install complete**, reboot:
+
+```bash
+sudo reboot
+```
+
+<Callout type="caution">
+Run the `git clone` **without** `sudo`. A clone owned by root breaks later updates.
+</Callout>
+
+## 3. Check it's up
+
+Open **http://herman.local**. The app should load and show the motion board as connected. If it says the motion board isn't connected, check that the 5-wire cable is straight and on the right pins, then run the installer again.
+
+<Shot kind="video" desc="Screen recording: Imager settings, the SSH session, the installer finishing, then the app loading." />

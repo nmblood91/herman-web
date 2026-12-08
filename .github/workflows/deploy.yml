@@ -1,0 +1,62 @@
+name: Deploy to Hostinger
+
+# Builds the site and uploads dist/ to Hostinger over FTP(S).
+# Runs on every push to main, and by hand from the Actions tab (use that
+# after changing prices in Shopify, since prices are read at build time).
+#
+# Repo secrets (Settings → Secrets and variables → Actions):
+#   FTP_HOST, FTP_USER, FTP_PASSWORD   from Hostinger hPanel → Files → FTP Accounts
+#   FTP_REMOTE_DIR                     usually public_html
+#   FTP_VERIFY_CERT (optional)         set to "no" only if the upload fails on a
+#                                      certificate name mismatch for FTP_HOST
+#   SITE_URL                           https://your-domain
+#   PUBLIC_SHOPIFY_DOMAIN, PUBLIC_SHOPIFY_STOREFRONT_TOKEN, PUBLIC_SUPPORT_EMAIL
+#
+# Until FTP_HOST is set, the upload step is skipped and the run just builds.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: ${{ secrets.SITE_URL }}
+      PUBLIC_SHOPIFY_DOMAIN: ${{ secrets.PUBLIC_SHOPIFY_DOMAIN }}
+      PUBLIC_SHOPIFY_STOREFRONT_TOKEN: ${{ secrets.PUBLIC_SHOPIFY_STOREFRONT_TOKEN }}
+      PUBLIC_SUPPORT_EMAIL: ${{ secrets.PUBLIC_SUPPORT_EMAIL }}
+      HAS_FTP: ${{ secrets.FTP_HOST != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run linkcheck
+      - name: Upload to Hostinger
+        if: env.HAS_FTP == 'true'
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
+          FTP_VERIFY_CERT: ${{ secrets.FTP_VERIFY_CERT }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          # mirror -R uploads dist/; --delete removes files no longer in the
+          # build. Hostinger's own files (e.g. .well-known) are excluded.
+          lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" -e "
+            set ftp:ssl-force true;
+            set ssl:verify-certificate ${FTP_VERIFY_CERT:-yes};
+            mirror -R --delete --verbose --parallel=4 \
+              --exclude-glob .well-known/ \
+              dist/ ${FTP_REMOTE_DIR:-public_html}/;
+            quit"

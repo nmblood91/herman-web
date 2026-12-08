@@ -1,0 +1,37 @@
+---
+// Simple drawing of Herman: a shelf, four plants, the rail with its carriage
+// and the light strip. Stands in until there are product photos.
+---
+
+<svg viewBox="0 0 480 360" role="img" aria-labelledby="shelf-art-title" class="h-auto w-full">
+  <title id="shelf-art-title">Drawing of Herman: four potted plants on a shelf, with a watering carriage on a rail behind them and a light strip above</title>
+  <rect x="20" y="20" width="440" height="320" rx="28" fill="#e0ecdd" />
+  <!-- frame -->
+  <rect x="60" y="60" width="10" height="260" fill="#2e2219" />
+  <rect x="410" y="60" width="10" height="260" fill="#2e2219" />
+  <rect x="55" y="60" width="370" height="10" rx="2" fill="#c2d9bc" stroke="#5b432e" stroke-width="2" />
+  <rect x="55" y="250" width="370" height="14" rx="2" fill="#5b432e" />
+  <!-- light strip -->
+  <rect x="80" y="72" width="320" height="6" rx="3" fill="#fde68a" />
+  <g fill="#fde68a" opacity="0.35">
+    <path d="M90 78 L70 240 H170 L150 78Z" /><path d="M170 78 L150 240 H250 L230 78Z" />
+    <path d="M250 78 L230 240 H330 L310 78Z" /><path d="M330 78 L310 240 H410 L390 78Z" />
+  </g>
+  <!-- rail and carriage -->
+  <rect x="75" y="120" width="330" height="8" rx="2" fill="#8f6e4d" />
+  <rect x="220" y="110" width="40" height="28" rx="5" fill="#2f522b" />
+  <path d="M240 138 v18" stroke="#4c8243" stroke-width="4" stroke-linecap="round" />
+  <circle cx="240" cy="166" r="3" fill="#60a5fa" />
+  <circle cx="240" cy="180" r="3" fill="#60a5fa" opacity="0.7" />
+  <!-- pots and plants -->
+  {
+    [110, 190, 290, 370].map((x, i) => (
+      <g>
+        <path d={`M${x - 26} 210 h52 l-6 40 h-40 z`} fill="#8f6e4d" />
+        <path d={`M${x} 210 C ${x - 30} ${185 - i * 4}, ${x - 34} ${160 - i * 6}, ${x - 8} ${150 - i * 5} C ${x - 6} ${175}, ${x} ${195}, ${x} 210Z`} fill="#4c8243" />
+        <path d={`M${x} 210 C ${x + 28} ${190 - i * 3}, ${x + 30} ${165 - i * 4}, ${x + 10} ${158 - i * 6} C ${x + 6} ${182}, ${x} ${198}, ${x} 210Z`} fill="#6c9e62" />
+        <rect x={x - 2} y="214" width="4" height="22" fill="#d4d4d8" />
+      </g>
+    ))
+  }
+</svg>

@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { getProducts } from '../../lib/shopify';
+
+const products = await getProducts();
+const rows: [string, string, string][] = [
+  ['Printed parts', 'Printed for you', 'You print them (about 1.3 kg)'],
+  ['Wiring', 'Done and bench-tested', 'You wire it, following the guide'],
+  ['Main electronics', 'Included', 'You buy them from the shopping list'],
+  ['Small specialty hardware', 'Included', 'Included in the hardware kit'],
+  ['Motion board firmware and software', 'Installed', 'You flash and install, step by step'],
+  ['IKEA VITTSJÖ shelf', 'Not included', 'Not included'],
+  ['Tools you need', 'Screwdrivers, a hex key', '3D printer, soldering iron, multimeter, crimpers'],
+];
+---
+
+<Base title="Shop" description="Get Herman as a Pre-Wired Kit or as print files with a hardware kit.">
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <h1 class="text-4xl font-bold text-leaf-900">Shop</h1>
+    <p class="mt-3 max-w-2xl text-lg text-soil-700">
+      Two kits, one planter. Both need an IKEA VITTSJÖ shelf, which you buy yourself from IKEA.
+    </p>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {products.map((p) => <ProductCard product={p} />)}
+    </div>
+
+    <h2 class="mt-16 text-2xl font-bold">Side by side</h2>
+    <div class="mt-4 overflow-x-auto rounded-2xl border border-soil-100 bg-white">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-soil-50">
+          <tr>
+            <th class="p-3"></th>
+            <th class="p-3">Pre-Wired Kit</th>
+            <th class="p-3">Print-It-Yourself</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-soil-100">
+          {
+            rows.map(([label, a, b]) => (
+              <tr>
+                <th scope="row" class="p-3 font-semibold">{label}</th>
+                <td class="p-3">{a}</td>
+                <td class="p-3">{b}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 text-sm text-soil-500">
+      Everything is sold as-is, without warranty. See the <a href="/legal/terms/">terms of sale</a>.
+    </p>
+  </div>
+</Base>

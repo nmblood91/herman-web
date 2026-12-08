@@ -1,0 +1,15 @@
+---
+// A placeholder for a photo, video or 3D model that hasn't been made yet.
+// `npm run shotlist` collects every one of these into the filming list.
+interface Props {
+  kind?: 'photo' | 'video' | 'model';
+  desc: string;
+}
+const { kind = 'photo', desc } = Astro.props;
+const label = { photo: 'Photo needed', video: 'Video needed', model: '3D model needed' }[kind];
+---
+
+<figure class="not-prose my-6 flex min-h-36 flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-soil-300 bg-soil-50 p-6 text-center" data-pagefind-ignore>
+  <span class="rounded-full bg-soil-100 px-3 py-0.5 text-xs font-bold uppercase tracking-wide text-soil-700">{label}</span>
+  <figcaption class="max-w-md text-sm text-soil-700">{desc}</figcaption>
+</figure>

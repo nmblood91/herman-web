@@ -1,0 +1,47 @@
+---
+title: Wire the home switch
+summary: Rewire the 3-pin switch cable so it can't short the motion board's 5 V. Read the whole step first.
+time: 20 min
+tools:
+  - Multimeter
+  - A pin or small pick, for the connector tabs
+  - Heat shrink and a heat source
+parts:
+  - Limit switch module with its 3-wire cable
+checklist:
+  - At the board end, the IO4 and GND slots show continuity with the lever released, and open with it pressed
+  - The 5V slot connects to nothing
+  - The leftover wire is cut flush at the board plug, or insulated
+  - The plug is in X-STOP
+---
+
+<Callout type="warning" title="Wired wrong, this switch can destroy the motion board">
+**Don't plug a 3-pin limit switch straight into X-STOP.** On the SKR Pico, GND is the **middle** pin, so a straight cable puts the board's 5 V onto a 3.3 V input. Every press of the lever then shorts 5 V to ground, which can kill the board and brown out the Raspberry Pi. The board can look fine at first and fail later. Do the meter check at the end of this step before the plug goes anywhere near the board with power on.
+</Callout>
+
+The switch must connect **common** to the board's **GND** (the middle pin) and **normally-closed (NC)** to **IO4**. Nothing goes on 5 V. On this switch module the pins are labeled **S** (common), **G** (normally open) and **V** (normally closed).
+
+<Shot desc="The switch module's pin labels, S, G and V, in close-up." />
+
+All of the changes are at the **switch end**:
+
+1. **Leave the board-end plug alone.** It plugs into X-STOP normally.
+2. **Leave the wire in the switch's V slot.** It runs to IO4.
+3. **Pull the other two wires out of the switch-end housing.** Lift each tab with a pin and slide the contact out. One is the middle wire, which runs to GND at the board. The other is the outer wire from S, which runs to 5 V at the board.
+4. **Put the middle (GND) wire into the switch's S slot.** G stays empty.
+5. **Deal with the leftover wire.** It still connects to 5 V at the board. Cut it off flush at the board plug, or trim it and fold its end under heat shrink. Never leave a bare end.
+
+<Shot kind="video" desc="Rewiring the switch end: lifting the tabs, moving the middle wire to S, and dealing with the spare wire." />
+
+## Check it with a meter
+
+With the meter on continuity, probe the **board-end plug**:
+
+- **IO4 to GND:** beeps with the lever **released**, and silent with it **pressed**.
+- **5V slot:** connects to nothing.
+
+Only then plug it into **X-STOP**.
+
+<Callout type="note">
+Leave the board's **X-DIAG** jumper off. Herman homes on this switch, not on the motor driver's stall detection.
+</Callout>

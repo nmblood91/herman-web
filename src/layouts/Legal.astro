@@ -1,0 +1,17 @@
+---
+import Base from './Base.astro';
+const { frontmatter } = Astro.props as { frontmatter: { title: string; updated: string } };
+---
+
+<Base title={frontmatter.title}>
+  <div class="mx-auto max-w-3xl px-4 py-10">
+    <p class="mb-6 rounded-xl border-2 border-dashed border-fuchsia-300 bg-fuchsia-50 p-4 text-sm text-fuchsia-900" data-pagefind-ignore>
+      <strong>Draft.</strong> This page is a plain-language starting point and has not been reviewed by a lawyer. Have it reviewed before the store opens.
+    </p>
+    <article class="prose prose-stone max-w-none prose-headings:text-leaf-900">
+      <h1>{frontmatter.title}</h1>
+      <p class="text-sm text-soil-500">Last updated {frontmatter.updated}</p>
+      <slot />
+    </article>
+  </div>
+</Base>

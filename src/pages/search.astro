@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Search" noindex>
+  <link slot="head" rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <div class="mx-auto max-w-3xl px-4 py-10">
+    <h1 class="mb-6 text-4xl font-bold text-leaf-900">Search</h1>
+    <div id="search"></div>
+    <noscript><p>Search needs JavaScript. The <a href="/guide/">guide</a> and <a href="/faq/">FAQ</a> list everything too.</p></noscript>
+  </div>
+</Base>
+
+<script is:inline>
+  // The search index is made by Pagefind after `astro build`, so it only
+  // exists in a built site (npm run build && npm run preview), not in dev.
+  (function () {
+    var s = document.createElement('script');
+    s.src = '/pagefind/pagefind-ui.js';
+    s.onload = function () {
+      // eslint-disable-next-line no-undef
+      new PagefindUI({ element: '#search', showSubResults: true, autofocus: true });
+      var q = new URLSearchParams(location.search).get('q');
+      if (q) {
+        var input = document.querySelector('#search input');
+        input.value = q;
+        input.dispatchEvent(new Event('input'));
+      }
+    };
+    s.onerror = function () {
+      document.getElementById('search').innerHTML =
+        '<p>Search isn’t available in the dev server. Run a build to try it.</p>';
+    };
+    document.body.appendChild(s);
+  })();
+</script>

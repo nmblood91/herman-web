@@ -1,0 +1,42 @@
+---
+title: Wire the LED strip
+summary: Data from the motion board's RGB header, 12 V from the power busbar through a 2 A fuse.
+time: 30 min
+tools:
+  - Wire strippers
+parts:
+  - WS2811 12 V LED strip, 1 m
+  - 2 A fast-blow fuse and holder
+  - 3-way Wago lever connector (hardware kit)
+  - 22 AWG wire for data and ground, 18 AWG for power
+checklist:
+  - The data wire is on the RGB header's middle pin (IO24)
+  - The RGB header's 5V pin is empty
+  - The strip's ground, the busbar's ground and the RGB header's ground meet at the strip end
+  - The strip's 12 V comes from the busbar through the 2 A fuse
+---
+
+The strip's data signal comes from the motion board's **RGB** header, which boosts it to the strength the strip needs. Its power comes from the **12 V busbar**, not from the board.
+
+<Callout type="caution" title="Find the right connector">
+The **RGB** header is one of the two 3-pin connectors set **in** from the bottom edge of the SKR Pico, on the **left**; E0-STOP is the one on the right. It is **not** in the row along the edge. The board's pinout prints its label in a confusing place, so go by position.
+</Callout>
+
+<Shot desc="The SKR Pico with the RGB header circled, and the data and ground wires plugged into its middle and outer pins." />
+
+```
+Busbar +12V ──[2 A fuse]──────────────► strip +12V
+RGB "IO24" (middle) ──────────────────► strip DATA
+RGB "GND" ─────┐
+Busbar GND ────┼── 3-way Wago ────────► strip GND
+               │   (at the strip end)
+```
+
+1. **Data:** the RGB header's **middle pin (IO24)** to the strip's data input (DIN). The arrows on the strip point away from the input end.
+2. **Ground:** the RGB header's **GND**, the busbar's ground and the strip's ground all meet in a **3-way Wago at the strip end**.
+3. **Power:** the strip's +12 V from the busbar, through a **2 A fuse**.
+4. **Leave the RGB header's 5V pin empty.**
+
+<Callout type="note">
+Use a **12 V** strip. A 5 V strip would pull its power through the motion board and starve the Raspberry Pi.
+</Callout>
