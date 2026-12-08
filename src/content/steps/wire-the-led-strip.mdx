@@ -14,6 +14,19 @@ checklist:
   - The RGB header's 5V pin is empty
   - The strip's ground, the busbar's ground and the RGB header's ground meet at the strip end
   - The strip's 12 V comes from the busbar through the 2 A fuse
+walkthrough:
+  format: "camera"
+  length: "5 min"
+  beats:
+    - "Finding the RGB header by its position on the board"
+    - "Data to IO24, into the strip's input end (follow the arrows)"
+    - "The three grounds meeting in a Wago at the strip end"
+    - "12 V from the busbar through the 2 A fuse"
+    - "Leaving the header's 5V pin empty"
+skills:
+  - stripping-wire
+  - lever-connectors
+  - reading-polarity-and-pinouts
 ---
 
 The strip's data signal comes from the motion board's **RGB** header, which boosts it to the strength the strip needs. Its power comes from the **12 V busbar**, not from the board.

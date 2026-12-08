@@ -92,7 +92,7 @@ async function main() {
   const guest = new Browser();
 
   // Public pages stay public.
-  for (const p of ['/', '/guide/', '/guide/diy/', '/guide/locked/', '/shop/', '/faq/']) {
+  for (const p of ['/', '/guide/', '/guide/diy/', '/guide/locked/', '/shop/', '/faq/', '/skills/', '/skills/multimeter-basics/']) {
     check(`public ${p} is 200`, (await guest.get(p)).status === 200);
   }
 

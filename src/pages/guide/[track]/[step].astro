@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection, getEntries, render } from 'astro:content';
 import Guide from '../../../layouts/Guide.astro';
 import StepChecklist from '../../../components/guide/StepChecklist';
 import Callout from '../../../components/guide/Callout.astro';
@@ -8,6 +8,7 @@ import Todo from '../../../components/guide/Todo.astro';
 import Photo from '../../../components/guide/Photo.astro';
 import Video from '../../../components/guide/Video.astro';
 import Model3D from '../../../components/guide/Model3D.astro';
+import WalkthroughPlaceholder from '../../../components/guide/WalkthroughPlaceholder.astro';
 import { tracks } from '../../../data/tracks';
 
 export async function getStaticPaths() {
@@ -36,6 +37,7 @@ export async function getStaticPaths() {
 const { track, entry, index, stepTitles, prev, next } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
+const skills = await getEntries(d.skills);
 const here = `/guide/${track.id}/${entry.id}/`;
 const nextHref = next ? `/guide/${track.id}/${next.slug}/` : `/guide/${track.id}/`;
 ---
@@ -50,7 +52,7 @@ const nextHref = next ? `/guide/${track.id}/${next.slug}/` : `/guide/${track.id}
     <p class="mt-2 text-lg text-soil-700">{d.summary}</p>
     <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-soil-700" data-pagefind-ignore>
       <span><strong>Time:</strong> {d.time}</span>
-      {d.video && <a href="#video">Jump to the video</a>}
+      {(d.video || d.walkthrough) && <a href="#video">Jump to the video</a>}
       <button type="button" class="underline" data-copy-link={here} data-label="Copy link to this step">Copy link to this step</button>
     </div>
   </header>
@@ -74,7 +76,21 @@ const nextHref = next ? `/guide/${track.id}/${next.slug}/` : `/guide/${track.id}
     )
   }
 
-  {d.video && <Video id={d.video.id} start={d.video.start} title={d.video.title ?? d.title} />}
+  {
+    skills.length > 0 && (
+      <div class="mb-8 rounded-2xl border border-leaf-200 bg-leaf-50 p-4" data-pagefind-ignore>
+        <h2 class="mb-1 font-bold">Skills for this step</h2>
+        <p class="mb-2 text-sm text-soil-700">New to any of these? Each is a short video.</p>
+        <ul class="flex flex-wrap gap-2 text-sm">
+          {skills.map((s) => (
+            <li><a href={`/skills/${s.id}/`} class="inline-block rounded-full border border-leaf-300 bg-white px-3 py-1 no-underline hover:border-leaf-500">{s.data.title}</a></li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  {d.video ? <Video id={d.video.id} start={d.video.start} title={d.video.title ?? d.title} /> : d.walkthrough && <WalkthroughPlaceholder {...d.walkthrough} />}
   {d.model && <Model3D src={d.model.src} alt={d.model.alt} />}
 
   <article class="prose prose-stone max-w-none prose-headings:text-leaf-900 prose-a:text-leaf-700 prose-pre:bg-soil-900">

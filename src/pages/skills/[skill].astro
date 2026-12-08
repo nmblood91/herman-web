@@ -1,0 +1,84 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Callout from '../../components/guide/Callout.astro';
+import Shot from '../../components/guide/Shot.astro';
+import Todo from '../../components/guide/Todo.astro';
+import Photo from '../../components/guide/Photo.astro';
+import Video from '../../components/guide/Video.astro';
+import WalkthroughPlaceholder from '../../components/guide/WalkthroughPlaceholder.astro';
+import { tracks } from '../../data/tracks';
+
+export async function getStaticPaths() {
+  const skills = await getCollection('skills');
+  return skills.map((entry) => ({ params: { skill: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+
+// The steps that use this skill, in guide order, each under the first track
+// that lists it. Step pages are for owners; the links go to the sign-in for
+// everyone else, which is fine: the list itself says where the skill comes up.
+const steps = await getCollection('steps');
+const users = tracks.flatMap((track) =>
+  track.steps
+    .map((slug) => steps.find((s) => s.id === slug)!)
+    .filter((s) => s.data.skills.some((r) => r.id === entry.id))
+    .map((s) => ({ track, step: s })),
+);
+const seen = new Set<string>();
+const usedIn = users.filter(({ step }) => (seen.has(step.id) ? false : (seen.add(step.id), true)));
+---
+
+<Base title={d.title} description={d.summary}>
+  <div class="mx-auto max-w-3xl px-4 py-10">
+    <nav class="mb-4 text-sm text-soil-500" aria-label="Breadcrumb" data-pagefind-ignore>
+      <a href="/skills/">Skills videos</a> / {d.category}
+    </nav>
+    <h1 class="text-3xl font-bold text-leaf-900 sm:text-4xl">{d.title}</h1>
+    <p class="mt-2 text-lg text-soil-700">{d.summary}</p>
+
+    {d.video ? <Video id={d.video.id} start={d.video.start} title={d.video.title ?? d.title} /> : <WalkthroughPlaceholder {...d.walkthrough} />}
+
+    {
+      d.tools.length > 0 && (
+        <div class="mb-6 rounded-2xl border border-soil-100 bg-white p-4">
+          <h2 class="mb-2 font-bold">You'll need</h2>
+          <ul class="list-disc space-y-1 pl-5 text-sm">{d.tools.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      )
+    }
+
+    <article class="prose prose-stone max-w-none prose-headings:text-leaf-900 prose-a:text-leaf-700">
+      <Content components={{ Callout, Shot, Todo, Photo, Video }} />
+      {
+        d.video && (
+          <>
+            <h2>In this video</h2>
+            <ol>{d.walkthrough.beats.map((b) => <li>{b}</li>)}</ol>
+          </>
+        )
+      }
+    </article>
+
+    {
+      usedIn.length > 0 && (
+        <section class="mt-8 rounded-2xl border border-soil-100 bg-white p-4" data-pagefind-ignore>
+          <h2 class="mb-2 font-bold">Where the build uses it</h2>
+          <ul class="list-disc space-y-1 pl-5 text-sm">
+            {usedIn.map(({ track, step }) => (
+              <li>
+                <a href={`/guide/${track.id}/${step.id}/`}>{step.data.title}</a>{' '}
+                <span class="text-soil-500">({track.short})</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <p class="mt-8 text-sm"><a href="/skills/">← All skills videos</a></p>
+  </div>
+</Base>

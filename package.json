@@ -10,7 +10,8 @@
     "check": "astro check",
     "shotlist": "node scripts/shotlist.mjs",
     "linkcheck": "node scripts/linkcheck.mjs",
-    "test:gate": "node test/gate/test.mjs"
+    "test:gate": "node test/gate/test.mjs",
+    "outline": "node scripts/outline.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -29,6 +30,7 @@
     "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "yaml": "^2.9.1"
   }
 }

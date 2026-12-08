@@ -12,6 +12,18 @@ checklist:
   - The installer finished with "GreenThumb install complete"
   - I rebooted after the first run
   - http://herman.local opens the app, and the motion board shows as connected
+walkthrough:
+  format: "screen"
+  length: "8 min"
+  beats:
+    - "Raspberry Pi Imager settings: hostname, username pi, SSH, Wi-Fi"
+    - "Booting the Pi and waiting it out"
+    - "Connecting over SSH"
+    - "Running the installer, and what the 15 minutes look like"
+    - "Rebooting, then the app loading with the motion board connected"
+skills:
+  - flashing-an-sd-card
+  - ssh-into-the-pi
 ---
 
 ## 1. Flash the SD card
@@ -56,4 +68,3 @@ Run the `git clone` **without** `sudo`. A clone owned by root breaks later updat
 
 Open **http://herman.local**. The app should load and show the motion board as connected. If it says the motion board isn't connected, check that the 5-wire cable is straight and on the right pins, then run the installer again.
 
-<Shot kind="video" desc="Screen recording: Imager settings, the SSH session, the installer finishing, then the app loading." />
