@@ -5,7 +5,7 @@ time: 30 min
 tools:
   - Small flat screwdriver
   - Wire strippers
-  - Multimeter
+  - Multimeter (optional)
 parts:
   - 12 V peristaltic pump
   - 1N5822 flyback diode (hardware kit)
@@ -14,7 +14,6 @@ parts:
 checklist:
   - The diode's striped end is on the + block
   - The fuse is between the board's HB 12/24V terminal and the + block
-  - With the board off, the pump terminals read the motor one way and the diode's drop the other way
   - The + block is labeled
 walkthrough:
   format: "camera"
@@ -24,7 +23,7 @@ walkthrough:
     - "Building the + and − blocks next to the pump"
     - "Striped end to +, and labeling the + block"
     - "Short leads from the blocks to the pump"
-    - "The meter check both ways, with the board off"
+    - "Checking the stripe before power-up, and the optional meter check"
 skills:
   - stripping-wire
   - lever-connectors
@@ -56,7 +55,7 @@ HB "IO21"  ──────────────► "−" block ──► P
 4. **Label the + block.** Putting the diode back the wrong way round is the one mistake here that costs a board.
 
 <Callout type="warning" title="Striped end to +">
-A diode fitted backwards doesn't show at power-up. It shorts the first time the pump runs, and blows the 1 A fuse, if you're lucky. Check before you power on: with the board **off**, measure across the pump terminals both ways. One way reads the motor, the other reads the diode. A dead short either way means the diode is reversed or a lead is bridged.
+A diode fitted backwards doesn't show at power-up. It shorts the first time the pump runs, and blows the 1 A fuse, if you're lucky. Check before you power on: the stripe must sit in the same block as the fuse lead and the pump's **+**. If you have a multimeter, also measure across the pump terminals both ways with the board **off**. One way reads the motor, the other reads the diode. A dead short either way means the diode is reversed or a lead is bridged.
 </Callout>
 
 <Callout type="caution">

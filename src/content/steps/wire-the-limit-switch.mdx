@@ -3,13 +3,13 @@ title: Wire the home switch
 summary: Rewire the 3-pin switch cable so it can't short the motion board's 5 V. Read the whole step first.
 time: 20 min
 tools:
-  - Multimeter
+  - Multimeter (optional)
   - A pin or small pick, for the connector tabs
   - Heat shrink and a heat source
 parts:
   - Limit switch module with its 3-wire cable
 checklist:
-  - At the board end, the IO4 and GND slots show continuity with the lever released, and open with it pressed
+  - The middle wire runs from the board plug's middle (GND) slot to the switch's S slot
   - The 5V slot connects to nothing
   - The leftover wire is cut flush at the board plug, or insulated
   - The plug is in X-STOP
@@ -22,7 +22,7 @@ walkthrough:
     - "Lifting the tabs and pulling the contacts out of the switch-end housing"
     - "Moving the middle wire to S"
     - "The spare wire: cut flush or folded under heat shrink"
-    - "The meter check at the board plug before it goes into X-STOP"
+    - "Checking it before it goes into X-STOP: tracing each wire by eye, and the optional meter check"
 skills:
   - releasing-connector-pins
   - heat-shrink
@@ -31,7 +31,7 @@ skills:
 ---
 
 <Callout type="warning" title="Wired wrong, this switch can destroy the motion board">
-**Don't plug a 3-pin limit switch straight into X-STOP.** On the SKR Pico, GND is the **middle** pin, so a straight cable puts the board's 5 V onto a 3.3 V input. Every press of the lever then shorts 5 V to ground, which can kill the board and brown out the Raspberry Pi. The board can look fine at first and fail later. Do the meter check at the end of this step before the plug goes anywhere near the board with power on.
+**Don't plug a 3-pin limit switch straight into X-STOP.** On the SKR Pico, GND is the **middle** pin, so a straight cable puts the board's 5 V onto a 3.3 V input. Every press of the lever then shorts 5 V to ground, which can kill the board and brown out the Raspberry Pi. The board can look fine at first and fail later. Do the check at the end of this step before the plug goes anywhere near the board with power on.
 </Callout>
 
 The switch must connect **common** to the board's **GND** (the middle pin) and **normally-closed (NC)** to **IO4**. Nothing goes on 5 V. On this switch module the pins are labeled **S** (common), **G** (normally open) and **V** (normally closed).
@@ -47,12 +47,15 @@ All of the changes are at the **switch end**:
 5. **Deal with the leftover wire.** It still connects to 5 V at the board. Cut it off flush at the board plug, or trim it and fold its end under heat shrink. Never leave a bare end.
 
 
-## Check it with a meter
+## Check it before you plug in
 
-With the meter on continuity, probe the **board-end plug**:
+Trace each wire by eye from the **board-end plug** to the switch:
 
-- **IO4 to GND:** beeps with the lever **released**, and silent with it **pressed**.
-- **5V slot:** connects to nothing.
+- **Middle slot (GND)** runs to the switch's **S**.
+- The wire from the **IO4** slot runs to the switch's **V**.
+- The **5V** slot's wire is cut flush or sealed under heat shrink, and reaches nothing.
+
+If you have a multimeter, confirm it on continuity at the board-end plug: **IO4 to GND** beeps with the lever **released** and is silent with it **pressed**, and the **5V** slot connects to nothing.
 
 Only then plug it into **X-STOP**.
 

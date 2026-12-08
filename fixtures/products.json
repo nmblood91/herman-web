@@ -37,7 +37,7 @@
       "variantId": "fixture-maker-kit",
       "availableForSale": false,
       "guideTrack": "diy",
-      "difficulty": "A few evenings. Needs a 3D printer, a soldering iron for heat-set inserts, a multimeter, and comfort with basic wiring.",
+      "difficulty": "A few evenings. Needs a 3D printer, a soldering iron for the heat-set inserts, a little soldering (bridging the sensor address pads and attaching wire to the LED strip), wire strippers for basic wiring, and some software installing and board flashing.",
       "includes": [
         "Print files for every part, on your Downloads page as soon as you've ordered",
         "Hardware kit: final contents being decided, see below"
