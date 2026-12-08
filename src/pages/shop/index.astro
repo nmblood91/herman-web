@@ -9,10 +9,10 @@ const addOns = products.filter((p) => p.addOn);
 const rows: [string, string, string][] = [
   ['Printed parts', 'Printed for you', 'You print them (about 1 kg), or add Printed Parts'],
   ['Heat-set inserts', 'Fitted', 'You fit them, or they come fitted with Printed Parts'],
-  ['Wiring', 'Done and bench-tested', 'You wire it, following the guide'],
-  ['Main electronics', 'Included', 'You buy them from the shopping list'],
+  ['Wiring', 'Done and bench-tested', 'You wire it, or add the Sensor, Pump and Light Packs'],
+  ['Main electronics', 'Included', 'You buy them from the shopping list, or add the Brain Box and Motion Pack'],
   ['Small specialty hardware', 'Included', 'Included in the hardware kit'],
-  ['Motion board firmware and software', 'Installed', 'You flash and install, step by step'],
+  ['Motion board firmware and software', 'Installed', 'You flash and install, step by step, or add the Brain Box'],
   ['IKEA VITTSJÖ shelf', 'Not included', 'Not included'],
   ['Tools you need', 'Screwdrivers, a hex key', '3D printer (not with Printed Parts), soldering iron, wire strippers'],
 ];
@@ -32,8 +32,13 @@ const rows: [string, string, string][] = [
     {
       addOns.length > 0 && (
         <>
-          <h2 class="mt-16 text-2xl font-bold">Add to the Maker Kit</h2>
-          <div class="mt-4 grid gap-6 md:grid-cols-2">
+          <h2 id="add-ons" class="mt-16 text-2xl font-bold">Add to the Maker Kit</h2>
+          <p class="mt-2 max-w-3xl text-soil-700">
+            Each add-on takes one part of the build off your hands: its parts come off your shopping list, and its steps in
+            the guide shrink or disappear. Pick the ones you'd rather not do. Printed parts are their own add-on, so if you can
+            print, every pack still works for you. Add all of them and you're close to the Pre-Wired Kit.
+          </p>
+          <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {addOns.map((p) => <ProductCard product={p} />)}
           </div>
         </>

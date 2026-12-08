@@ -31,7 +31,7 @@
       "handle": "maker-kit",
       "title": "Herman Maker Kit",
       "blurb": "The print files plus the small, fiddly hardware nobody has in the drawer. You print, wire and build.",
-      "description": "For makers. You get the print files for every part as a download, plus a hardware kit of the specialty bits that are cheap but annoying to buy in ones and twos. You source the main electronics from the shopping list in the guide, print the parts, and follow the full build track: gantry, wiring, flashing the motion board and installing the software. No 3D printer? Add the Printed Parts and we print them for you.",
+      "description": "For makers. You get the print files for every part as a download, plus a hardware kit of the specialty bits that are cheap but annoying to buy in ones and twos. You source the main electronics from the shopping list in the guide, print the parts, and follow the full build track: gantry, wiring, flashing the motion board and installing the software. Any part you'd rather not do, from the printing to the soldering to flashing the boards, comes as an add-on.",
       "price": { "amount": "0.00", "currencyCode": "USD" },
       "priceLabel": "Price coming soon",
       "variantId": "fixture-maker-kit",
@@ -67,14 +67,154 @@
       "variantId": "fixture-printed-parts",
       "availableForSale": false,
       "guideTrack": "diy",
-      "difficulty": "Saves the printing (2–3 days) and the hour of fitting inserts.",
+      "difficulty": "The printing (2–3 days) and the hour of fitting inserts.",
       "includes": [
         "Every printed part for one planter",
         "Heat-set inserts already pressed in"
       ],
       "youProvide": [
         "The Maker Kit, which this adds to"
-      ]
+      ],
+      "steps": {
+        "print-the-parts": "Your parts arrive printed with their inserts already in. Skip this step and the next, and go straight to the shelf.",
+        "heat-set-inserts": "Your inserts are already in. Skip this step."
+      }
+    },
+    {
+      "handle": "sensor-pack",
+      "title": "Herman Sensor Pack",
+      "addOn": "maker-kit",
+      "blurb": "All four soil sensors, soldered, sealed and cabled, with the hubs. Plug them in and go.",
+      "description": "The fiddliest wiring in the build, done for you. Each sensor arrives with its address pads soldered, so all four answer on their own address, and every cable is made up and heat-shrunk. You mount the hubs and plug the cables in.",
+      "price": { "amount": "0.00", "currencyCode": "USD" },
+      "priceLabel": "Price coming soon",
+      "variantId": "fixture-sensor-pack",
+      "availableForSale": false,
+      "guideTrack": "diy",
+      "difficulty": "The small soldering on the sensors and making up their cables.",
+      "includes": [
+        "4 Adafruit STEMMA capacitive soil sensors, address pads soldered",
+        "3 STEMMA QT 5-port hubs",
+        "4 STEMMA QT cables, 200 mm, one per sensor",
+        "2 STEMMA QT cables, 500 mm, heat-shrunk, sub hubs to the branch hub",
+        "STEMMA QT to Dupont cable, 200 mm, with its 5-pin housing fitted"
+      ],
+      "youProvide": [
+        "The Maker Kit, which this adds to",
+        "The printed sub hubs, printed yourself or from Printed Parts"
+      ],
+      "steps": {
+        "wire-the-sensors": "Your sensors arrive with their addresses set and their cables made up and sealed. Skip the soldering; you still mount the hubs and plug everything in."
+      }
+    },
+    {
+      "handle": "pump-pack",
+      "title": "Herman Pump Pack",
+      "addOn": "maker-kit",
+      "blurb": "The pump with its diode, fuse and leads made up, and the tubing cut.",
+      "description": "The pump arrives ready to connect: the flyback diode is fitted the right way round in its two lever nuts, the 1 A fuse is in line, and the leads to the motion board are crimped. The tubing comes cut, with its fittings.",
+      "price": { "amount": "0.00", "currencyCode": "USD" },
+      "priceLabel": "Price coming soon",
+      "variantId": "fixture-pump-pack",
+      "availableForSale": false,
+      "guideTrack": "diy",
+      "difficulty": "Building the pump harness, and the one mistake in it that costs a board.",
+      "includes": [
+        "12 V peristaltic pump",
+        "Pump harness: 1N5822 flyback diode in two lever nuts, labelled +",
+        "1 A fast-blow fuse in an inline holder",
+        "18 AWG leads, with crimped ferrules for the motion board's terminal",
+        "Tubing and barb fittings"
+      ],
+      "youProvide": [
+        "The Maker Kit, which this adds to"
+      ],
+      "steps": {
+        "wire-the-pump": "Your pump harness arrives made up, with the diode already fitted and checked. Skip building the blocks; you still land the two leads on the board's HB terminal."
+      }
+    },
+    {
+      "handle": "light-pack",
+      "title": "Herman Light Pack",
+      "addOn": "maker-kit",
+      "blurb": "The LED strip cut to length, with its cable soldered on and sealed.",
+      "description": "The LED strip arrives cut to 1 m, with its 3-wire cable soldered to the input end and sealed in heat shrink, plus the fuse and lever nuts that join it to the electronics box.",
+      "price": { "amount": "0.00", "currencyCode": "USD" },
+      "priceLabel": "Price coming soon",
+      "variantId": "fixture-light-pack",
+      "availableForSale": false,
+      "guideTrack": "diy",
+      "difficulty": "Soldering the strip's cable.",
+      "includes": [
+        "WS2811 12 V addressable LED strip, 60 LEDs/m, cut to 1 m",
+        "3-conductor 20 AWG cable, about 60 cm, soldered and heat-shrunk",
+        "2 A fast-blow fuse in an inline holder",
+        "3 lever nuts for the joins in the electronics box"
+      ],
+      "youProvide": [
+        "The Maker Kit, which this adds to"
+      ],
+      "steps": {
+        "wire-the-led-strip": "Your strip arrives with its cable soldered on and sealed. Skip the soldering; you still make the connections in the electronics box."
+      }
+    },
+    {
+      "handle": "motion-pack",
+      "title": "Herman Motion Pack",
+      "addOn": "maker-kit",
+      "blurb": "The rail, motor, belt and pulleys, with the home switch already rewired. One box instead of five orders.",
+      "description": "Every part that moves the watering carriage, in one bag: the rail with its gantry plate, the motor, the belt and pulleys, the cable chain, and the home switch, rewired so it can't short the motion board. You assemble the gantry with your printed parts.",
+      "price": { "amount": "0.00", "currencyCode": "USD" },
+      "priceLabel": "Price coming soon",
+      "variantId": "fixture-motion-pack",
+      "availableForSale": false,
+      "guideTrack": "diy",
+      "difficulty": "Sourcing the motion parts, and rewiring the home switch.",
+      "includes": [
+        "1000 mm 2020 aluminum rail, with its gantry plate",
+        "NEMA 17 stepper motor, 42 × 23 mm, with its cable",
+        "GT2 belt, drive pulley and 3 idler pulleys",
+        "Belt tensioner block and 4 M5 T-nuts",
+        "Home switch, rewired and checked",
+        "S10 cable chain, 1 m"
+      ],
+      "youProvide": [
+        "The Maker Kit, which this adds to",
+        "The printed gantry parts, printed yourself or from Printed Parts"
+      ],
+      "steps": {
+        "wire-the-limit-switch": "Your home switch arrives rewired and checked. Skip this step, and plug it into X-STOP when you route the cables."
+      }
+    },
+    {
+      "handle": "brain-box",
+      "title": "Herman Brain Box",
+      "addOn": "maker-kit",
+      "blurb": "The motion board flashed, the Raspberry Pi set up, and the power wired. No flashing, no terminal.",
+      "description": "The electronics that run Herman, ready to go: the SKR Pico flashed with Herman's firmware, the Raspberry Pi with its SD card set up and the software installed, the cable that joins them, and the 12 V supply with its jack, main fuse and busbar wired. You mount them in the printed electronics box.",
+      "price": { "amount": "0.00", "currencyCode": "USD" },
+      "priceLabel": "Price coming soon",
+      "variantId": "fixture-brain-box",
+      "availableForSale": false,
+      "guideTrack": "diy",
+      "difficulty": "Flashing the board, installing the software and wiring the power.",
+      "includes": [
+        "BTT SKR Pico motion board, flashed with Herman's firmware",
+        "Raspberry Pi 3 A+ with a 32 GB microSD card, Herman installed",
+        "The 5-wire cable that joins the Pi to the motion board",
+        "12 V power supply, 5 A or more",
+        "Panel-mount DC jack, 5 A main fuse and the busbar, wired"
+      ],
+      "youProvide": [
+        "The Maker Kit, which this adds to",
+        "The printed electronics box, printed yourself or from Printed Parts"
+      ],
+      "steps": {
+        "flash-the-pico": "Your motion board arrives flashed. Skip this step.",
+        "wire-the-power": "Your supply, jack, main fuse and busbar arrive wired. Mount them in the box, then do the first power-up check at the end of this step.",
+        "connect-pi-and-pico": "The 5-wire cable is in your Brain Box, with the motion board. Fit it exactly as below.",
+        "install-the-software": "Your SD card arrives with Raspberry Pi OS and Herman installed. Skip to part 3, Check it's up."
+      }
     }
   ]
 }

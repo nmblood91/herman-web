@@ -7,4 +7,4 @@ The **Pre-Wired Kit** is for people who want to build a shelf, not electronics. 
 
 The **Maker Kit** is for makers. You get the print files and a kit of small specialty hardware, buy the main electronics yourself from our shopping list, and do the printing and wiring.
 
-No 3D printer? Add **Printed Parts** to the Maker Kit. Every part arrives printed with its heat-set inserts already in, and you do just the wiring and the build. [Compare them side by side](/shop/).
+In between, **add-ons** let you hand us any part of the Maker build you'd rather not do. **Printed Parts** if you don't have a 3D printer. The **Sensor**, **Pump** and **Light Packs** if you'd rather skip the soldering. The **Motion Pack** saves sourcing the motion parts, and the **Brain Box** saves flashing and wiring the electronics. [Compare them side by side](/shop/).

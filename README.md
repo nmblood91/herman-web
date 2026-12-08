@@ -3,7 +3,7 @@
 This repo is the public website for Herman, the self-watering planter shelf. It holds:
 
 - the home page;
-- the shop: the Pre-Wired Kit and the Maker Kit, with Printed Parts as an add-on to the Maker Kit;
+- the shop: the Pre-Wired Kit and the Maker Kit, with add-ons (Printed Parts and five packs) that take parts of the Maker build off the buyer's hands;
 - the FAQ, support and legal pages;
 - the interactive build and setup guide.
 
@@ -95,10 +95,11 @@ The viewer's code (Google's `model-viewer`) only loads on pages that have a mode
 ## Shopify setup (when you're ready to sell)
 
 1. Create the store. On the Basic plan, use the **Headless** sales channel (free) to get a **Storefront API** public access token.
-2. Create three products with these exact **handles**:
-   - `pre-wired-kit`
-   - `maker-kit`
-   - `printed-parts` (the add-on; its `addOn` field in the fixture names the kit it goes with)
+2. Create the products with these exact **handles**:
+   - the kits: `pre-wired-kit`, `maker-kit`;
+   - the Maker Kit's add-ons: `printed-parts`, `sensor-pack`, `pump-pack`, `light-pack`, `motion-pack`, `brain-box`.
+
+   An add-on's `addOn` field in the fixture names the kit it goes with. Its `steps` field holds the note shown at the top of each guide step it changes, so a new add-on needs no edits to the step pages.
 
    The handles are how the site matches Shopify products to the copy in `fixtures/products.json`. Price, stock and the main image come from Shopify. The lists of what's included come from the fixture.
 3. The print files are **not** delivered by Shopify. They live on your server behind the owner sign-in; see *Paid downloads*.
@@ -142,7 +143,7 @@ The guide's front page and each track's step list are public, so shoppers can se
 3. Find each kit's product ID. It's the number at the end of the product's admin URL (`…/products/1234567890`), and the full ID is `gid://shopify/Product/1234567890`.
 4. Add these GitHub secrets:
    - `CUSTOMER_ACCOUNT_CLIENT_ID`, `CUSTOMER_ACCOUNT_CLIENT_SECRET`;
-   - `KIT_PREWIRED_PRODUCTS` and `KIT_DIY_PRODUCTS`: each kit's product IDs (or exact titles), comma-separated. `diy` is the Maker Kit: put both the Maker Kit and Printed Parts in `KIT_DIY_PRODUCTS`, so Printed Parts buyers get the print files and the guide too;
+   - `KIT_PREWIRED_PRODUCTS` and `KIT_DIY_PRODUCTS`: each kit's product IDs (or exact titles), comma-separated. `diy` is the Maker Kit: put the Maker Kit and every add-on in `KIT_DIY_PRODUCTS`, so add-on buyers get the print files and the guide too;
    - `GUIDE_COOKIE_SECRET`: a long random string. Changing it later signs everyone out.
 5. Deploy. Then sign in with an account that has a real test order, and with one that has no order.
 
@@ -162,7 +163,7 @@ The `/downloads/` page, also linked from **Account**, gives signed-in owners the
   - an id, a title and a description;
   - a version;
   - the file name;
-  - the kits that get it: `diy` for the Maker Kit (and Printed Parts), `prewired` for the Pre-Wired Kit.
+  - the kits that get it: `diy` for the Maker Kit (and its add-ons), `prewired` for the Pre-Wired Kit.
 
   The downloads page and the PHP that hands out the files both read it.
 - **The files** go in `public_html/_files/` on Hostinger. Upload them through hPanel's File Manager or over FTP. They don't go in git. Apache refuses to serve that folder directly, and the deploy never touches it.

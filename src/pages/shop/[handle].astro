@@ -46,7 +46,7 @@ const demo = !shopifyConfigured && import.meta.env.DEV;
         <div class="mt-6">
           <AddToCart client:load variantId={p.variantId} available={p.availableForSale} demo={demo} supportEmail={site.supportEmail} title={p.title} />
         </div>
-        <p class="mt-4 text-sm text-soil-500"><strong>Effort:</strong> {p.difficulty}</p>
+        <p class="mt-4 text-sm text-soil-500"><strong>{p.addOn ? 'Saves you:' : 'Effort:'}</strong> {p.difficulty}</p>
       </div>
     </div>
 

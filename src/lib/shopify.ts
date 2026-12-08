@@ -28,6 +28,8 @@ export interface Product {
   guideTrack: string;
   // Set on an add-on: the handle of the kit it is bought alongside.
   addOn?: string;
+  // An add-on's note at the top of each guide step it changes, by step slug.
+  steps?: Record<string, string>;
   difficulty: string;
   includes: string[];
   kitContents?: string[];
@@ -103,6 +105,16 @@ export async function getProducts(): Promise<Product[]> {
       };
     }),
   );
+}
+
+// The add-ons that change a guide step, with their note for it. Read from the
+// fixture, not Shopify: this is site copy, and step pages build without a
+// network call each.
+export function addOnNotesFor(step: string): { handle: string; title: string; note: string }[] {
+  return (fixtures.products as Fixture[]).flatMap((f) => {
+    const note = (f as { steps?: Record<string, string> }).steps?.[step];
+    return note ? [{ handle: f.handle, title: f.title, note }] : [];
+  });
 }
 
 export async function getProduct(handle: string): Promise<Product | undefined> {

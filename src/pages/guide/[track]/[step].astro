@@ -10,6 +10,7 @@ import Video from '../../../components/guide/Video.astro';
 import Model3D from '../../../components/guide/Model3D.astro';
 import WalkthroughPlaceholder from '../../../components/guide/WalkthroughPlaceholder.astro';
 import { tracks } from '../../../data/tracks';
+import { addOnNotesFor } from '../../../lib/shopify';
 
 export async function getStaticPaths() {
   const all = await getCollection('steps');
@@ -40,6 +41,8 @@ const d = entry.data;
 const skills = await getEntries(d.skills);
 const here = `/guide/${track.id}/${entry.id}/`;
 const nextHref = next ? `/guide/${track.id}/${next.slug}/` : `/guide/${track.id}/`;
+// Only the Maker build has add-ons; in the Pre-Wired build it's all done already.
+const addOnNotes = track.id === 'diy' ? addOnNotesFor(entry.id) : [];
 ---
 
 <Guide title={d.title} description={d.summary} track={track} stepTitles={stepTitles} current={entry.id}>
@@ -92,6 +95,14 @@ const nextHref = next ? `/guide/${track.id}/${next.slug}/` : `/guide/${track.id}
 
   {d.video ? <Video id={d.video.id} start={d.video.start} title={d.video.title ?? d.title} /> : d.walkthrough && <WalkthroughPlaceholder {...d.walkthrough} />}
   {d.model && <Model3D src={d.model.src} alt={d.model.alt} />}
+
+  {
+    addOnNotes.map((a) => (
+      <Callout type="tip" title={`Bought the ${a.title.replace(/^Herman /, '')}?`}>
+        <p>{a.note}</p>
+      </Callout>
+    ))
+  }
 
   <article class="prose prose-stone max-w-none prose-headings:text-leaf-900 prose-a:text-leaf-700 prose-pre:bg-soil-900">
     <Content components={{ Callout, Shot, Todo, Photo, Video, Model3D }} />
