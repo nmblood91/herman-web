@@ -104,7 +104,7 @@
         "The printed sub hubs, printed yourself or from Printed Parts"
       ],
       "steps": {
-        "wire-the-sensors": "Your sensors arrive with their addresses set and their cables made up and sealed. Skip the soldering; you still mount the hubs and plug everything in."
+        "wire-the-sensors": "Your sensors arrive addressed, labeled 1 to 4 and cabled to their hubs. Skip this step."
       }
     },
     {
@@ -130,7 +130,7 @@
         "The Maker Kit, which this adds to"
       ],
       "steps": {
-        "wire-the-pump": "Your pump harness arrives made up, with the diode already fitted and checked. Skip building the blocks; you still land the two leads on the board's HB terminal."
+        "wire-the-pump": "Your pump arrives with its harness made up and the diode fitted and checked. Skip this step."
       }
     },
     {
@@ -155,7 +155,7 @@
         "The Maker Kit, which this adds to"
       ],
       "steps": {
-        "wire-the-led-strip": "Your strip arrives with its cable soldered on and sealed. Skip the soldering; you still make the connections in the electronics box."
+        "wire-the-led-strip": "Your strip arrives with its cable soldered on, sealed and labeled. Skip this step."
       }
     },
     {
@@ -183,7 +183,7 @@
         "The printed gantry parts, printed yourself or from Printed Parts"
       ],
       "steps": {
-        "wire-the-limit-switch": "Your home switch arrives rewired and checked. Skip this step, and plug it into X-STOP when you route the cables."
+        "wire-the-limit-switch": "Your home switch arrives rewired and checked. Skip this step, and it plugs into X-STOP when you connect the modules."
       }
     },
     {

@@ -4,6 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import TrackSteps from '../../../components/guide/TrackSteps';
 import OwnerStatus from '../../../components/guide/OwnerStatus';
 import { tracks } from '../../../data/tracks';
+import fixtures from '../../../../fixtures/products.json';
 
 export function getStaticPaths() {
   return tracks.map((track) => ({ params: { track: track.id }, props: { track } }));
@@ -11,10 +12,20 @@ export function getStaticPaths() {
 
 const { track } = Astro.props;
 const all = await getCollection('steps');
-const steps = track.steps.map((slug) => {
+const info = (slug: string) => {
   const e = all.find((s) => s.id === slug)!;
   return { slug, title: e.data.title, summary: e.data.summary, time: e.data.time };
-});
+};
+const product = (handle?: string) => fixtures.products.find((p) => p.handle === handle);
+const stages = track.stages.map((s) => ({
+  title: s.title,
+  description: s.description,
+  anyOrder: s.anyOrder,
+  modules: s.modules.map((m) => {
+    const p = product(m.addOn);
+    return { title: m.title, addOn: p && { handle: p.handle, title: p.title }, steps: m.steps.map(info) };
+  }),
+}));
 const others = tracks.filter((t) => t.id !== track.id);
 ---
 
@@ -29,7 +40,7 @@ const others = tracks.filter((t) => t.id !== track.id);
       <OwnerStatus client:idle returnTo={`/guide/${track.id}/`} />
     </div>
     <div class="mt-6">
-      <TrackSteps client:load track={track.id} steps={steps} />
+      <TrackSteps client:load track={track.id} stages={stages} />
     </div>
     <p class="mt-10 text-sm text-soil-700">
       Other tracks: {others.map((t, i) => <>{i > 0 && ' · '}<a href={`/guide/${t.id}/`}>{t.title}</a></>)}

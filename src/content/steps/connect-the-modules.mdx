@@ -1,0 +1,98 @@
+---
+title: Connect the modules
+summary: Join every module to the electronics box. The supply stays unplugged until the end.
+time: 45 min
+tools:
+  - Small flat screwdriver
+  - Wire strippers
+parts:
+  - 2 A fast-blow fuse and holder
+  - 3 lever nuts
+  - 22 AWG wire for the LED data and ground leads
+checklist:
+  - The motor is in the X socket
+  - The home switch is in X-STOP, after the check in its step
+  - The pump's HB + lead is in HB 12/24V, and its HB IO21 lead is in IO21
+  - The LED data lead is on the RGB header's middle pin (IO24), and its 5V pin is empty
+  - The LED grounds meet in the 3-way Wago, and its +12 V comes through the 2 A fuse
+  - The sensor cable is on Pi pins 1, 3, 5 and 9
+  - The power supply was plugged in last
+walkthrough:
+  format: "camera"
+  length: "8 min"
+  beats:
+    - "The order: everything in, power last"
+    - "Motor and home switch"
+    - "The pump's two leads into the HB terminal"
+    - "The LED strip: the box side, then the three lever nuts"
+    - "The sensor bus onto the Pi header"
+    - "A last look before the supply goes in"
+skills:
+  - screw-terminals
+  - lever-connectors
+  - stripping-wire
+  - reading-polarity-and-pinouts
+---
+
+Every module is in place. This step joins each one to the electronics box. Leave the power supply **unplugged** until the last line.
+
+<Callout type="warning">
+Never plug or unplug anything while the supply is in. Connect everything first, check it, then plug in the supply.
+</Callout>
+
+## Motor and home switch
+
+- The **motor** cable goes in the board's **X** socket.
+- The **home switch** goes in **X-STOP**, but only after the check at the end of [Wire the home switch](../wire-the-limit-switch/). Straight from the Motion Pack, it's already checked.
+
+## Pump
+
+The two ferruled leads go into the board's **HB** screw terminal:
+
+- **HB +** (the fused lead) into **12/24V**.
+- **HB IO21** into **IO21**.
+
+## LED strip
+
+First the box side, then the strip's cable joins it in three lever nuts:
+
+```
+             inside the electronics box                     out to the strip
+Busbar +12V ──[2 A fuse]─────────── lever nut ─┐
+RGB "IO24" (middle) ─────────────── lever nut ─┼── 3-conductor cable ──► strip
+RGB "GND" ─────┐                               │   (+12V, DATA, GND)
+Busbar GND ────┼── 3-way Wago ───── lever nut ─┘
+```
+
+1. **Data:** a 22 AWG lead from the RGB header's **middle pin (IO24)** to a lever nut.
+2. **Ground:** a 22 AWG lead from the RGB header's **GND** into the **3-way Wago** beside the busbar, with a lead from the busbar's ground. A third lead from that Wago goes to a lever nut.
+3. **Power:** from the busbar's +12 V through the **2 A fuse** to a lever nut.
+4. **Leave the RGB header's 5V pin empty.**
+5. **The strip's cable:** +12V, DATA and GND each into the lever nut with the matching box lead.
+
+<Callout type="caution" title="Find the right connector">
+The **RGB** header is one of the two 3-pin connectors set **in** from the bottom edge of the SKR Pico, on the **left**; E0-STOP is the one on the right. It is **not** in the row along the edge. The board's pinout prints its label in a confusing place, so go by position.
+</Callout>
+
+<Shot desc="The SKR Pico with the RGB header circled, and the data and ground wires plugged into its middle and outer pins." />
+
+## Sensors
+
+The branch hub's Dupont cable goes onto the Pi header:
+
+| Wire | Pi pin |
+|---|---|
+| 3.3 V (red) | 1 |
+| SDA (blue) | 3 |
+| SCL (yellow) | 5 |
+| GND (black) | **9** |
+
+<Shot desc="The Pi header with the motion board cable on pins 2–10 and the sensor cable on 1, 3, 5 and 9." />
+
+<Callout type="caution">
+The sensor ground goes on **pin 9**. Pin 6 is taken by the motion board cable.
+</Callout>
+
+## Power last
+
+Look over every connection once more against the checklist below. Then plug in the supply.

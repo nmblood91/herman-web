@@ -1,9 +1,8 @@
 ---
 title: Wire the pump
-summary: Connect the pump to the HB terminal through its fuse, with the flyback diode across the pump.
+summary: Build the pump's harness, with the flyback diode across the pump and the fuse in its + lead.
 time: 30 min
 tools:
-  - Small flat screwdriver
   - Wire strippers
   - Multimeter (optional)
 parts:
@@ -11,9 +10,10 @@ parts:
   - 1N5822 flyback diode (hardware kit)
   - 2 × 3-way lever nuts
   - 1 A fast-blow fuse and holder
+  - 18 AWG wire, and the 2 ferruled leads from the kit
 checklist:
   - The diode's striped end is on the + block
-  - The fuse is between the board's HB 12/24V terminal and the + block
+  - The fuse is in the lead to the + block, and that lead is labeled HB +
   - The + block is labeled
 walkthrough:
   format: "camera"
@@ -27,32 +27,35 @@ walkthrough:
 skills:
   - stripping-wire
   - lever-connectors
-  - screw-terminals
   - multimeter-basics
   - reading-polarity-and-pinouts
 ---
 
-The pump plugs into the board's **HB** screw terminal. The board switches the pump's ground side, so the **HB 12/24V terminal is live whenever the board has power**, even when the pump is off.
+This step makes the pump module: the pump with its harness, ending in two ferruled leads. It is done on the bench. The leads go into the board's **HB** screw terminal in [Connect the modules](../connect-the-modules/).
+
+The board switches the pump's ground side, so the **HB 12/24V terminal is live whenever the board has power**, even when the pump is off.
 
 ## The flyback diode is required
 
 A pump is a motor. When it switches off, it kicks back a voltage spike that can destroy the switch on the board. The diode gives that spike somewhere safe to go. It sits **across the pump**, on two lever connectors right next to the pump:
 
 ```
-HB "12/24V" ──[1 A fuse]──► "+" block ──► Pump (+)
-                              │
-                         striped end
-                           1N5822
-                              │
-HB "IO21"  ──────────────► "−" block ──► Pump (−)
+to HB "12/24V" ◄── ferrule ──[1 A fuse]──► "+" block ──► Pump (+)
+                                              │
+                                         striped end
+                                           1N5822
+                                              │
+to HB "IO21"   ◄── ferrule ──────────────► "−" block ──► Pump (−)
 ```
 
 <Shot desc="The two lever nuts next to the pump, with the diode across them, its striped end on the + block, and the + block labeled." />
 
-1. **+ block:** the fused lead from **HB 12/24V**, the diode's **striped end**, and the pump's **+** lead.
-2. **− block:** the lead from **HB IO21**, the diode's plain end, and the pump's **−** lead.
+1. **+ block:** the fused 18 AWG lead, the diode's **striped end**, and the pump's **+** lead.
+2. **− block:** the other 18 AWG lead, the diode's plain end, and the pump's **−** lead.
 3. Keep the leads from the blocks to the pump short, under 10 cm, and run them together.
-4. **Label the + block.** Putting the diode back the wrong way round is the one mistake here that costs a board.
+4. **Label the + block,** and label the far ends of the leads **HB +** (the fused one) and **HB IO21**. Putting the diode back the wrong way round is the one mistake here that costs a board.
+
+The far ends of the two leads take the crimped ferrules from your kit.
 
 <Callout type="warning" title="Striped end to +">
 A diode fitted backwards doesn't show at power-up. It shorts the first time the pump runs, and blows the 1 A fuse, if you're lucky. Check before you power on: the stripe must sit in the same block as the fuse lead and the pump's **+**. If you have a multimeter, also measure across the pump terminals both ways with the board **off**. One way reads the motor, the other reads the diode. A dead short either way means the diode is reversed or a lead is bridged.

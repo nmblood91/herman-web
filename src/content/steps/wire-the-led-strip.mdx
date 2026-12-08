@@ -1,58 +1,44 @@
 ---
 title: Wire the LED strip
-summary: Data from the motion board's RGB header, 12 V from the power busbar through a 2 A fuse.
+summary: Solder the 3-wire cable to the strip's input end and seal it. It joins the electronics box later.
 time: 30 min
 tools:
+  - Soldering iron and solder
   - Wire strippers
+  - Heat shrink and a heat source
 parts:
   - WS2811 12 V LED strip, 1 m
-  - 2 A fast-blow fuse and holder
-  - 3-way Wago for the grounds (hardware kit)
-  - 3 lever nuts, where the strip's cable meets the box wiring
-  - About 2 ft of 3-conductor 20 AWG cable out to the strip, and 22 AWG for the data and ground leads at the board
+  - About 2 ft of 3-conductor 20 AWG cable
+  - Heat shrink
 checklist:
-  - The data wire is on the RGB header's middle pin (IO24)
-  - The RGB header's 5V pin is empty
-  - The strip's ground, the busbar's ground and the RGB header's ground meet in the 3-way Wago in the electronics box
-  - The strip's 12 V comes from the busbar through the 2 A fuse
-  - The strip's cable meets the box wiring in three lever nuts inside the electronics box
+  - The cable is on the strip's input end, where the arrows start
+  - +12 V, data (DIN) and ground each go to the pad with the same label
+  - Each joint is sealed in heat shrink, with no bare copper showing
+  - The cable's far end is labeled +12V, DATA and GND
 walkthrough:
   format: "camera"
   length: "5 min"
   beats:
-    - "Finding the RGB header by its position on the board"
-    - "Data to IO24, into the strip's input end (follow the arrows)"
-    - "The three grounds meeting in their own 3-way Wago in the electronics box"
-    - "12 V from the busbar through the 2 A fuse"
-    - "Leaving the header's 5V pin empty"
-    - "The strip's cable meeting the box wiring in three lever nuts"
+    - "Finding the input end: the arrows point away from it"
+    - "The three pads: +12 V, DIN and GND"
+    - "Heat shrink on first, then tinning and soldering each wire"
+    - "Sealing the joints"
+    - "Labeling the far end for the electronics box"
 skills:
   - stripping-wire
-  - lever-connectors
-  - reading-polarity-and-pinouts
+  - soldering-a-wire-to-a-pad
+  - heat-shrink
 ---
 
-The strip's data signal comes from the motion board's **RGB** header, which boosts it to the strength the strip needs. Its power comes from the **12 V busbar**, not from the board.
+This step makes the light module: the strip with its cable on. It is done on the bench, away from the shelf. The cable joins the electronics box in [Connect the modules](../connect-the-modules/).
 
-<Callout type="caution" title="Find the right connector">
-The **RGB** header is one of the two 3-pin connectors set **in** from the bottom edge of the SKR Pico, on the **left**; E0-STOP is the one on the right. It is **not** in the row along the edge. The board's pinout prints its label in a confusing place, so go by position.
-</Callout>
+1. **Find the input end.** The arrows printed on the strip point away from it.
+2. **Slide the heat shrink onto the cable first.** It can't go on once the wires are soldered.
+3. **Solder each wire to its pad:** the cable's +12 V to **+12V**, data to **DIN**, ground to **GND**.
+4. **Shrink the heat shrink** over the three joints so no copper shows.
+5. **Label the far end** of each wire: +12V, DATA, GND.
 
-<Shot desc="The SKR Pico with the RGB header circled, and the data and ground wires plugged into its middle and outer pins." />
-
-```
-             inside the electronics box                     out to the strip
-Busbar +12V ──[2 A fuse]─────────── lever nut ─┐
-RGB "IO24" (middle) ─────────────── lever nut ─┼── 3-conductor cable ──► strip
-RGB "GND" ─────┐                               │   (+12V, DATA, GND)
-Busbar GND ────┼── 3-way Wago ───── lever nut ─┘
-```
-
-1. **Data:** the RGB header's **middle pin (IO24)** to the strip's data input (DIN). The arrows on the strip point away from the input end.
-2. **Ground:** the RGB header's **GND**, the busbar's ground and the strip's ground all meet in their own **3-way Wago in the electronics box**, beside the busbar.
-3. **Power:** the strip's +12 V from the busbar, through a **2 A fuse**.
-4. **Leave the RGB header's 5V pin empty.**
-5. **The strip's cable:** its three wires, +12 V, data and ground, meet the box wiring in **three lever nuts** inside the electronics box, one per wire.
+<Shot desc="The strip's input end with the three wires soldered on, before and after the heat shrink." />
 
 <Callout type="note">
 Use a **12 V** strip. A 5 V strip would pull its power through the motion board and starve the Raspberry Pi.
