@@ -28,13 +28,13 @@
       ]
     },
     {
-      "handle": "print-it-yourself",
-      "title": "Herman Print-It-Yourself",
+      "handle": "maker-kit",
+      "title": "Herman Maker Kit",
       "blurb": "The print files plus the small, fiddly hardware nobody has in the drawer. You print, wire and build.",
-      "description": "For makers with a 3D printer. You get the print files for every part as a download, plus a hardware kit of the specialty bits that are cheap but annoying to buy in ones and twos. You source the main electronics from the shopping list in the guide, print the parts, and follow the full build track: gantry, wiring, flashing the motion board and installing the software.",
+      "description": "For makers. You get the print files for every part as a download, plus a hardware kit of the specialty bits that are cheap but annoying to buy in ones and twos. You source the main electronics from the shopping list in the guide, print the parts, and follow the full build track: gantry, wiring, flashing the motion board and installing the software. No 3D printer? Add the Printed Parts and we print them for you.",
       "price": { "amount": "0.00", "currencyCode": "USD" },
       "priceLabel": "Price coming soon",
-      "variantId": "fixture-print-it-yourself",
+      "variantId": "fixture-maker-kit",
       "availableForSale": false,
       "guideTrack": "diy",
       "difficulty": "A few evenings. Needs a 3D printer, a soldering iron for heat-set inserts, a multimeter, and comfort with basic wiring.",
@@ -51,9 +51,29 @@
       ],
       "youProvide": [
         "An IKEA VITTSJÖ shelf, bought separately",
-        "A 3D printer and about 1.3 kg of PETG or PLA",
+        "A 3D printer and about 1 kg of PETG or PLA, or the Printed Parts add-on",
         "The main electronics, from the shopping list in the build guide",
         "A water reservoir, pots, soil and plants"
+      ]
+    },
+    {
+      "handle": "printed-parts",
+      "title": "Herman Printed Parts",
+      "addOn": "maker-kit",
+      "blurb": "An add-on to the Maker Kit: every part printed for you, with the heat-set inserts already in.",
+      "description": "For makers without a 3D printer, or without the time. We print every part of the planter and press its heat-set inserts in, so it arrives ready to build. Add it to a Maker Kit, which brings the print files, the hardware kit and the build guide; you then skip printing and fitting the inserts and start at the gantry.",
+      "price": { "amount": "0.00", "currencyCode": "USD" },
+      "priceLabel": "Price coming soon",
+      "variantId": "fixture-printed-parts",
+      "availableForSale": false,
+      "guideTrack": "diy",
+      "difficulty": "Saves the printing (2–3 days) and the hour of fitting inserts.",
+      "includes": [
+        "Every printed part for one planter",
+        "Heat-set inserts already pressed in"
+      ],
+      "youProvide": [
+        "The Maker Kit, which this adds to"
       ]
     }
   ]

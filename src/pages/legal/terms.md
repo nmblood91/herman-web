@@ -11,7 +11,8 @@ These terms cover buying a Herman kit, print files or hardware from this site.
 Herman is a kit for turning an IKEA VITTSJÖ shelf into a self-watering planter. **The shelf is not included.** You buy it yourself, and you put it together.
 
 - **Pre-Wired Kit:** printed parts, the wired and bench-tested electronics, and the hardware listed on the product page.
-- **Print-It-Yourself:** a download of the print files, and a kit of the small hardware listed on the product page. You source the rest of the parts, print the parts and do the wiring yourself.
+- **Maker Kit:** a download of the print files, and a kit of the small hardware listed on the product page. You source the rest of the parts, print the parts and do the wiring yourself.
+- **Printed Parts:** an add-on to the Maker Kit. The printed parts for one planter, with their heat-set inserts fitted. With it, you don't print the parts yourself.
 
 ## Sold as-is, with no warranty
 

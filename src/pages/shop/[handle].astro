@@ -32,9 +32,17 @@ const demo = !shopifyConfigured && import.meta.env.DEV;
         <h1 class="text-4xl font-bold text-leaf-900">{p.title}</h1>
         <p class="mt-2 text-2xl font-semibold">{priceText(p)}</p>
         <p class="mt-4 text-lg text-soil-700">{p.description}</p>
-        <p class="mt-4 rounded-lg bg-amber-50 px-4 py-3 text-amber-900">
-          <strong>IKEA VITTSJÖ shelf not included.</strong> Buy it from IKEA before you start. Herman is made to fit it.
-        </p>
+        {
+          p.addOn ? (
+            <p class="mt-4 rounded-lg bg-amber-50 px-4 py-3 text-amber-900">
+              <strong>An add-on to the <a href={`/shop/${p.addOn}/`}>Maker Kit</a>.</strong> On its own it's just the parts: the kit brings the hardware, the files and the guide.
+            </p>
+          ) : (
+            <p class="mt-4 rounded-lg bg-amber-50 px-4 py-3 text-amber-900">
+              <strong>IKEA VITTSJÖ shelf not included.</strong> Buy it from IKEA before you start. Herman is made to fit it.
+            </p>
+          )
+        }
         <div class="mt-6">
           <AddToCart client:load variantId={p.variantId} available={p.availableForSale} demo={demo} supportEmail={site.supportEmail} title={p.title} />
         </div>

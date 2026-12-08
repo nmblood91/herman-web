@@ -1,5 +1,5 @@
 {
-  "_note": "Paid downloads. 'file' is the file name in /_files/ on the server (upload it there with Hostinger's File Manager or FTP). 'kits' says who gets it: diy = Print-It-Yourself, prewired = Pre-Wired Kit. Both the downloads page and the PHP that hands out the files read this list.",
+  "_note": "Paid downloads. 'file' is the file name in /_files/ on the server (upload it there with Hostinger's File Manager or FTP). 'kits' says who gets it: diy = Maker Kit, prewired = Pre-Wired Kit. Both the downloads page and the PHP that hands out the files read this list.",
   "downloads": [
     {
       "id": "print-files",

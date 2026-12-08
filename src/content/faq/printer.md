@@ -3,4 +3,4 @@ question: Do I need a 3D printer?
 category: Building
 order: 20
 ---
-Only for Print-It-Yourself. With the Pre-Wired Kit every part comes printed. For Print-It-Yourself, any printer that handles PETG or PLA works. The parts use about 1.3 kg of filament. The print list that comes with the files gives the bed size the largest part needs.
+No. With the Pre-Wired Kit every part comes printed. With the Maker Kit you either print them yourself or add **Printed Parts**, and they arrive printed with the heat-set inserts already in. If you print them, any printer that handles PETG or PLA works. The parts use about 1 kg of filament. The print list that comes with the files gives the bed size the largest part needs.

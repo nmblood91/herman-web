@@ -20,6 +20,12 @@ const { product: p } = Astro.props;
   <p class="mt-1 text-lg font-semibold">{priceText(p)}</p>
   <p class="mt-3 flex-1 text-soil-700">{p.blurb}</p>
   <p class="mt-3 text-sm text-soil-500"><strong>Effort:</strong> {p.difficulty}</p>
-  <p class="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">IKEA VITTSJÖ shelf not included. Buy it separately.</p>
+  {
+    p.addOn ? (
+      <p class="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">An add-on: buy it with a Maker Kit.</p>
+    ) : (
+      <p class="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">IKEA VITTSJÖ shelf not included. Buy it separately.</p>
+    )
+  }
   <a class="btn btn-primary mt-5 self-start" href={`/shop/${p.handle}/`}>See what's included</a>
 </article>

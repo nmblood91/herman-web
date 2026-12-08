@@ -8,7 +8,7 @@ interface Download {
   kits: string[];
 }
 
-const kitNames: Record<string, string> = { diy: 'Print-It-Yourself', prewired: 'Pre-Wired Kit' };
+const kitNames: Record<string, string> = { diy: 'Maker Kit', prewired: 'Pre-Wired Kit' };
 
 type Status = { owner: boolean; kits: string[] } | 'loading' | 'unavailable';
 

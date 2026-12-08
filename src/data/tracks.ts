@@ -36,11 +36,11 @@ export const tracks: Track[] = [
   },
   {
     id: 'diy',
-    title: 'Print-It-Yourself build',
-    short: 'Print it yourself',
+    title: 'Maker build',
+    short: 'Maker',
     description:
-      'The full build: buy the electronics, print the parts, assemble the gantry, wire everything, flash the motion board and install the software.',
-    who: 'For the Print-It-Yourself kit.',
+      'The full build: buy the electronics, print the parts, assemble the gantry, wire everything, flash the motion board and install the software. With the Printed Parts add-on, skip the printing and the inserts.',
+    who: 'For the Maker Kit.',
     steps: [
       'before-you-start',
       'buy-the-parts',

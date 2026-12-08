@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 
 // Public: these teach techniques, not the build, so anyone can watch them,
-// including someone deciding whether the Print-It-Yourself kit is for them.
+// including someone deciding whether the Maker Kit is for them.
 const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
 const steps = await getCollection('steps');
 const usedBy = (id: string) => steps.filter((s) => s.data.skills.some((r) => r.id === id)).length;

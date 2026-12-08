@@ -26,6 +26,8 @@ export interface Product {
   variantId: string;
   availableForSale: boolean;
   guideTrack: string;
+  // Set on an add-on: the handle of the kit it is bought alongside.
+  addOn?: string;
   difficulty: string;
   includes: string[];
   kitContents?: string[];
