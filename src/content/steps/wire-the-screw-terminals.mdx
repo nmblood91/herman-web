@@ -1,6 +1,6 @@
 ---
 title: Wire the board's screw terminals
-summary: Fit the power and pump leads to the motion board's screw terminals, on the bench, before it goes in the box.
+summary: Fit the power leads and the pump's leads and lever nuts to the motion board's screw terminals, on the bench, before it goes in the box.
 time: 15 min
 tools:
   - Wire strippers
@@ -10,10 +10,11 @@ parts:
   - BTT SKR Pico, flashed
   - 14 AWG wire, red and black
   - 2 ferruled 18 AWG leads from the hardware kit
-  - Labels or tape and a pen
+  - 2 color-coded lever nuts for the pump, red and black
 checklist:
   - The red 14 AWG lead is in POWER +, and the black in POWER −
-  - The pump leads are in HB 12/24V and IO21, labeled HB + and HB IO21
+  - The pump leads are in HB 12/24V and IO21
+  - The 12/24V lead ends in the red lever nut, and the IO21 lead in the black
   - Every screw is tight, and a gentle tug doesn't pull a wire out
   - No stray strands touch a neighboring terminal
 walkthrough:
@@ -22,15 +23,17 @@ walkthrough:
   beats:
     - "Why the screw terminals go first: they're hard to reach once the board is in the box"
     - "The POWER leads, red to +"
-    - "The two pump leads into HB, and labeling them"
+    - "The two pump leads into HB"
+    - "Each pump lead into the lever nut of its color"
     - "The tug test"
 skills:
   - stripping-wire
   - screw-terminals
+  - lever-connectors
   - reading-polarity-and-pinouts
 ---
 
-The board's screw terminals are hard to reach once it's in the box, so fit their leads now, on the bench. Leave the far ends free: they go into the busbar in [Wire the power](../wire-the-power/) and into the pump's lever nuts in [Fit the pump and LED harnesses](../wire-the-box-harnesses/).
+The board's screw terminals are hard to reach once it's in the box, so fit their leads now, on the bench. The power leads' far ends stay free for the busbar in [Wire the power](../wire-the-power/). The pump's go into their lever nuts now, so the pump just pushes in at the end, in [Connect the modules](../connect-the-modules/).
 
 <Todo>
 Give the length of each lead, from the terminal to its Wago or lever nut in the box.
@@ -49,11 +52,11 @@ Check the polarity against the board's markings now. Reversed 12 V can destroy t
 
 ## Pump
 
-The two ferruled 18 AWG leads go into the **HB** terminal:
+The two ferruled 18 AWG leads go into the **HB** terminal, and each far end into its own lever nut. The lever nuts are color coded, so the color tells them apart: no labels needed.
 
-- One into **12/24V**. Label its far end **HB +**.
-- One into **IO21**. Label its far end **HB IO21**.
+- One lead into **12/24V**, and its far end into the **red** lever nut.
+- One lead into **IO21**, and its far end into the **black** lever nut.
 
-<Shot desc="The SKR Pico on the bench with the red and black leads in POWER and the two labeled pump leads in HB." />
+<Shot desc="The SKR Pico on the bench with the red and black leads in POWER, and the two pump leads from HB ending in their red and black lever nuts." />
 
 Tighten each screw firmly, then give each wire a gentle tug. A loose wire here means a board that resets at random, or a pump that won't run.

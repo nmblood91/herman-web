@@ -47,7 +47,7 @@
         "Shoulder bolts for the belt idlers",
         "Heat-set inserts",
         "Wago lever connectors",
-        "Every STEMMA QT cable for the sensors",
+        "Every STEMMA QT cable for the sensors, and a 5-pin Dupont housing for the Pi end",
         "To be confirmed: more small hardware from the bill of materials"
       ],
       "youProvide": [
@@ -105,7 +105,8 @@
         "The printed sub hubs, printed yourself or from Printed Parts"
       ],
       "steps": {
-        "bridge-the-sensor-pads": "Your sensors arrive addressed and labeled 1 to 4. Skip this step.",
+        "install-the-branch-hub": "Your Dupont cable arrives with its 5-pin block fitted. Screw the hub down, then skip to Onto the Pi.",
+        "bridge-the-sensor-pads":"Your sensors arrive addressed and labeled 1 to 4. Skip this step.",
         "seal-the-sensors": "Your sensors arrive sealed in heat shrink. Skip this step.",
         "wire-the-sensors": "Your sensors arrive cabled to their hubs. Skip to Test them, and test them all the same."
       }

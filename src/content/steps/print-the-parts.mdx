@@ -34,12 +34,28 @@ skills:
   - setting-heat-set-inserts
 ---
 
+import PrintList from '../../components/guide/PrintList';
+
 ## Print the parts
 
 Your download has every part as a ready-to-print file, plus a print list with the quantity and settings for each. One planter uses about **1 kg** of filament.
 
+Tick each part off below as it comes off the printer, and again once its inserts are in. Your ticks are saved in this browser.
+
+<PrintList client:load />
+
+Every part prints with the same settings:
+
+| Setting | Value |
+|---|---|
+| Material | PETG or PLA |
+| Layer height | 0.2 mm |
+| Walls | 2 |
+| Infill | 10% gyroid |
+| Supports | Only on the few parts that need them |
+
 <Todo>
-Publish the print settings for each part (material, layer height, walls, infill, orientation, supports) and the bed size the largest part needs. The two heaviest parts are the electronics holder rear and the right gantry holder rear.
+Draft, to confirm before launch: name the parts that need supports, give each part's print orientation, and the bed size the largest part needs. The two heaviest parts are the electronics holder rear and the right gantry holder rear.
 </Todo>
 
 <Shot desc="All the printed parts laid out and labeled, as a check that nothing's missing." />
@@ -61,9 +77,7 @@ Heat-set inserts give the plastic parts strong metal threads. Each one is pushed
 3. Press it straight down with the iron, slowly, letting the heat do the work. Stop when it's flush with the surface.
 4. Lift the iron away. While the plastic is still soft, press the insert flush with something flat and metal.
 
-<Todo>
-Add the table from PRINTED_PARTS.md: which part takes which inserts, how many, and which size ("long" or "short").
-</Todo>
+The [print list](#print-list-heading) says which inserts each part takes. Tick **Inserts in** as you finish each part.
 
 <Callout type="caution">
 The iron and the inserts are hot enough to burn. Use tweezers, and let parts cool before handling.

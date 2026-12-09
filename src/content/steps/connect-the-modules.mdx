@@ -7,8 +7,8 @@ parts: []
 checklist:
   - The motor is in the X socket
   - The home switch is in X-STOP, rewired and checked
-  - The pump's HB + lead is in the HB + lever nut, and its HB IO21 lead in the HB IO21 lever nut
-  - The strip's +12V, DATA and GND are each in the lever nut with the same label
+  - The pump's HB + lead is in the red lever nut, and its HB IO21 lead in the black
+  - The strip's +12V, DATA and GND are in the red, yellow and black lever nuts
   - The two side hubs' cables are in the branch hub
   - The power supply was plugged in last
 walkthrough:
@@ -26,7 +26,7 @@ skills:
   - reading-polarity-and-pinouts
 ---
 
-Every module is in place, and the electronics box has a labeled lever nut or socket waiting for each one. This step plugs them in. Leave the power supply **unplugged** until the last line.
+Every module is in place, and the electronics box has a color-coded lever nut or a labeled socket waiting for each one. This step plugs them in. Leave the power supply **unplugged** until the last line.
 
 <Callout type="warning">
 Never plug or unplug anything while the supply is in. Connect everything first, check it, then plug in the supply.
@@ -39,16 +39,22 @@ Never plug or unplug anything while the supply is in. Connect everything first, 
 
 ## Pump
 
-The gantry harness's two pump leads each go into the box's lever nut with the same label:
+The box has two sets of lever nuts. The pump's is the **pair**, red and black, on the leads from the board's HB terminal. The LED strip's is the set of **three**, red, yellow and black.
 
-- **HB +** (the fused lead) into the **HB +** lever nut.
-- **HB IO21** into the **HB IO21** lever nut.
+The gantry harness's two pump leads each go into the pair's lever nut of the matching color:
+
+- **HB +** (the fused lead) into the **red** lever nut.
+- **HB IO21** into the **black** lever nut.
 
 ## LED strip
 
-The strip's cable: **+12V**, **DATA** and **GND** each into the lever nut with the same label.
+The strip's cable, each wire into the lever nut of its color:
 
-<Shot desc="The pump and LED lever nuts in the box, with the module leads pushed in and every label matching." />
+- **+12V** into the **red** lever nut.
+- **DATA** into the **yellow**.
+- **GND** into the **black**.
+
+<Shot desc="The pump and LED lever nuts in the box, with the module leads pushed in: every lead in the lever nut of its color." />
 
 ## Sensors
 

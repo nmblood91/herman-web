@@ -146,7 +146,7 @@ export const tracks: Track[] = [
       {
         title: 'Electronics box',
         description:
-          'The heart of Herman, built on the bench before anything else: flash the motion board and the Pi, wire the board\'s screw terminals, put both boards in the box, wire the power, fit the sensor hub and the harnesses the modules plug into, then install the software. With the Brain Box, the flashing and the power come done.',
+          'The heart of Herman, built on the bench before anything else: flash the motion board and the Pi, wire the board\'s screw terminals and the pump\'s lever nuts, put both boards in the box, wire the power, fit the sensor hub and the LED harness, then install the software. With the Brain Box, the flashing and the power come done.',
         modules: [
           {
             title: '',
