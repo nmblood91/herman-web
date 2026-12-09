@@ -70,7 +70,8 @@
       "difficulty": "The printing (2–3 days) and the hour of fitting inserts.",
       "includes": [
         "Every printed part for one planter",
-        "Heat-set inserts already pressed in"
+        "Heat-set inserts already pressed in",
+        "The printed 11 mm wrench for the DC jack"
       ],
       "youProvide": [
         "The Maker Kit, which this adds to"
@@ -107,29 +108,36 @@
       }
     },
     {
-      "handle": "pump-pack",
-      "title": "Herman Pump Pack",
+      "handle": "gantry-pack",
+      "title": "Herman Gantry Pack",
       "addOn": "maker-kit",
-      "blurb": "The pump with its diode, fuse and leads made up, and the tubing cut.",
-      "description": "The pump arrives ready to connect: the flyback diode is fitted the right way round in its two lever nuts, the 1 A fuse is in line, and the leads to the motion board are crimped. The tubing comes cut, with its fittings.",
-      "price": { "amount": "0.00", "currencyCode": "USD" },
+      "blurb": "Everything on the right-hand gantry end, wired: the motor, the pump and the home switch, in one labeled harness.",
+      "description": "The motor end of the gantry, ready to bolt on. The pump arrives with its flyback diode fitted the right way round and its 1 A fuse in line, the home switch arrives rewired and checked, and the motor, switch and pump leads run together in one heat-shrunk harness, each end labeled for its socket on the motion board. The tubing comes cut, with its fittings.",
+      "price": {
+        "amount": "0.00",
+        "currencyCode": "USD"
+      },
       "priceLabel": "Price coming soon",
-      "variantId": "fixture-pump-pack",
+      "variantId": "fixture-gantry-pack",
       "availableForSale": false,
       "guideTrack": "diy",
-      "difficulty": "Building the pump harness, and the one mistake in it that costs a board.",
+      "difficulty": "Building the pump harness, rewiring the home switch, and making up the gantry harness.",
       "includes": [
-        "12 V peristaltic pump",
-        "Pump harness: 1N5822 flyback diode in two lever nuts, labelled +",
+        "NEMA 17 stepper motor, 42 × 23 mm, with its cable",
+        "12 V peristaltic pump, with its harness: 1N5822 flyback diode in two lever nuts, labeled +",
         "1 A fast-blow fuse in an inline holder",
-        "18 AWG leads, with crimped ferrules for the motion board's terminal",
+        "Home switch, rewired and checked",
+        "The gantry harness: motor, home switch and pump leads in one heat-shrunk run, ends labeled, pump leads with crimped ferrules",
         "Tubing and barb fittings"
       ],
       "youProvide": [
-        "The Maker Kit, which this adds to"
+        "The Maker Kit, which this adds to",
+        "The printed gantry parts, printed yourself or from Printed Parts"
       ],
       "steps": {
-        "wire-the-pump": "Your pump arrives with its harness made up and the diode fitted and checked. Skip this step."
+        "wire-the-pump": "Your pump arrives with its harness made up and the diode fitted and checked. Skip this step.",
+        "wire-the-limit-switch": "Your home switch arrives rewired and checked. Skip this step.",
+        "build-the-harness": "Your gantry harness arrives made up and labeled. Skip this step."
       }
     },
     {

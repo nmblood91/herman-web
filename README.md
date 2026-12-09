@@ -97,7 +97,7 @@ The viewer's code (Google's `model-viewer`) only loads on pages that have a mode
 1. Create the store. On the Basic plan, use the **Headless** sales channel (free) to get a **Storefront API** public access token.
 2. Create the products with these exact **handles**:
    - the kits: `pre-wired-kit`, `maker-kit`;
-   - the Maker Kit's add-ons: `printed-parts`, `sensor-pack`, `pump-pack`, `light-pack`, `brain-box`.
+   - the Maker Kit's add-ons: `printed-parts`, `sensor-pack`, `gantry-pack`, `light-pack`, `brain-box`.
 
    An add-on's `addOn` field in the fixture names the kit it goes with. Its `steps` field holds the note shown at the top of each guide step it changes, so a new add-on needs no edits to the step pages.
 
