@@ -36,6 +36,8 @@ export interface Product {
   youProvide: string[];
   imageUrl?: string;
   imageAlt?: string;
+  // Show the colour preview (components/ColorPreview) in place of the photo.
+  colorPreview?: boolean;
 }
 
 type Fixture = (typeof fixtures.products)[number];

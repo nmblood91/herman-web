@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AddToCart from '../../components/AddToCart';
+import ColorPreview from '../../components/ColorPreview';
 import { getProducts, priceText, shopifyConfigured, type Product } from '../../lib/shopify';
 import { trackById } from '../../data/tracks';
 import { site } from '../../data/site';
@@ -20,7 +21,9 @@ const demo = !shopifyConfigured && import.meta.env.DEV;
     <nav class="mb-4 text-sm text-soil-500" aria-label="Breadcrumb"><a href="/shop/">Shop</a> / {p.title}</nav>
     <div class="grid gap-10 md:grid-cols-2">
       {
-        p.imageUrl ? (
+        p.colorPreview ? (
+          <ColorPreview client:visible />
+        ) : p.imageUrl ? (
           <img src={p.imageUrl} alt={p.imageAlt} class="aspect-[4/3] w-full rounded-3xl object-cover" />
         ) : (
           <div class="flex aspect-[4/3] items-center justify-center rounded-3xl border-2 border-dashed border-soil-300 bg-soil-50 text-soil-500">

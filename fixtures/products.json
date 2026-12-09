@@ -11,6 +11,7 @@
       "variantId": "fixture-pre-wired-kit",
       "availableForSale": false,
       "guideTrack": "prewired",
+      "colorPreview": true,
       "difficulty": "A weekend afternoon. Basic hand tools and a few simple, guided connections; no soldering or electronics experience needed.",
       "includes": [
         "All printed parts, ready to mount",
@@ -37,6 +38,7 @@
       "variantId": "fixture-maker-kit",
       "availableForSale": false,
       "guideTrack": "diy",
+      "colorPreview": true,
       "difficulty": "A few evenings. Needs a 3D printer, a soldering iron for the heat-set inserts, a little soldering (bridging the sensor address pads and attaching wire to the LED strip), wire strippers for basic wiring, and some software installing and board flashing.",
       "includes": [
         "Print files for every part, on your Downloads page as soon as you've ordered",
@@ -69,6 +71,7 @@
       "variantId": "fixture-printed-parts",
       "availableForSale": false,
       "guideTrack": "diy",
+      "colorPreview": true,
       "difficulty": "The printing (2–3 days) and the hour of fitting inserts.",
       "includes": [
         "Every printed part for one planter",
