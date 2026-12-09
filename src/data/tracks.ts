@@ -23,12 +23,20 @@ export interface Stage {
   modules: Module[];
 }
 
+export interface Tool {
+  name: string;
+  // What it's for, or when you can do without it.
+  note?: string;
+}
+
 export interface Track {
   id: string;
   title: string;
   short: string;
   description: string;
   who: string;
+  // Everything the build needs, gathered from the steps, for First steps.
+  tools?: Tool[];
   stages: Stage[];
   // Every step in reading order, for the step-by-step pages and progress.
   steps: string[];
@@ -66,9 +74,20 @@ export const tracks: Track[] = [
     description:
       'Every module arrives built: electronics box, pump, sensors and lights. You build the shelf and the gantry, mount the modules and make the final connections. No soldering, no flashing.',
     who: 'For the Pre-Wired Kit.',
+    tools: [
+      { name: 'The tools IKEA lists for the VITTSJÖ' },
+      { name: 'Hex keys: 2.5, 3 and 4 mm', note: 'for the socket-head screws: M3 takes 2.5 mm, M4 and the M5 flat heads take 3 mm, M5 takes 4 mm' },
+      { name: 'A small wrench', note: 'for the gantry' },
+      { name: 'A small screwdriver set', note: 'flat and Phillips, for the screw terminals and small screws' },
+      { name: 'Wire strippers', note: 'the final connections in the electronics box' },
+      { name: 'Tape measure and a level', note: 'a phone level app works' },
+      { name: 'A drill or a hot nail', note: 'one hole in the reservoir lid' },
+      { name: 'Cable ties', note: 'or the printed clips' },
+      { name: 'A phone or computer on your Wi-Fi', note: "to open Herman's app" },
+    ],
     stages: [
       {
-        ...inOrder('Get ready', 'Read Before you start first. Unpacking and building the IKEA shelf can happen in either order.', [
+        ...inOrder('Get ready', 'Start with First steps. Unpacking and building the IKEA shelf can happen in either order.', [
           'before-you-start',
           'unpack-the-kit',
           'assemble-the-shelf',
@@ -89,11 +108,29 @@ export const tracks: Track[] = [
     description:
       'Three stages: get the parts and shelf ready, build each module, then install them on the shelf and connect them. Every module you bought as an add-on is already done.',
     who: 'For the Maker Kit.',
+    tools: [
+      { name: 'A desktop or laptop computer', note: 'with a USB-C cable and a microSD card reader, to flash the motion board and set up the Pi. Not needed with the Brain Box' },
+      { name: 'A 3D printer', note: 'about 1 kg of PETG or PLA. Not needed with Printed Parts' },
+      { name: 'A soldering iron and solder', note: 'the sensor address pads and the LED strip cable. Not needed with the Sensor and Light Packs' },
+      { name: 'A heat-set insert kit', note: 'insert tips for your soldering iron, to press in the threaded inserts. Not needed with Printed Parts' },
+      { name: 'A heat gun or lighter', note: 'for heat shrink' },
+      { name: 'Tweezers and a pin or small pick', note: 'hot inserts, and the home switch connector' },
+      { name: 'The tools IKEA lists for the VITTSJÖ' },
+      { name: 'Hex keys: 2.5, 3 and 4 mm', note: 'for the socket-head screws: M3 takes 2.5 mm, M4 and the M5 flat heads take 3 mm, M5 takes 4 mm' },
+      { name: 'A small wrench', note: 'for the gantry' },
+      { name: 'A small screwdriver set', note: 'flat and Phillips, for the screw terminals and small screws' },
+      { name: 'Wire strippers', note: 'every module, and the final connections' },
+      { name: 'Tape measure and a level', note: 'a phone level app works' },
+      { name: 'A drill or a hot nail', note: 'one hole in the reservoir lid' },
+      { name: 'Cable ties', note: 'or the printed clips' },
+      { name: 'A phone or computer on your Wi-Fi', note: "to open Herman's app" },
+      { name: 'A multimeter', note: 'optional: handy for checking wiring, never required' },
+    ],
     stages: [
       {
         ...inOrder(
           'Prework',
-          'Read Before you start first. The rest can happen in any order, or at the same time: build the shelf while the parts print, or while you wait for orders to arrive. With Printed Parts, skip the printing.',
+          'Start with First steps. The rest can happen in any order, or at the same time: build the shelf while the parts print, or while you wait for orders to arrive. With Printed Parts, skip the printing.',
           ['before-you-start', 'buy-the-parts', 'assemble-the-shelf', 'print-the-parts'],
         ),
         anyOrder: true,

@@ -9,6 +9,7 @@ import Photo from '../../../components/guide/Photo.astro';
 import Video from '../../../components/guide/Video.astro';
 import Model3D from '../../../components/guide/Model3D.astro';
 import WalkthroughPlaceholder from '../../../components/guide/WalkthroughPlaceholder.astro';
+import TrackTools from '../../../components/guide/TrackTools.astro';
 import { tracks } from '../../../data/tracks';
 import { addOnNotesFor } from '../../../lib/shopify';
 
@@ -107,6 +108,8 @@ const addOnNotes = track.id === 'diy' ? addOnNotesFor(entry.id) : [];
   <article class="prose prose-stone max-w-none prose-headings:text-leaf-900 prose-a:text-leaf-700 prose-pre:bg-soil-900">
     <Content components={{ Callout, Shot, Todo, Photo, Video, Model3D }} />
   </article>
+
+  {entry.id === 'before-you-start' && <TrackTools track={track} />}
 
   <StepChecklist client:load track={track.id} step={entry.id} items={d.checklist} nextHref={nextHref} />
 

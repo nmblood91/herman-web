@@ -1,0 +1,27 @@
+---
+import type { Track } from '../../data/tracks';
+interface Props {
+  track: Track;
+}
+const { track } = Astro.props;
+---
+
+{
+  track.tools && track.tools.length > 0 && (
+    <section class="not-prose my-8 rounded-2xl border border-soil-100 bg-white p-5">
+      <h2 class="text-xl font-bold text-leaf-900">Tools you'll need</h2>
+      <p class="mt-1 text-sm text-soil-700">Everything the {track.title.toLowerCase()} uses, gathered from its steps. Each step lists the ones it needs again.</p>
+      <ul class="mt-4 space-y-2">
+        {track.tools.map((t) => (
+          <li class="flex gap-2">
+            <span class="text-leaf-600" aria-hidden="true">•</span>
+            <span>
+              <strong>{t.name}</strong>
+              {t.note && <span class="text-soil-700">: {t.note}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import TrackSteps from '../../../components/guide/TrackSteps';
 import OwnerStatus from '../../../components/guide/OwnerStatus';
+import TrackTools from '../../../components/guide/TrackTools.astro';
 import { tracks } from '../../../data/tracks';
 import fixtures from '../../../../fixtures/products.json';
 
@@ -43,6 +44,7 @@ const others = tracks.filter((t) => t.id !== track.id);
     <div class="mt-6">
       <TrackSteps client:load track={track.id} stages={stages} />
     </div>
+    <TrackTools track={track} />
     <p class="mt-10 text-sm text-soil-700">
       Other tracks: {others.map((t, i) => <>{i > 0 && ' · '}<a href={`/guide/${t.id}/`}>{t.title}</a></>)}
     </p>
