@@ -40,6 +40,7 @@ You can run it with no `.env` at all. Products then come from `fixtures/products
 | `src/lib/cart.ts` | Browser cart: a Shopify cart, or the demo cart |
 | `src/lib/progress.ts` | Guide progress, stored in the browser's localStorage |
 | `fixtures/products.json` | The site's copy for each product, matched to Shopify by `handle` |
+| `src/assets/guide/`, `src/assets/home/` | CAD renders for the guide and the home page carousel. [docs/renders.md](docs/renders.md) lists every shot and angle, and how to reshoot |
 | `public/members/` | The PHP sign-in gate for the guide steps (see *Owner-only guide*) |
 | `test/gate/` | Docker test of the gate, with a stand-in for Shopify |
 | `public/.htaccess` | Apache settings for Hostinger: the 404 page, HTTPS redirect and caching |

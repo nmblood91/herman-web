@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import ShelfArt from '../components/ShelfArt.astro';
+// CAD renders until there's a video of Herman at work. The drawn version
+// is still in components/ShelfArt.astro.
+import HomeCarousel from '../components/HomeCarousel.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { getProducts } from '../lib/shopify';
 
@@ -36,7 +38,7 @@ const how = [
         <a class="btn btn-secondary" href="/guide/">See how it's built</a>
       </div>
     </div>
-    <ShelfArt />
+    <div class="min-w-0"><HomeCarousel /></div>
   </section>
 
   <section class="bg-white py-16">

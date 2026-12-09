@@ -1,0 +1,70 @@
+---
+// The home page's picture carousel: CAD renders for now, until there are
+// photos and a video of Herman at work. Swipe or scroll on touch; the arrows
+// and dots work everywhere. The renders are made as docs/renders.md says.
+import { Image } from 'astro:assets';
+import hero from '../assets/home/hero.png';
+import face from '../assets/home/face.png';
+import motor from '../assets/home/motor.png';
+import water from '../assets/home/water.png';
+// The guide's renders too, for now, while there are few pictures.
+import shelf from '../assets/guide/render-shelf.png';
+import carriage from '../assets/guide/render-carriage.png';
+import railEnd from '../assets/guide/render-rail-end.png';
+import eyes from '../assets/guide/render-eyes.png';
+import modules from '../assets/guide/render-modules.png';
+import ledStrip from '../assets/guide/render-led-strip.png';
+
+const slides = [
+  { src: hero, alt: 'Herman on a VITTSJÖ shelf over four potted succulents: the rail and carriage across the middle, the electronics box above, the cable chain folding down to the bottom shelf, and a water bottle beside the right end.' },
+  { src: face, alt: "Herman's face up close: googly eyes on the carriage, with the Herman box above it." },
+  { src: motor, alt: 'The motor end: the stepper and belt, the pump below it, and the succulents underneath.' },
+  { src: water, alt: 'The watering side: a moisture sensor in each pot, cabled up to the hubs on the rail, one pump tube down into the water bottle and the other into the cable chain on the bottom shelf.' },
+  { src: modules, alt: 'The whole shelf from the front right: the electronics box, the two sensor hubs and the pump on the rail.' },
+  { src: eyes, alt: "Herman's face straight on: two googly eyes on the carriage." },
+  { src: carriage, alt: 'The carriage on the rail, drawn see-through to show its wheels, with the eccentric nuts picked out in orange.' },
+  { src: railEnd, alt: 'The left end of the rail, where it goes into its holder and cover.' },
+  { src: ledStrip, alt: 'Looking up at the glass top: the LED strip down the middle, with its cable at the left.' },
+  { src: shelf, alt: 'The bare VITTSJÖ shelf: the frame and both shelves, before anything is fitted.' },
+];
+---
+
+<div class="relative" data-carousel>
+  <div class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-track>
+    {
+      slides.map((s, i) => (
+        <div class="w-full shrink-0 snap-center" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
+          <Image
+            src={s.src}
+            alt={s.alt}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 768px) 560px, 100vw"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            class="aspect-[4/3] h-auto w-full object-contain"
+          />
+        </div>
+      ))
+    }
+  </div>
+  <button type="button" data-prev aria-label="Previous picture" class="absolute left-1 top-1/2 -translate-y-1/2 rounded-full bg-white/80 px-3 py-1 text-2xl text-leaf-900 shadow hover:bg-white">‹</button>
+  <button type="button" data-next aria-label="Next picture" class="absolute right-1 top-1/2 -translate-y-1/2 rounded-full bg-white/80 px-3 py-1 text-2xl text-leaf-900 shadow hover:bg-white">›</button>
+  <div class="mt-2 flex justify-center gap-2">
+    {slides.map((_, i) => <button type="button" data-dot aria-label={`Show picture ${i + 1}`} class="h-2.5 w-2.5 rounded-full bg-soil-200 aria-[current=true]:bg-leaf-700" />)}
+  </div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const count = dots.length;
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i: number) => track.scrollTo({ left: ((i + count) % count) * track.clientWidth });
+    const mark = () => dots.forEach((d, i) => d.setAttribute('aria-current', String(i === current())));
+    root.querySelector('[data-prev]')!.addEventListener('click', () => go(current() - 1));
+    root.querySelector('[data-next]')!.addEventListener('click', () => go(current() + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    track.addEventListener('scroll', mark, { passive: true });
+    mark();
+  }
+</script>
