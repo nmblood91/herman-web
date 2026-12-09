@@ -61,7 +61,7 @@
       "title": "Herman Printed Parts",
       "addOn": "maker-kit",
       "blurb": "An add-on to the Maker Kit: every part printed for you, with the heat-set inserts already in.",
-      "description": "For makers without a 3D printer, or without the time. We print every part of the planter and press its heat-set inserts in, so it arrives ready to build. Add it to a Maker Kit, which brings the print files, the hardware kit and the build guide; you then skip printing and fitting the inserts and start at the gantry.",
+      "description": "For makers without a 3D printer, or without the time. We print every part of the planter and press its heat-set inserts in, so it arrives ready to build. Add it to a Maker Kit, which brings the print files, the hardware kit and the build guide; you then skip the printing step and go straight to the modules.",
       "price": { "amount": "0.00", "currencyCode": "USD" },
       "priceLabel": "Price coming soon",
       "variantId": "fixture-printed-parts",
@@ -76,8 +76,7 @@
         "The Maker Kit, which this adds to"
       ],
       "steps": {
-        "print-the-parts": "Your parts arrive printed with their inserts already in. Skip this step and the next, and go straight to the shelf.",
-        "heat-set-inserts": "Your inserts are already in. Skip this step."
+        "print-the-parts": "Your parts arrive printed with their inserts already in. Skip this step."
       }
     },
     {

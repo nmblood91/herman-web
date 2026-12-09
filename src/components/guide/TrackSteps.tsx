@@ -12,6 +12,7 @@ export interface StageInfo {
   title: string;
   description: string;
   anyOrder?: boolean;
+  grid?: boolean;
   modules: { title: string; addOn?: { handle: string; title: string }; steps: StepInfo[] }[];
 }
 
@@ -100,9 +101,12 @@ export default function TrackSteps({ track, stages }: Props) {
             <h2 className="text-xl font-bold text-leaf-900">
               {stages.length > 1 && <span className="text-soil-500">Stage {si + 1}: </span>}
               {stage.title}
+              {stage.anyOrder && (
+                <span className="ml-3 rounded-full bg-leaf-100 px-2.5 py-0.5 align-middle text-xs font-semibold text-leaf-800">any order</span>
+              )}
             </h2>
             <p className="mt-1 text-sm text-soil-700">{stage.description}</p>
-            {stage.anyOrder ? (
+            {stage.grid ? (
               <div className="mt-4 grid gap-4 md:grid-cols-2">
                 {stage.modules.map((m) => {
                   const mDone = m.steps.every((s) => done(s.slug));

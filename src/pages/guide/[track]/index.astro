@@ -21,6 +21,7 @@ const stages = track.stages.map((s) => ({
   title: s.title,
   description: s.description,
   anyOrder: s.anyOrder,
+  grid: s.grid,
   modules: s.modules.map((m) => {
     const p = product(m.addOn);
     return { title: m.title, addOn: p && { handle: p.handle, title: p.title }, steps: m.steps.map(info) };

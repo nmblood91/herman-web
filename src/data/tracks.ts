@@ -16,7 +16,10 @@ export interface Module {
 export interface Stage {
   title: string;
   description: string;
+  // The steps can be done in any order; shown as "any order" in the guide.
   anyOrder?: boolean;
+  // Show each module as its own card, not one list.
+  grid?: boolean;
   modules: Module[];
 }
 
@@ -70,28 +73,30 @@ export const tracks: Track[] = [
     title: 'Maker build',
     short: 'Maker',
     description:
-      'Three stages: get the parts ready, build each module in any order, then install them on the shelf and connect them. Every module you bought as an add-on is already done.',
+      'Three stages: get the parts and shelf ready, build each module, then install them on the shelf and connect them. Every module you bought as an add-on is already done.',
     who: 'For the Maker Kit.',
     stages: [
-      inOrder('Prework', 'Order the parts, print, and fit the inserts. With Printed Parts, skip the printing and the inserts.', [
-        'before-you-start',
-        'buy-the-parts',
-        'print-the-parts',
-        'heat-set-inserts',
-      ]),
+      {
+        ...inOrder(
+          'Prework',
+          'Read Before you start first. The rest can happen in any order, or at the same time: build the shelf while the parts print, or while you wait for orders to arrive. With Printed Parts, skip the printing.',
+          ['before-you-start', 'buy-the-parts', 'assemble-the-shelf', 'print-the-parts'],
+        ),
+        anyOrder: true,
+      },
       {
         title: 'Build the modules',
         description:
-          'Each module is built on the bench, on its own. Do them in any order, or a few at a time. A module that came as an add-on pack is already done: skip it.',
+          'Each module is built on the bench, on its own. Start with the electronics box; the rest can follow in any order, or a few at a time. A module that came as an add-on pack is already done: skip it.',
         anyOrder: true,
+        grid: true,
         modules: [
-          { title: 'Shelf', steps: ['assemble-the-shelf'] },
-          { title: 'Motion', addOn: 'motion-pack', steps: ['build-the-gantry', 'wire-the-limit-switch'] },
           {
             title: 'Electronics box',
             addOn: 'brain-box',
             steps: ['flash-the-pico', 'wire-the-power', 'connect-pi-and-pico', 'install-the-software'],
           },
+          { title: 'Motion', addOn: 'motion-pack', steps: ['build-the-gantry', 'wire-the-limit-switch'] },
           { title: 'Sensors', addOn: 'sensor-pack', steps: ['wire-the-sensors'] },
           { title: 'Pump', addOn: 'pump-pack', steps: ['wire-the-pump'] },
           { title: 'Lights', addOn: 'light-pack', steps: ['wire-the-led-strip'] },
