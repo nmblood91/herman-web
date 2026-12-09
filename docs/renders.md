@@ -39,7 +39,7 @@ These are 2000 × 1500 on a light grey background (236, 236, 236). They're used 
 
 | Picture | Angle | What's in it |
 |---|---|---|
-| `face` | Close on the carriage, from above the front frame bar | The googly-eyed face with the "Herman" box above it, and plants below |
+| `face` | Close on the carriage, looking down over the front frame bar, with a long lens | The googly-eyed face and nozzle, the "Herman" box and its inlays above, and plants below |
 | `hero` | Whole shelf from the front right, slightly above | The full home scene |
 | `water` | Low from the front right, at the right half of the shelf | The soil sensors and their cords, both pump tubes, the reservoir, and the chain's fixed end on the board |
 | `sensor` | Close on the two left-middle pots, from the front right | Two sensor cords dropping from the left sub hub into their pots |
@@ -56,7 +56,8 @@ The `motor` camera in the JSON isn't on the home page any more: only the colour 
 
 Things to know:
 
-- **Keep the camera 500 mm or more from what it's aiming at.** Closer than that, the renderer drops the rail. Render from further out and crop instead.
+- **Keep the camera 500 mm or more from what it's aiming at.** Closer than that, the renderer drops the rail. For a tighter shot, narrow the lens instead (`fov` 0.3 from twice as far frames like 0.6), or render from further out and crop.
+- **Colours in the home scene:** fronts `#7562D0`, rears and the nozzle tube `#6FAE5F`, the rail aluminium (`#D4D8DE`, metallic 0.35, roughness 0.35, so the grooves show).
 - **Give `render.export` the render's job number.** Without it, it exports the previous picture. It also answers "not completed" until the render is done. `render.status` with the job says when it has finished.
 - **Take a checkpoint before see-through colours** (the carriage shot), and restore it after, so they don't leak into other shots.
 - **Reshoot the colour preview with the home shots.** `/customize` shows face, hero, water and motor (not the sensor or strip shots), recoloured from its own renders in `public/preview/`; see the README's "Colour preview" for `scripts/color-preview.cjs`.

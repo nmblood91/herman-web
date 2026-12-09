@@ -66,10 +66,10 @@
       "out": "face",
       "dir": "home",
       "file": "face",
-      "camera": { "target": [5, 120, 470], "yaw": -0.3, "pitch": 0.35, "distance": 650 },
+      "camera": { "target": [3, 110, 465], "yaw": -0.3, "pitch": 0.55, "distance": 1200, "fov": 0.3 },
       "size": [2000, 1500],
       "background": [236, 236, 236],
-      "show": "everything, with the home setup. The pitch looks over the front frame bar at the lettering",
+      "show": "everything, with the home setup. A long lens (fov 0.3) from 1200 mm, so it's close without dropping the rail; the pitch looks down over the front frame bar at the face and the box",
       "crop": "none"
     },
     {

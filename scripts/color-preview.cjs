@@ -72,6 +72,7 @@ const nozzle = [
   [0, 81.12, 398.02],
   [0, 71.21, 391.54],
   [0, 69.79, 388.94],
+  [3.55, 71.35, 385.66], // the slanted cut at the tip
 ].map((point) => ({ body: "gantry face", point }));
 
 // Every other body in the render copy, with the see-through ones' opacity,
