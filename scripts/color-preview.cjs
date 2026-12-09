@@ -51,6 +51,18 @@ const groups = {
 };
 // The shelf's top face carries its own appearance, which beats the body's.
 const shelfTop = { body: "Shelf bottom (white board)", point: [-235.47, -91.14, 120] };
+// The nozzle tube is part of the gantry face but printed in the rears'
+// colour, so its faces carry their own appearance too (world points, with
+// the carriage at x 0).
+const nozzle = [
+  [0, 100, 399.5],
+  [0, 100, 390.5],
+  [4.5, 100, 395],
+  [-4.5, 100, 395],
+  [0, 81.12, 398.02],
+  [0, 71.21, 391.54],
+  [0, 69.79, 388.94],
+].map((point) => ({ body: "gantry face", point }));
 
 // Every other body in the render copy, with the see-through ones' opacity,
 // so the masks are hidden behind exactly what hides the base render.
@@ -124,6 +136,7 @@ const paint = (bodies, color, opacity) => ({
   params: { bodies, color, ...(opacity ? { opacity } : {}) },
 });
 const paintShelfTop = (color) => ({ command: "appearance.assign", params: { faces: [shelfTop], color } });
+const paintNozzle = (color) => ({ command: "appearance.assign", params: { faces: nozzle, color } });
 
 function batches(dir) {
   const black = "#000000";
@@ -133,18 +146,20 @@ function batches(dir) {
   ];
   const write = (name, steps) => fs.writeFileSync(path.join(dir, name), JSON.stringify({ commands: steps }));
   const all = Object.values(groups).flat();
-  write("base.json", [paint(all, "#FFFFFF"), paintShelfTop("#FFFFFF")]);
+  write("base.json", [paint(all, "#FFFFFF"), paintShelfTop("#FFFFFF"), paintNozzle("#FFFFFF")]);
   write("mask-a.json", [
     ...everythingBlack,
     paint(groups.frame, "#FF0000"),
     paint(groups.rears, "#00FF00"),
     paint(groups.fronts, "#0000FF"),
+    paintNozzle("#00FF00"),
     paint([...groups.covers, ...groups.shelf], black),
     paintShelfTop(black),
   ]);
   write("mask-b.json", [
     ...everythingBlack,
     paint([...groups.frame, ...groups.rears, ...groups.fronts], black),
+    paintNozzle(black),
     paint(groups.covers, "#FF0000"),
     paint(groups.shelf, "#00FF00"),
     paintShelfTop("#00FF00"),
