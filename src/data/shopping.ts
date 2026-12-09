@@ -54,8 +54,20 @@ export const shoppingList: ShoppingSection[] = [
     title: 'Sensing',
     addOn: { handle: 'sensor-pack', name: 'Sensor Pack' },
     items: [
-      { id: 'soil-sensors', name: '4 × Adafruit STEMMA capacitive soil sensors', source: 'Adafruit' },
-      { id: 'qt-hubs', name: '3 × STEMMA QT 5-port hubs', source: 'Adafruit' },
+      {
+        id: 'soil-sensors',
+        name: '4 × Adafruit STEMMA capacitive soil sensors',
+        note: 'Adafruit product 4026',
+        source: 'Adafruit',
+        href: 'https://www.adafruit.com/product/4026',
+      },
+      {
+        id: 'qt-hubs',
+        name: '3 × STEMMA QT 5-port hubs',
+        note: 'Adafruit product 5625',
+        source: 'Adafruit',
+        href: 'https://www.adafruit.com/product/5625',
+      },
     ],
   },
   {
@@ -64,7 +76,13 @@ export const shoppingList: ShoppingSection[] = [
     addOn: { handle: 'gantry-pack', name: 'Gantry Pack' },
     items: [
       { id: 'nema17', name: 'NEMA 17 stepper motor', note: '42 × 23 mm', source: 'Amazon' },
-      { id: 'pump', name: '12 V peristaltic pump', source: 'Adafruit' },
+      {
+        id: 'pump',
+        name: '12 V peristaltic pump',
+        note: 'Adafruit product 1150',
+        source: 'Adafruit',
+        href: 'https://www.adafruit.com/product/1150',
+      },
     ],
   },
   {
