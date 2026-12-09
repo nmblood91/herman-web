@@ -2,13 +2,14 @@
 // Dev-only pages, served by `npm run dev` and left out of every build:
 // getStaticPaths returns nothing unless this is the dev server.
 //
-//   /dev/shots/   every video, photo and 3D model still to make, to tick off
+//   /dev/shots/   every video, photo, render and 3D model still to make, to tick off
 //                 while filming (the interactive `npm run shotlist`)
 
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import ShotList, { type ShotPage } from '../../components/dev/ShotList';
+import ShotList, { type Kind, type ShotPage } from '../../components/dev/ShotList';
 import { tracks } from '../../data/tracks';
+import { marketingVideos } from '../../data/marketing';
 
 export function getStaticPaths() {
   return import.meta.env.DEV ? [{ params: { page: 'shots' } }] : [];
@@ -21,7 +22,7 @@ const byId = new Map(steps.map((s) => [s.id, s]));
 // The <Shot> placeholders in a page's text, as [kind, description].
 function shots(body = '') {
   return [...body.matchAll(/<Shot\b([^>]*?)\/>/gs)].map((m) => ({
-    kind: (m[1].match(/kind="(\w+)"/)?.[1] ?? 'photo') as 'photo' | 'video' | 'model',
+    kind: (m[1].match(/kind="(\w+)"/)?.[1] ?? 'photo') as Kind,
     desc: m[1].match(/desc="([^"]*)"/)?.[1] ?? '',
   }));
 }
@@ -54,6 +55,16 @@ for (const s of [...skills].sort((a, b) => a.data.order - b.data.order)) {
     shots: shots(s.body),
   });
 }
+for (const v of marketingVideos) {
+  pages.push({
+    id: `marketing:${v.id}`,
+    title: v.title,
+    group: 'Marketing',
+    href: '/',
+    walkthrough: { format: v.format, length: v.length, beats: v.beats },
+    shots: [],
+  });
+}
 ---
 
 <Base title="Shot list (dev)" noindex>
@@ -61,8 +72,10 @@ for (const s of [...skills].sort((a, b) => a.data.order - b.data.order)) {
     <p class="mb-2 text-sm font-bold uppercase tracking-wide text-soil-500">Dev only · not in the built site</p>
     <h1 class="mb-2 text-4xl font-bold text-leaf-900">Shot list</h1>
     <p class="mb-6 text-soil-700">
-      Every video, photo and 3D model the guide still needs, in guide order. It's read from each page's <code>walkthrough:</code> and
-      its <code>&lt;Shot&gt;</code> placeholders, so it updates as the guide changes. Ticks are kept in this browser.
+      Every video, photo, render and 3D model the guide still needs, in guide order, then the marketing videos. It's read from each
+      page's <code>walkthrough:</code> and its <code>&lt;Shot&gt;</code> placeholders, and from <code>src/data/marketing.ts</code>, so
+      it updates as they change. A video still is a frame taken from that step's walkthrough, so hold each one steady for a second or two
+      while filming. Ticks are kept in this browser.
     </p>
     <ShotList client:load pages={pages} />
   </div>

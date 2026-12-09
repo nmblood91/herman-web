@@ -1,13 +1,15 @@
-// Lists every photo, video, 3D model and to-do still to make, grouped by page,
-// in guide order, then the skills videos. Videos come from each page's
-// `walkthrough:` (until it has a `video:`); photos, models and to-dos from the
-// <Shot> and <Todo> placeholders in its text. For what each video should
-// cover, see `npm run outline`.
+// Lists every photo, video, render, 3D model and to-do still to make, grouped
+// by page, in guide order, then the skills and marketing videos. Videos come
+// from each page's `walkthrough:` (until it has a `video:`) and from
+// src/data/marketing.ts; the rest from the <Shot> and <Todo> placeholders in
+// its text. For what each video should cover, see `npm run outline`.
 //
 //   npm run shotlist            everything
-//   npm run shotlist -- video   only videos (or photo, model, todo)
+//   npm run shotlist -- video   only videos (or photo, still, render,
+//                               screenshot, model, todo)
 
 import { tracks, loadSteps, loadSkills, placeholders } from './content.mjs';
+import { marketingVideos } from '../src/data/marketing.ts';
 
 const only = process.argv[2];
 const steps = loadSteps();
@@ -20,7 +22,7 @@ const pages = [
   ...[...skills.values()].sort((a, b) => a.data.order - b.data.order).map((s) => ({ ...s, skill: true })),
 ];
 
-const counts = { photo: 0, video: 0, model: 0, todo: 0 };
+const counts = {};
 for (const page of pages) {
   const items = [];
   const w = page.data.walkthrough;
@@ -34,4 +36,11 @@ for (const page of pages) {
     console.log(`  [${kind.toUpperCase()}] ${desc}`);
   }
 }
-console.log(`\n${counts.photo} photos, ${counts.video} videos, ${counts.model} models, ${counts.todo} to-dos`);
+if (!only || only === 'video') {
+  console.log('\n## Marketing');
+  for (const v of marketingVideos) {
+    counts.video = (counts.video ?? 0) + 1;
+    console.log(`  [VIDEO] ${v.title}: ${v.format}, about ${v.length}`);
+  }
+}
+console.log(`\n${Object.entries(counts).map(([k, n]) => `${n} ${k}`).join(', ')}`);

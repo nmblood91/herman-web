@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 // guide still needs, to tick off while filming. Ticks live in this browser's
 // localStorage, apart from the guide's own progress.
 
-type Kind = 'video' | 'photo' | 'model';
+export type Kind = 'video' | 'photo' | 'still' | 'render' | 'screenshot' | 'model';
 
 export interface ShotPage {
   id: string;
@@ -25,12 +25,24 @@ interface Item {
 }
 
 const KEY = 'herman:dev:shots:v1';
-const KIND_LABEL: Record<Kind, string> = { video: 'Video', photo: 'Photo', model: '3D model' };
+const KINDS: Kind[] = ['video', 'photo', 'still', 'render', 'screenshot', 'model'];
+const KIND_LABEL: Record<Kind, string> = {
+  video: 'Video',
+  photo: 'Photo',
+  still: 'Video still',
+  render: 'Render',
+  screenshot: 'Screenshot',
+  model: '3D model',
+};
 const KIND_STYLE: Record<Kind, string> = {
   video: 'bg-leaf-100 text-leaf-800',
   photo: 'bg-soil-100 text-soil-800',
+  still: 'bg-sky-100 text-sky-800',
+  render: 'bg-violet-100 text-violet-800',
+  screenshot: 'bg-slate-100 text-slate-800',
   model: 'bg-amber-100 text-amber-800',
 };
+const VIDEO_TITLE: Record<string, string> = { 'Skills videos': 'Skills video', Marketing: 'Marketing video' };
 
 const minutes = (length: string) => Number(length.match(/\d+/)?.[0] ?? 0);
 
@@ -42,7 +54,7 @@ function itemsOf(page: ShotPage): Item[] {
       // Keyed by page, so editing the outline keeps the tick.
       key: `${page.id}|video`,
       kind: 'video',
-      title: page.group === 'Skills videos' ? 'Skills video' : 'Walkthrough',
+      title: VIDEO_TITLE[page.group] ?? 'Walkthrough',
       detail: `${w.format}, about ${w.length}`,
       beats: w.beats,
       minutes: minutes(w.length),
@@ -83,10 +95,10 @@ export default function ShotList({ pages }: { pages: ShotPage[] }) {
   const all = useMemo(() => pages.map((p) => ({ page: p, items: itemsOf(p) })), [pages]);
   const flat = all.flatMap((x) => x.items);
 
-  const totals = (['video', 'photo', 'model'] as Kind[]).map((k) => {
+  const totals = KINDS.map((k) => {
     const of = flat.filter((i) => i.kind === k);
     return { kind: k, total: of.length, done: of.filter((i) => done.has(i.key)).length };
-  });
+  }).filter((t) => t.total > 0);
   const videoMinutes = flat.filter((i) => i.kind === 'video').reduce((s, i) => s + i.minutes, 0);
   const videoMinutesLeft = flat.filter((i) => i.kind === 'video' && !done.has(i.key)).reduce((s, i) => s + i.minutes, 0);
 
@@ -142,9 +154,11 @@ export default function ShotList({ pages }: { pages: ShotPage[] }) {
         />
         <select value={kind} onChange={(e) => setKind(e.target.value as Kind | 'all')} className="rounded-lg border border-soil-200 px-3 py-2">
           <option value="all">Everything</option>
-          <option value="video">Videos</option>
-          <option value="photo">Photos</option>
-          <option value="model">3D models</option>
+          {KINDS.map((k) => (
+            <option key={k} value={k}>
+              {KIND_LABEL[k]}s
+            </option>
+          ))}
         </select>
         <label className="flex cursor-pointer items-center gap-2">
           <input type="checkbox" className="h-4 w-4 accent-leaf-700" checked={hideDone} onChange={() => setHideDone(!hideDone)} />
