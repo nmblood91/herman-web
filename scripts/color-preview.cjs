@@ -33,6 +33,7 @@ const groups = {
     "gantry adapter",
     "Herman lettering",
     ...[2, 3, 4, 5, 6].map((i) => `Herman lettering (${i})`),
+    "Front border",
   ],
   fronts: [
     "front",

@@ -5,16 +5,19 @@
 import { Image } from 'astro:assets';
 import hero from '../assets/home/hero.png';
 import face from '../assets/home/face.png';
-import motor from '../assets/home/motor.png';
 import water from '../assets/home/water.png';
+import sensor from '../assets/home/sensor.png';
+import strip from '../assets/home/strip.png';
 
-// Only the pictures that sell it: the whole planter, its face, the watering
-// side and the motor end. The guide's build renders stay in the guide.
+// Only the pictures that sell it: its face, the whole planter, the watering
+// side, the soil sensors and the grow light. The guide's build renders stay
+// in the guide.
 const slides = [
-  { src: hero, alt: 'Herman on a VITTSJÖ shelf over four potted succulents: the rail and carriage across the middle, the electronics box above, the cable chain folding down to the bottom shelf, and a water bottle beside the right end.' },
   { src: face, alt: "Herman's face up close: googly eyes on the carriage, with the Herman box above it." },
+  { src: hero, alt: 'Herman on a VITTSJÖ shelf over four potted succulents: the rail and carriage across the middle, the electronics box above, the cable chain folding down to the bottom shelf, and a water bottle beside the right end.' },
   { src: water, alt: 'The watering side: a moisture sensor in each pot, cabled up to the hubs on the rail, one pump tube down into the water bottle and the other into the cable chain on the bottom shelf.' },
-  { src: motor, alt: 'The motor end: the stepper and belt, the pump below it, and the succulents underneath.' },
+  { src: sensor, alt: 'Two soil moisture sensors up close: each cord drops from the sensor hub on the rail into its pot, where the sensor sits in the soil beside the succulent.' },
+  { src: strip, alt: 'The LED grow light: a strip of LEDs down the middle of the underside of the glass shelf top.' },
 ];
 ---
 

@@ -79,7 +79,27 @@
       "camera": { "target": [470, 120, 440], "yaw": -0.75, "pitch": 0.25, "distance": 900 },
       "size": [2000, 1500],
       "background": [236, 236, 236],
-      "show": "everything, with the home setup",
+      "show": "everything, with the home setup. Not on the home page: only the colour preview uses this camera",
+      "crop": "none"
+    },
+    {
+      "out": "sensor",
+      "dir": "home",
+      "file": "sensor",
+      "camera": { "target": [-190, 0, 370], "yaw": -0.4, "pitch": 0.22, "distance": 650 },
+      "size": [2000, 1500],
+      "background": [236, 236, 236],
+      "show": "everything, with the home setup. Two sensor cords dropping from the left sub hub into the two left-middle pots",
+      "crop": "none"
+    },
+    {
+      "out": "strip",
+      "dir": "home",
+      "file": "strip",
+      "camera": { "target": [-300, -40, 905], "yaw": -0.5, "pitch": -0.45, "distance": 750 },
+      "size": [2000, 1500],
+      "background": [236, 236, 236],
+      "show": "everything, with the home setup. From below, looking up at the LED strip and its chips",
       "crop": "none"
     },
     {

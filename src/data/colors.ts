@@ -62,8 +62,8 @@ export interface PreviewView {
 }
 
 export const previewViews: PreviewView[] = [
-  { id: 'hero', label: 'Whole planter', alt: 'The Herman planter on its IKEA VITTSJÖ shelf, seen from the front left' },
   { id: 'face', label: 'Face', alt: 'The carriage with its googly eyes, above the electronics box with "Herman" on its cover' },
+  { id: 'hero', label: 'Whole planter', alt: 'The Herman planter on its IKEA VITTSJÖ shelf, seen from the front left' },
   { id: 'water', label: 'Water', alt: 'The pump, its tubes and the cable chain running down to the reservoir beside the bottom shelf' },
   { id: 'motor', label: 'Motor end', alt: 'The right-hand end of the gantry with the motor and the pump' },
 ];

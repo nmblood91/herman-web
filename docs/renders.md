@@ -7,7 +7,7 @@ Every rendered picture on the site comes from the Herman assembly in SolidCraft.
 All shots are rendered from a **copy** of `Documents\herman\cad\herman assembly.sc`, never the original, because each scene adds things the real assembly doesn't have.
 
 - **Guide scene:** the assembly plus the props the CAD leaves out. `node scripts/render-props.cjs <out.json>` writes the SolidCraft batch that adds them (it replaces the `setup` steps in the JSON):
-  - a stand-in LED strip down the middle of the underside of the glass, with its cable at the left end
+  - a stand-in LED strip down the middle of the underside of the glass, with its cable at the left end, and 56 yellow 5 mm LED chips on it (60 a metre) so it reads as a strip
   - the cable chain: from under the carriage it folds down in a ⊂ to the bottom board, and lies on the board to its fixed end at x 461
   - the pump tubes: the left one down to the board and into the chain's fixed end, the right one into the reservoir
   - a 2 L reservoir on the floor beside the right end
@@ -35,19 +35,22 @@ These are 2400 × 1500 on a warm grey background (240, 238, 233), cropped into `
 
 ## Home page carousel
 
-These are 2000 × 1500 on a light grey background (236, 236, 236). They're used as they are, in `src/assets/home/`, and shown by `src/components/HomeCarousel.astro`.
+These are 2000 × 1500 on a light grey background (236, 236, 236). They're used as they are, in `src/assets/home/`, and shown by `src/components/HomeCarousel.astro` in this order: face, hero, water, sensor, strip.
 
 | Picture | Angle | What's in it |
 |---|---|---|
-| `hero` | Whole shelf from the front right, slightly above | The full home scene |
 | `face` | Close on the carriage, from above the front frame bar | The googly-eyed face with the "Herman" box above it, and plants below |
-| `motor` | The motor end, from the front right | Stepper, belt, pump, and the end plant |
+| `hero` | Whole shelf from the front right, slightly above | The full home scene |
 | `water` | Low from the front right, at the right half of the shelf | The soil sensors and their cords, both pump tubes, the reservoir, and the chain's fixed end on the board |
+| `sensor` | Close on the two left-middle pots, from the front right | Two sensor cords dropping from the left sub hub into their pots |
+| `strip` | From below the glass at the left end, looking up | The LED strip with its chips and cable |
+
+The `motor` camera in the JSON isn't on the home page any more: only the colour preview uses it.
 
 ## Reshooting
 
-1. Copy the current assembly into SolidCraft's working folder and open it.
-2. For home shots, run the plant batch and turn the bottom shelf brown. Then, for every shot, run the props batch from `render-props.cjs` (add `--no-strip` if the copy already has the strip).
+1. Open the home scene, `Documents\herman\cad\renders\assembly-renders.sc`. It already has the plants, props, LED chips and brown shelf, and its parts are **linked** to the real files in `Documents\herman\cad` (electronics box, gantry left, gantry adapter, sensor branch, VITTSJÖ frame). Run `component.update_links` (Update Links in the app) so it picks up your latest saves. The three right gantry parts are still Fusion STEP imports and don't follow their files.
+2. To build a scene from scratch instead: copy the current assembly, run the plant batch and turn the bottom shelf brown for home shots, then run the props batch from `render-props.cjs` (add `--no-strip` if the copy already has the strip).
 3. For each shot, save its camera with `render.settings.set`. Set what it shows, then render it and export it under the shot's `file` name.
 4. Run `node scripts/crop-renders.cjs <export folder>`. It writes every picture to its place in `src/assets/`.
 
@@ -56,6 +59,6 @@ Things to know:
 - **Keep the camera 500 mm or more from what it's aiming at.** Closer than that, the renderer drops the rail. Render from further out and crop instead.
 - **Give `render.export` the render's job number.** Without it, it exports the previous picture. It also answers "not completed" until the render is done. `render.status` with the job says when it has finished.
 - **Take a checkpoint before see-through colours** (the carriage shot), and restore it after, so they don't leak into other shots.
-- **Reshoot the colour preview with the home shots.** `/customize` shows the same four views, recoloured from its own renders in `public/preview/`; see the README's "Colour preview" for `scripts/color-preview.cjs`.
+- **Reshoot the colour preview with the home shots.** `/customize` shows face, hero, water and motor (not the sensor or strip shots), recoloured from its own renders in `public/preview/`; see the README's "Colour preview" for `scripts/color-preview.cjs`.
 
 To add a shot, add it to the JSON with its camera, what it shows and its crop. Then add a row here.

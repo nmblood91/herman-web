@@ -39,6 +39,22 @@ if (strip) {
   });
   colour(["LED strip"], "#f4f4f2");
   colour(["LED cable"], "#1a1a1a");
+  // The 5050 LEDs on it, 60 a metre, so it reads as an LED strip.
+  const chips = [];
+  for (let i = 0; i < 56; i++) {
+    const name = `LED ${i + 1}`;
+    add("solid.box", {
+      name,
+      body_name: name,
+      operation: "new",
+      corner: [-460.83 + (i * 1000) / 60, -2.5, 908],
+      length: 5,
+      width: 5,
+      height: 1,
+    });
+    chips.push(name);
+  }
+  colour(chips, "#f2cf5b");
 }
 
 // Cable chain: a tall U on its side, seen from the front as ⊂. The top run is
