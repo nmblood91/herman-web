@@ -105,12 +105,12 @@ export const tracks: Track[] = [
     title: 'Maker build',
     short: 'Maker',
     description:
-      'Three stages: get the parts and shelf ready, build each module, then install them on the shelf and connect them. Every module you bought as an add-on is already done.',
+      'Four stages: get the parts and shelf ready, build the electronics box, build the other modules, then install them on the shelf and connect them. Everything you bought as an add-on is already done.',
     who: 'For the Maker Kit.',
     tools: [
       { name: 'A desktop or laptop computer', note: 'with a USB-C cable and a microSD card reader, to flash the motion board and set up the Pi. Not needed with the Brain Box' },
       { name: 'A 3D printer', note: 'about 1 kg of PETG or PLA. Not needed with Printed Parts' },
-      { name: 'A soldering iron and solder', note: 'the sensor address pads and the LED strip cable. Not needed with the Sensor and Light Packs' },
+      { name: 'A soldering iron and solder', note: 'the sensor address pads, the LED strip cable and the pump leads. Not needed with the Sensor, Light and Gantry Packs' },
       { name: 'A heat-set insert kit', note: 'insert tips for your soldering iron, to press in the threaded inserts. Not needed with Printed Parts' },
       { name: 'A heat gun or lighter', note: 'for heat shrink' },
       { name: 'Tweezers and a pin or small pick', note: 'hot inserts, and the home switch connector' },
@@ -135,23 +135,30 @@ export const tracks: Track[] = [
         anyOrder: true,
       },
       {
-        title: 'Build the modules',
+        title: 'Electronics box',
         description:
-          'Each module is built on the bench, on its own. Start with the electronics box; the rest can follow in any order, or a few at a time. A module that came as an add-on pack is already done: skip it.',
-        anyOrder: true,
-        grid: true,
+          'The heart of Herman, built on the bench before anything else: flash the motion board, wire the power, connect the Raspberry Pi and install the software. With the Brain Box, it arrives done: skip this stage.',
         modules: [
           {
-            title: 'Electronics box',
+            title: '',
             addOn: 'brain-box',
             steps: ['flash-the-pico', 'wire-the-power', 'connect-pi-and-pico', 'install-the-software'],
           },
+        ],
+      },
+      {
+        title: 'Build the modules',
+        description:
+          'Each module is built on the bench, on its own, and each needs some light soldering iron work, so have it ready. Do them in any order, or a few at a time. A module that came as an add-on pack is already done: skip it.',
+        anyOrder: true,
+        grid: true,
+        modules: [
           { title: 'Sensors', addOn: 'sensor-pack', steps: ['wire-the-sensors'] },
           { title: 'Lights', addOn: 'light-pack', steps: ['wire-the-led-strip'] },
           {
             title: 'Right gantry',
             addOn: 'gantry-pack',
-            steps: ['wire-the-pump', 'wire-the-limit-switch', 'build-the-harness'],
+            steps: [ 'wire-the-limit-switch', 'build-the-harness', 'wire-the-pump'],
           },
         ],
       },

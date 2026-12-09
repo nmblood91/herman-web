@@ -1,8 +1,10 @@
 ---
 title: Wire the pump
-summary: Build the pump's harness, with the flyback diode across the pump and the fuse in its + lead.
+summary: Solder leads to the pump, then build its harness, with the flyback diode across the pump and the fuse in its + lead.
 time: 30 min
 tools:
+  - Soldering iron and solder
+  - Heat gun or lighter
   - Wire strippers
   - Tape measure, for cutting wire to length
   - Multimeter (optional)
@@ -12,7 +14,9 @@ parts:
   - 2 × 3-way lever nuts
   - 1 A fast-blow fuse and holder
   - 18 AWG wire, and the 2 ferruled leads from the kit
+  - Small heat shrink, for the pump's two solder joints
 checklist:
+  - A lead is soldered to each pump terminal, and both joints are sealed in heat shrink
   - The diode's striped end is on the + block
   - The fuse is in the lead to the + block, and that lead is labeled HB +
   - The + block is labeled
@@ -20,6 +24,7 @@ walkthrough:
   format: "camera"
   length: "5 min"
   beats:
+    - "Soldering a lead to each pump terminal, and sealing it with small heat shrink"
     - "Why a pump needs a flyback diode"
     - "Building the + and − blocks next to the pump"
     - "Striped end to +, and labeling the + block"
@@ -27,6 +32,8 @@ walkthrough:
     - "Checking the stripe before power-up, and the optional meter check"
 skills:
   - stripping-wire
+  - soldering-a-wire-to-a-pad
+  - heat-shrink
   - lever-connectors
   - multimeter-basics
   - reading-polarity-and-pinouts
@@ -35,6 +42,18 @@ skills:
 This step makes the pump module: the pump with its harness, ending in two ferruled leads. It is done on the bench. The leads go into the board's **HB** screw terminal in [Connect the modules](../connect-the-modules/).
 
 The board switches the pump's ground side, so the **HB 12/24V terminal is live whenever the board has power**, even when the pump is off.
+
+## Solder the pump's leads
+
+The pump has two terminals, marked **+** and **−**. Solder a short 18 AWG lead to each:
+
+1. Slide a piece of **small heat shrink** onto each lead first.
+2. Tin the lead and the terminal, then join them.
+3. Slide the heat shrink over the joint and shrink it, so no metal shows.
+
+Keep track of which lead is on **+**: it goes to the + block below.
+
+<Shot desc="The pump's two terminals with a lead soldered to each, before and after the heat shrink." />
 
 ## The flyback diode is required
 
