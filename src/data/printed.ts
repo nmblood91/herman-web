@@ -33,7 +33,6 @@ export const printedParts: PrintedSection[] = [
       { id: 'right-cover', name: 'Right gantry cover', qty: 1, grams: 35 },
       { id: 'vslot-adapter', name: 'Gantry V-slot adapter', qty: 1, grams: 30, inserts: '4 × M5 short, 3 × M4 long, 4 × M3 long' },
       { id: 'gantry-face', name: 'Gantry face (nozzle holder)', qty: 1, grams: 15 },
-      { id: 'chain-anchor', name: 'Cable chain anchor', qty: 1, grams: 3 },
     ],
   },
   {
