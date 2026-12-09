@@ -1,8 +1,8 @@
-// The colour preview on the product pages. The images in public/preview/ are
+// The colour preview on /customize. The images in public/preview/ are
 // rendered from the CAD: per view, a base render with every colourable part
 // white, plus one alpha mask per group below. The browser tints each mask
 // with the chosen colour and multiplies it over the base, so the shading stays.
-// To re-render, see the "Colour preview" section of the README.
+// scripts/color-preview.cjs builds them; see the README's "Colour preview".
 
 export interface Swatch {
   name: string;
@@ -63,7 +63,7 @@ export interface PreviewView {
 
 export const previewViews: PreviewView[] = [
   { id: 'hero', label: 'Whole planter', alt: 'The Herman planter on its IKEA VITTSJÖ shelf, seen from the front left' },
-  { id: 'box', label: 'Electronics box', alt: 'The electronics box with "Herman" on its cover, above the carriage' },
-  { id: 'carriage', label: 'Carriage', alt: 'The carriage and its gantry face with googly eyes, on the rail' },
+  { id: 'face', label: 'Face', alt: 'The carriage with its googly eyes, above the electronics box with "Herman" on its cover' },
+  { id: 'water', label: 'Water', alt: 'The pump, its tubes and the cable chain running down to the reservoir beside the bottom shelf' },
   { id: 'motor', label: 'Motor end', alt: 'The right-hand end of the gantry with the motor and the pump' },
 ];

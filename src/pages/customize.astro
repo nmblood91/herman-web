@@ -1,0 +1,22 @@
+---
+// The colour preview, on its own page so anyone can play with it. The home
+// page's "Customize Herman Now" button and the kit pages link here.
+import Base from '../layouts/Base.astro';
+import ColorPreview from '../components/ColorPreview';
+---
+
+<Base title="Customize Herman" description="Pick the colours for your Herman: the frame, the printed parts and the shelf.">
+  <div class="mx-auto max-w-5xl px-4 py-10">
+    <h1 class="text-4xl font-bold text-leaf-900">Make Herman yours</h1>
+    <p class="mt-3 max-w-2xl text-lg text-soil-700">
+      Paint the frame any colour, and pick the printed parts from our filament colours. Swipe or use the arrows to see him from every side.
+    </p>
+    <div class="mt-8">
+      <ColorPreview client:load />
+    </div>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href="/shop/">Choose your kit</a>
+      <a class="btn btn-secondary" href="/guide/">See how it's built</a>
+    </div>
+  </div>
+</Base>

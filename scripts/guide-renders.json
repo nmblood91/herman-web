@@ -58,8 +58,8 @@
       "file": "hero",
       "camera": { "target": [20, 0, 470], "yaw": -0.55, "pitch": 0.22, "distance": 2500 },
       "size": [2000, 1500],
-      "transparent": true,
-      "show": "everything, with the home setup (plants, brown shelf); job {method: raster, transparent_background: true}",
+      "background": [236, 236, 236],
+      "show": "everything, with the home setup (plants, brown shelf); job {method: raster, transparent_background: false}",
       "crop": "none"
     },
     {
@@ -68,7 +68,7 @@
       "file": "face",
       "camera": { "target": [5, 120, 470], "yaw": -0.3, "pitch": 0.35, "distance": 650 },
       "size": [2000, 1500],
-      "transparent": true,
+      "background": [236, 236, 236],
       "show": "everything, with the home setup. The pitch looks over the front frame bar at the lettering",
       "crop": "none"
     },
@@ -78,7 +78,7 @@
       "file": "motor",
       "camera": { "target": [470, 120, 440], "yaw": -0.75, "pitch": 0.25, "distance": 900 },
       "size": [2000, 1500],
-      "transparent": true,
+      "background": [236, 236, 236],
       "show": "everything, with the home setup",
       "crop": "none"
     },
@@ -88,7 +88,7 @@
       "file": "water",
       "camera": { "target": [400, 20, 290], "yaw": -0.65, "pitch": 0.2, "distance": 1300 },
       "size": [2000, 1500],
-      "transparent": true,
+      "background": [236, 236, 236],
       "show": "everything, with the home setup. Low from the front right: the soil sensors, both pump tubes, the reservoir and the chain's fixed end on the board",
       "crop": "none"
     }

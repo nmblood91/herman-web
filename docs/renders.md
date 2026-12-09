@@ -35,7 +35,7 @@ These are 2400 × 1500 on a warm grey background (240, 238, 233), cropped into `
 
 ## Home page carousel
 
-These are 2000 × 1500 with a transparent background, so they sit on any page colour. They're used as they are, in `src/assets/home/`, and shown by `src/components/HomeCarousel.astro`. For now, the carousel also shows the six guide shots after these four.
+These are 2000 × 1500 on a light grey background (236, 236, 236). They're used as they are, in `src/assets/home/`, and shown by `src/components/HomeCarousel.astro`.
 
 | Picture | Angle | What's in it |
 |---|---|---|
@@ -56,5 +56,6 @@ Things to know:
 - **Keep the camera 500 mm or more from what it's aiming at.** Closer than that, the renderer drops the rail. Render from further out and crop instead.
 - **Give `render.export` the render's job number.** Without it, it exports the previous picture. It also answers "not completed" until the render is done. `render.status` with the job says when it has finished.
 - **Take a checkpoint before see-through colours** (the carriage shot), and restore it after, so they don't leak into other shots.
+- **Reshoot the colour preview with the home shots.** `/customize` shows the same four views, recoloured from its own renders in `public/preview/`; see the README's "Colour preview" for `scripts/color-preview.cjs`.
 
 To add a shot, add it to the JSON with its camera, what it shows and its crop. Then add a row here.

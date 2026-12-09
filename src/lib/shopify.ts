@@ -36,7 +36,7 @@ export interface Product {
   youProvide: string[];
   imageUrl?: string;
   imageAlt?: string;
-  // Show the colour preview (components/ColorPreview) in place of the photo.
+  // Show the planter render, with a link to the colour preview (/customize/), in place of the photo.
   colorPreview?: boolean;
 }
 

@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { filaments, framePresets, groups, previewViews, shelfOptions, type GroupId, type Swatch } from '../data/colors';
 
 // Rendered images of the planter, recoloured in the browser: each colour
@@ -29,44 +29,82 @@ function SwatchButton({ swatch, selected, onPick }: { swatch: Swatch; selected: 
   );
 }
 
+const arrow =
+  'absolute top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-xl text-soil-700 shadow hover:bg-white focus-visible:outline-2 focus-visible:outline-leaf-600';
+
 export default function ColorPreview() {
-  const [view, setView] = useState(previewViews[0].id);
+  const [index, setIndex] = useState(0);
   const [choice, setChoice] = useState<Choice>(initial);
   const set = (id: GroupId, hex: string) => setChoice((c) => ({ ...c, [id]: hex }));
-  const current = previewViews.find((v) => v.id === view)!;
+  const track = useRef<HTMLDivElement>(null);
+
+  // The track scrolls (swipe, trackpad or the buttons); the dots follow it.
+  useEffect(() => {
+    const el = track.current!;
+    const onScroll = () => setIndex(Math.round(el.scrollLeft / el.clientWidth));
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => el.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const go = (i: number) => {
+    const el = track.current!;
+    const n = previewViews.length;
+    el.scrollTo({ left: (((i % n) + n) % n) * el.clientWidth, behavior: 'smooth' });
+  };
 
   return (
     <div>
-      <div className="relative isolate aspect-[16/10] w-full overflow-hidden rounded-3xl bg-[#343940]">
-        <img src={`/preview/${view}.webp`} alt={current.alt} width={1600} height={1000} className="absolute inset-0 h-full w-full" />
-        {groups.map((g) => {
-          const mask = `url(/preview/${view}-${g.id}.png)`;
-          const style: CSSProperties = {
-            backgroundColor: choice[g.id],
-            mixBlendMode: 'multiply',
-            maskImage: mask,
-            WebkitMaskImage: mask,
-            maskSize: '100% 100%',
-            WebkitMaskSize: '100% 100%',
-          };
-          return <div key={g.id} aria-hidden="true" className="absolute inset-0" style={style} />;
-        })}
+      <div className="relative" aria-roledescription="carousel" aria-label="Herman in your colours">
+        <div ref={track} className="flex snap-x snap-mandatory overflow-x-auto rounded-3xl bg-[#ececec] [scrollbar-width:none]">
+          {previewViews.map((v, i) => (
+            <div
+              key={v.id}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${previewViews.length}: ${v.label}`}
+              className="relative isolate aspect-[4/3] w-full shrink-0 snap-center"
+            >
+              <img
+                src={`/preview/${v.id}.webp`}
+                alt={v.alt}
+                width={1600}
+                height={1200}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                className="absolute inset-0 h-full w-full"
+              />
+              {groups.map((g) => {
+                const mask = `url(/preview/${v.id}-${g.id}.png)`;
+                const style: CSSProperties = {
+                  backgroundColor: choice[g.id],
+                  mixBlendMode: 'multiply',
+                  maskImage: mask,
+                  WebkitMaskImage: mask,
+                  maskSize: '100% 100%',
+                  WebkitMaskSize: '100% 100%',
+                };
+                return <div key={g.id} aria-hidden="true" className="absolute inset-0" style={style} />;
+              })}
+            </div>
+          ))}
+        </div>
+        <button type="button" aria-label="Previous view" onClick={() => go(index - 1)} className={`${arrow} left-3`}>
+          ‹
+        </button>
+        <button type="button" aria-label="Next view" onClick={() => go(index + 1)} className={`${arrow} right-3`}>
+          ›
+        </button>
       </div>
 
-      <div role="tablist" aria-label="View" className="mt-3 flex flex-wrap gap-2">
-        {previewViews.map((v) => (
+      <div className="mt-3 flex justify-center gap-2">
+        {previewViews.map((v, i) => (
           <button
             key={v.id}
             type="button"
-            role="tab"
-            aria-selected={v.id === view}
-            onClick={() => setView(v.id)}
-            className={`rounded-full px-3 py-1 text-sm font-semibold ${
-              v.id === view ? 'bg-leaf-700 text-white' : 'bg-soil-100 text-soil-700 hover:bg-soil-300/50'
-            }`}
-          >
-            {v.label}
-          </button>
+            aria-label={`Show ${v.label}`}
+            aria-current={i === index}
+            onClick={() => go(i)}
+            className="h-2.5 w-2.5 rounded-full bg-gray-400 aria-[current=true]:bg-leaf-700"
+          />
         ))}
       </div>
 
