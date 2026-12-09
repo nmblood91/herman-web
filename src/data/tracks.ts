@@ -168,7 +168,7 @@ export const tracks: Track[] = [
         anyOrder: true,
         grid: true,
         modules: [
-          { title: 'Sensors', addOn: 'sensor-pack', steps: ['wire-the-sensors'] },
+          { title: 'Sensors', addOn: 'sensor-pack', steps: ['bridge-the-sensor-pads', 'seal-the-sensors', 'wire-the-sensors'] },
           { title: 'Lights', addOn: 'light-pack', steps: ['wire-the-led-strip'] },
           {
             title: 'Right gantry',

@@ -1,0 +1,41 @@
+---
+title: Set the sensor addresses
+summary: Bridge the A0 and A1 pads on each sensor, so all four answer on their own address.
+time: 20 min
+tools:
+  - Soldering iron and solder
+parts:
+  - 4 soil sensors
+  - Labels or tape and a pen
+checklist:
+  - Sensor 1 has both pads open
+  - Sensor 2 has A0 bridged
+  - Sensor 3 has A1 bridged
+  - Sensor 4 has both bridged
+  - Each sensor is labeled with its plant number, 1 to 4
+walkthrough:
+  format: "camera"
+  length: "4 min"
+  beats:
+    - "Why each sensor needs its own address"
+    - "Finding the A0 and A1 pads on the back"
+    - "Bridging the pads, sensor by sensor, from the table"
+    - "Labeling each one before they get mixed up"
+skills:
+  - bridging-a-solder-pad
+---
+
+This is the first of three steps that make the sensor module. Then come [Seal the sensors](../seal-the-sensors/) and [Wire and test the sensors](../wire-the-sensors/). All three are done on the bench.
+
+All four sensors share one data bus, so each needs its own **address**. You set it by bridging the **A0** and **A1** pads on the back of the sensor with a blob of solder:
+
+| Plant | Address | A0 | A1 |
+|---|---|---|---|
+| 1 | 54 (0x36) | open | open |
+| 2 | 55 (0x37) | bridged | open |
+| 3 | 56 (0x38) | open | bridged |
+| 4 | 57 (0x39) | bridged | bridged |
+
+<Shot desc="The back of a sensor with the A0 and A1 pads, one bridged, labeled." />
+
+Work one sensor at a time, and **label each sensor with its plant number** as soon as it's done. Once they're mixed up, the only way to tell them apart is the pads.
