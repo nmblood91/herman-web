@@ -2,8 +2,8 @@
   "about": "Cameras, visibility and crops for the guide's CAD renders (src/assets/guide/render-*.png). To reshoot: open a copy of the herman assembly in SolidCraft, run `setup` once, then for each shot set its visibility, render it at 2400x1500 and export it as <file>.png, then run scripts/crop-renders.cjs. Keep the camera distance at 500 mm or more: closer than that, the renderer drops the rail. World axes: front is -y, the rail runs along x at z 405-425, the glass top is at z 911-930.",
   "background": [240, 238, 233],
   "setup": [
-    { "command": "solid.box", "params": { "name": "LED strip", "body_name": "LED strip", "operation": "new", "corner": [-470, -158, 909], "length": 940, "width": 10, "height": 2 } },
-    { "command": "solid.box", "params": { "name": "LED cable", "body_name": "LED cable", "operation": "new", "corner": [-492, -155, 906], "length": 22, "width": 4, "height": 3 } },
+    { "command": "solid.box", "params": { "name": "LED strip", "body_name": "LED strip", "operation": "new", "corner": [-470, -5, 909], "length": 940, "width": 10, "height": 2 } },
+    { "command": "solid.box", "params": { "name": "LED cable", "body_name": "LED cable", "operation": "new", "corner": [-492, -2, 906], "length": 22, "width": 4, "height": 3 } },
     { "command": "appearance.assign", "params": { "bodies": ["LED strip"], "color": "#f4f4f2" } },
     { "command": "appearance.assign", "params": { "bodies": ["LED cable"], "color": "#1a1a1a" } }
   ],
@@ -46,7 +46,7 @@
     {
       "out": "render-led-strip",
       "file": "strip",
-      "camera": { "target": [-320, -120, 911], "yaw": -0.5, "pitch": -0.55, "distance": 900 },
+      "camera": { "target": [-320, -60, 911], "yaw": -0.5, "pitch": -0.55, "distance": 900 },
       "show": "everything (needs the LED strip from setup)",
       "crop": { "left": 600, "top": 150, "width": 1800, "height": 1100 }
     }
