@@ -13,7 +13,7 @@ All shots are rendered from a **copy** of `Documents\herman\cad\herman assembly.
   - a 2 L reservoir on the floor beside the right end
   - a soil sensor per pot: a black cord out of the side slot of its sub hub, arching 17 mm out and down to a green probe with a black head. Only 8 mm of green shows above the soil.
 
-  The bottom shelf stays white, as it is in the kit. The six guide pictures were shot before the chain, tubes, reservoir and sensors were added, so they don't show them yet.
+  The bottom shelf stays white, as it is in the kit. In practice the guide scene is the home scene with the plants, pots, soil and sensors hidden and the bottom shelf (top face included) set back to `#F4F3EF`, so the guide pictures show the chain, tubes and reservoir and the lid in the default colours.
 - **Home scene:** the guide scene plus four 1.75 gal pots of blocky succulents on the bottom shelf, and the bottom shelf in dark brown (`#3B2A22`). `node scripts/render-plants.cjs <out.json>` writes the SolidCraft batch that builds the pots and plants. Build the plants before the props, because the sensors go in the pots.
   - The pots are 215 mm across the top and 185 mm tall.
   - They're centred front to back on the board, and their rims stay 30 mm clear of the chain behind them.
@@ -27,7 +27,7 @@ These are 2400 × 1500 on a warm grey background (240, 238, 233), cropped into `
 | Picture | Used on | Angle | What's in it |
 |---|---|---|---|
 | `render-shelf` | Assemble the shelf | Whole shelf from the front right, slightly above | Only the frame and both shelves |
-| `render-carriage` | Build the carriage | Close, from the front left, slightly below the rail | The carriage on the rail, drawn see-through, with the eccentric nuts in orange |
+| `render-carriage` | Build the carriage | Close, from the front left, slightly below the rail. Shot with fov 0.3 from 600 mm, because the raster renderer drops the rail when the camera is closer than about 500 mm | The carriage on the rail, drawn see-through, with the eccentric nuts in orange |
 | `render-rail-end` | Fit the rail | The left end from the front right, above | Everything. The rail goes into the holder and its cover |
 | `render-eyes` | Give Herman eyes | Straight at the face, slightly right | Everything, cropped tight on the face |
 | `render-modules` | Mount the modules | Whole shelf from the front right, about level with the top shelf | Everything: box, sub hubs, pump |

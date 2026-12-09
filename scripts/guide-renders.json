@@ -15,7 +15,7 @@
     {
       "out": "render-carriage",
       "file": "carriage",
-      "camera": { "target": [0, 130, 415], "yaw": -0.4, "pitch": -0.22, "distance": 300 },
+      "camera": { "target": [0, 130, 415], "yaw": -0.4, "pitch": -0.22, "distance": 600, "fov": 0.3 },
       "size": [2400, 1500],
       "show": "only the rail, wheels, spacers, eccentric spacers, Gantry plate, gantry adapter, gantry face, M5x10 flat heads, Belt clamp block, M4x12 clamp bolt, GT2 belt. Gantry plate, gantry adapter and gantry face #9aa0a8 at opacity 0.25; Eccentric spacer 3 and 4 #FF6A13. Take an edit.checkpoint first and restore it after.",
       "crop": { "left": 500, "top": 250, "width": 1500, "height": 1000 }
