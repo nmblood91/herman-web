@@ -1,0 +1,59 @@
+---
+title: Wire the board's screw terminals
+summary: Fit the power and pump leads to the motion board's screw terminals, on the bench, before it goes in the box.
+time: 15 min
+tools:
+  - Wire strippers
+  - Tape measure, for cutting wire to length
+  - Small flat screwdriver
+parts:
+  - BTT SKR Pico, flashed
+  - 14 AWG wire, red and black
+  - 2 ferruled 18 AWG leads from the hardware kit
+  - Labels or tape and a pen
+checklist:
+  - The red 14 AWG lead is in POWER +, and the black in POWER −
+  - The pump leads are in HB 12/24V and IO21, labeled HB + and HB IO21
+  - Every screw is tight, and a gentle tug doesn't pull a wire out
+  - No stray strands touch a neighboring terminal
+walkthrough:
+  format: "camera"
+  length: "3 min"
+  beats:
+    - "Why the screw terminals go first: they're hard to reach once the board is in the box"
+    - "The POWER leads, red to +"
+    - "The two pump leads into HB, and labeling them"
+    - "The tug test"
+skills:
+  - stripping-wire
+  - screw-terminals
+  - reading-polarity-and-pinouts
+---
+
+The board's screw terminals are hard to reach once it's in the box, so fit their leads now, on the bench. Leave the far ends free: they go into the busbar in [Wire the power](../wire-the-power/) and into the pump's lever nuts in [Fit the pump and LED harnesses](../wire-the-box-harnesses/).
+
+<Todo>
+Give the length of each lead, from the terminal to its Wago or lever nut in the box.
+</Todo>
+
+## Power
+
+Two **14 AWG** leads go into the board's **POWER** terminal:
+
+- **Red** into **+**.
+- **Black** into **−**.
+
+<Callout type="warning">
+Check the polarity against the board's markings now. Reversed 12 V can destroy the board.
+</Callout>
+
+## Pump
+
+The two ferruled 18 AWG leads go into the **HB** terminal:
+
+- One into **12/24V**. Label its far end **HB +**.
+- One into **IO21**. Label its far end **HB IO21**.
+
+<Shot desc="The SKR Pico on the bench with the red and black leads in POWER and the two labeled pump leads in HB." />
+
+Tighten each screw firmly, then give each wire a gentle tug. A loose wire here means a board that resets at random, or a pump that won't run.

@@ -1,0 +1,40 @@
+---
+title: Flash the Pi's SD card
+summary: Put Raspberry Pi OS on the microSD card, set up for Herman and your Wi-Fi.
+time: 15 min
+tools:
+  - A computer with Raspberry Pi Imager
+  - A microSD card reader
+parts:
+  - microSD card
+checklist:
+  - The card is flashed with Raspberry Pi OS (64-bit)
+  - The hostname is herman and the username is pi
+  - SSH is on, and the Wi-Fi is set to your network
+  - The card is in the Pi's slot
+walkthrough:
+  format: "screen"
+  length: "3 min"
+  beats:
+    - "Raspberry Pi Imager: choosing the OS and the card"
+    - "The settings: hostname, username pi, SSH, Wi-Fi"
+    - "Writing the card, then putting it in the Pi"
+skills:
+  - flashing-an-sd-card
+---
+
+Do this on your computer, with the Pi still in its box. The Pi first boots later, when the power is wired, and the software goes on in [Install the software](../install-the-software/).
+
+In **[Raspberry Pi Imager](https://www.raspberrypi.com/software/)**, choose:
+
+- **OS:** Raspberry Pi OS (64-bit)
+- **Hostname:** `herman`
+- **Username:** `pi`. Exactly this; the software expects it.
+- **SSH:** on
+- **Wi-Fi:** your network and country
+
+Write the card, eject it, and push it into the Pi's microSD slot.
+
+<Callout type="tip">
+The Wi-Fi details are how you'll reach Herman later. Check the network name and password before you write the card: a typo means flashing it again.
+</Callout>

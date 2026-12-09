@@ -1,11 +1,10 @@
 ---
 title: Wire the power
-summary: The 12 V supply, the main fuse, the busbar, and power to the motion board.
+summary: The DC jack, the main fuse and the busbar, then the motion board's power leads into it.
 time: 30 min
 tools:
   - Wire strippers
   - Tape measure, for cutting wire to length
-  - Small flat screwdriver
   - The printed 11 mm wrench, for the DC jack's nut
   - Multimeter (optional)
 parts:
@@ -16,46 +15,61 @@ parts:
   - 14 AWG wire
   - Superglue, to hold the Wagos down
 checklist:
-  - The 5 A main fuse is between the supply and the busbar
-  - The motion board's POWER input has the correct polarity
-  - The pump hangs off the board's HB terminal, not the busbar
-  - The board's USB Power jumper is OFF
+  - The DC jack is tight in the box's side wall
   - The three Wagos are glued down in their places in the electronics box
+  - The 5 A main fuse is between the jack and the busbar
+  - The board's red POWER lead is in the +12 V Wago, and the black in the ground Wago
+  - The board's USB Power jumper is OFF
+  - At first power-up the board's light came on, then I unplugged the supply
 walkthrough:
   format: "camera"
   length: "6 min"
   beats:
     - "The power tree, from the supply to every branch"
-    - "Building the busbar from two Wagos"
-    - "The main fuse between the supply and the busbar"
-    - "Polarity at the board's POWER terminal, and the USB Power jumper off"
-    - "First power-up: measuring 5 V on the board header, then unplugging"
+    - "The DC jack into the side wall, and the printed wrench"
+    - "Gluing the three Wagos down"
+    - "The main fuse between the jack and the busbar"
+    - "The board's leads into the busbar, red to +12 V"
+    - "First power-up: the board's light, the optional 5 V check, then unplugging"
 skills:
   - working-safely-with-12v
   - stripping-wire
   - lever-connectors
-  - screw-terminals
   - multimeter-basics
 ---
 
 Everything runs from one 12 V supply:
 
 ```
-12 V supply ──[5 A fuse]──► busbar (+12 V and GND)
-                              ├──[2 A fuse]──► LED strip
-                              └──────────────► SKR Pico POWER
-                                                 ├─► Raspberry Pi (5-wire cable)
-                                                 └─► HB ──[1 A fuse]──► pump
+12 V supply ─► DC jack ──[5 A fuse]──► busbar (+12 V and GND)
+                                         ├──[2 A fuse]──► LED strip
+                                         └──────────────► SKR Pico POWER
+                                                            ├─► Raspberry Pi (5-wire cable)
+                                                            └─► HB ──[1 A fuse]──► pump
 ```
 
-**The DC jack** screws into the 12 mm hole in the electronics box's side wall. Tighten its nut from the inside with the printed 11 mm wrench. The supply plugs in here.
+This step wires everything up to the board. The LED branch comes later, in [Fit the pump and LED harnesses](../wire-the-box-harnesses/).
+
+## The DC jack
+
+The jack screws into the 12 mm hole in the electronics box's side wall. Tighten its nut from the inside with the printed 11 mm wrench. The supply plugs in here.
+
+## The busbar
 
 The busbar is two **Wago lever connectors**: a **3-way for +12 V** and a **5-way for ground**. A third Wago, a 3-way, sits beside them for the LED strip's grounds. Glue all three down in their places in the electronics box with a few drops of superglue, so they don't shift when you work the levers.
 
-<Shot desc="The busbar Wagos with the supply, the board and the LED feed in place, and the main fuse holder." />
+1. **+12 V:** from the jack's + through the **5 A fuse** into the +12 V Wago.
+2. **Ground:** from the jack's − into the ground Wago.
+3. **The board:** its **red** POWER lead into the +12 V Wago, and its **black** lead into the ground Wago.
+
+<Shot desc="The DC jack, the main fuse holder, the three glued Wagos, and the board's red and black leads in the busbar." />
 
 <Callout type="warning">
-Check the polarity at the board's **POWER** terminal before you plug in the supply. Reversed 12 V can destroy the board. Make sure the **USB Power** jumper is off.
+Follow the red lead from the board's **POWER +** to the +12 V Wago before you plug in the supply. Reversed 12 V can destroy the board. Make sure the **USB Power** jumper is off.
 </Callout>
 
-**First power-up.** Before the Raspberry Pi is connected, plug in the supply. If you have a multimeter, measure the board's **5V** and **GND** header pins: you should see about **4.9–5.1 V**. Unplug again before the next step.
+## First power-up
+
+Plug in the supply. The motion board's light comes on, and the Pi's lights start to flicker as it boots. If you have a multimeter, measure the board's **5V** and **GND** header pins: you should see about **4.9–5.1 V**.
+
+**Unplug the supply again** before the next step.

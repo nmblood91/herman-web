@@ -190,9 +190,10 @@
       ],
       "steps": {
         "flash-the-pico": "Your motion board arrives flashed. Skip this step.",
+        "flash-the-sd-card": "Your SD card arrives set up, with Herman installed. Push it into the Pi's slot and skip this step.",
+        "install-the-boards": "The 5-wire cable is in your Brain Box, with the motion board. Fit it exactly as below.",
         "wire-the-power": "Your supply, jack, main fuse and busbar arrive wired. Mount them in the box, then do the first power-up check at the end of this step.",
-        "connect-pi-and-pico": "The 5-wire cable is in your Brain Box, with the motion board. Fit it exactly as below.",
-        "install-the-software": "Your SD card arrives with Raspberry Pi OS and Herman installed. Skip to part 3, Check it's up."
+        "install-the-software": "Your SD card arrives with Raspberry Pi OS and Herman installed. Skip to part 2, Check it's up."
       }
     }
   ]

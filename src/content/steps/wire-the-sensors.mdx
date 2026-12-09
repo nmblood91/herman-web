@@ -6,12 +6,11 @@ tools:
   - Soldering iron and solder (for the address pads)
 parts:
   - 4 soil sensors
-  - 3 STEMMA QT hubs and cables
-  - STEMMA QT to Dupont header cable
+  - 2 STEMMA QT hubs and their cables
 checklist:
   - The sensors are set to four different addresses (54, 55, 56, 57) and labeled 1–4
   - Sensors 1 and 2 are cabled to the left hub, and 3 and 4 to the right
-  - Each side hub has its 500 mm cable, and the branch hub has the Dupont cable
+  - Each side hub has its 500 mm cable
 walkthrough:
   format: "camera"
   length: "6 min"
@@ -24,7 +23,7 @@ skills:
   - bridging-a-solder-pad
 ---
 
-This step makes the sensor module: four addressed sensors and their hubs. It is done on the bench. The hubs go on the shelf in [Mount the modules](../mount-the-modules/), and the bus joins the Raspberry Pi in [Connect the modules](../connect-the-modules/).
+This step makes the sensor module: four addressed sensors and their two side hubs. It is done on the bench. The hubs go on the shelf in [Mount the modules](../mount-the-modules/), and their cables plug into the branch hub in the electronics box in [Connect the modules](../connect-the-modules/).
 
 All four sensors share one data bus, so each needs its own **address**, set by bridging the **A0** and **A1** pads on the back of the sensor with a blob of solder:
 
@@ -39,10 +38,9 @@ All four sensors share one data bus, so each needs its own **address**, set by b
 
 Label each sensor with its plant number.
 
-**Hubs.** There are three:
+**Hubs.** There are two here (the third, the branch hub, went into the electronics box in [Install the sensor hub](../install-the-branch-hub/)):
 
-- **Left hub:** sensors 1 and 2, each on a 200 mm cable.
-- **Right hub:** sensors 3 and 4, each on a 200 mm cable.
-- **Branch hub:** the two 500 mm cables from the side hubs, and the Dupont cable that will go to the Pi.
+- **Left hub:** sensors 1 and 2, each on a 200 mm cable, and a 500 mm cable that will go to the branch hub.
+- **Right hub:** sensors 3 and 4, each on a 200 mm cable, and its own 500 mm cable.
 
 Plug the cables into the hubs now and keep each set together, so the module goes onto the shelf in one piece.

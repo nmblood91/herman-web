@@ -1,44 +1,30 @@
 ---
 title: Install the software
-summary: Put Raspberry Pi OS on the SD card, then run Herman's installer.
-time: 30–45 min
+summary: Power up the box and run Herman's installer on the Pi.
+time: 20–30 min
 tools:
-  - A computer with Raspberry Pi Imager
-  - A microSD card reader
-parts:
-  - microSD card
+  - A computer on the same Wi-Fi, with a terminal
+parts: []
 checklist:
-  - The SD card is flashed with the hostname herman and the username pi
   - The installer finished with "GreenThumb install complete"
   - I rebooted after the first run
   - http://herman.local opens the app, and the motion board shows as connected
+  - I unplugged the supply afterward
 walkthrough:
   format: "screen"
-  length: "8 min"
+  length: "6 min"
   beats:
-    - "Raspberry Pi Imager settings: hostname, username pi, SSH, Wi-Fi"
-    - "Booting the Pi and waiting it out"
+    - "Plugging in the supply and waiting out the first boot"
     - "Connecting over SSH"
     - "Running the installer, and what the 15 minutes look like"
     - "Rebooting, then the app loading with the motion board connected"
 skills:
-  - flashing-an-sd-card
   - ssh-into-the-pi
 ---
 
-## 1. Flash the SD card
+The box is wired. Plug in the supply and wait about two minutes for the Pi's first boot. It joins the Wi-Fi you set when you [flashed the SD card](../flash-the-sd-card/).
 
-In **[Raspberry Pi Imager](https://www.raspberrypi.com/software/)**, choose:
-
-- **OS:** Raspberry Pi OS (64-bit)
-- **Hostname:** `herman`
-- **Username:** `pi`. Exactly this; the software expects it.
-- **SSH:** on
-- **Wi-Fi:** your network and country
-
-Put the card in the Pi, power up the shelf and wait about two minutes.
-
-## 2. Run the installer
+## 1. Run the installer
 
 From a terminal on your computer:
 
@@ -64,7 +50,8 @@ sudo reboot
 Run the `git clone` **without** `sudo`. A clone owned by root breaks later updates.
 </Callout>
 
-## 3. Check it's up
+## 2. Check it's up
 
 Open **http://herman.local**. The app should load and show the motion board as connected. If it says the motion board isn't connected, check that the 5-wire cable is straight and on the right pins, then run the installer again.
 
+When it's up, **unplug the supply**. The box is done.

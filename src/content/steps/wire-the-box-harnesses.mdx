@@ -1,0 +1,66 @@
+---
+title: Fit the pump and LED harnesses
+summary: Give the pump and the LED strip their own lever nuts inside the box, so each module just plugs in at the end.
+time: 30 min
+tools:
+  - Wire strippers
+  - Tape measure, for cutting wire to length
+parts:
+  - 2 lever nuts for the pump, and 3 for the LED strip
+  - 2 A fast-blow fuse and holder
+  - 22 AWG wire for the LED data and ground leads
+  - Labels or tape and a pen
+checklist:
+  - The supply is unplugged
+  - The HB + lead is in its own lever nut, labeled HB +, and HB IO21 in another, labeled HB IO21
+  - The LED data lead is on the RGB header's middle pin (IO24), and its 5V pin is empty
+  - The LED grounds meet in the 3-way Wago
+  - The LED's +12 V comes from the busbar through the 2 A fuse
+  - The three LED lever nuts are labeled +12V, DATA and GND
+walkthrough:
+  format: "camera"
+  length: "5 min"
+  beats:
+    - "Why the box gets its own harnesses: every module plugs in at the end"
+    - "The pump's two leads into their lever nuts, and the labels"
+    - "Finding the RGB header by position"
+    - "The LED data, ground and fused +12 V leads into their lever nuts"
+skills:
+  - lever-connectors
+  - stripping-wire
+  - reading-polarity-and-pinouts
+---
+
+Each module that wires into the box meets it at a **lever nut**. With these in place, the pump and the strip just push in at the end, in [Connect the modules](../connect-the-modules/). Keep the supply **unplugged**.
+
+## Pump
+
+The two leads from the board's **HB** terminal each go into their own lever nut:
+
+- **HB +** (from 12/24V) into one. Label the lever nut **HB +**.
+- **HB IO21** into the other. Label it **HB IO21**.
+
+<Shot desc="The two labeled pump lever nuts in the box, with the HB leads in them." />
+
+## LED strip
+
+Three lever nuts, one each for the strip's +12V, DATA and GND:
+
+```
+         inside the electronics box                  out to the strip
+Busbar +12V ──[2 A fuse]─────────── lever nut +12V
+RGB "IO24" (middle) ─────────────── lever nut DATA
+RGB "GND" ─────┐
+Busbar GND ────┼── 3-way Wago ───── lever nut GND
+```
+
+1. **Data:** a 22 AWG lead from the RGB header's **middle pin (IO24)** to a lever nut. Label it **DATA**.
+2. **Ground:** a 22 AWG lead from the RGB header's **GND** into the **3-way Wago**, with a lead from the busbar's ground. A third lead from that Wago goes to a lever nut. Label it **GND**.
+3. **Power:** from the busbar's +12 V through the **2 A fuse** to a lever nut. Label it **+12V**.
+4. **Leave the RGB header's 5V pin empty.**
+
+<Callout type="caution" title="Find the right connector">
+The **RGB** header is one of the two 3-pin connectors set **in** from the bottom edge of the SKR Pico, on the **left**; E0-STOP is the one on the right. It is **not** in the row along the edge. The board's pinout prints its label in a confusing place, so go by position.
+</Callout>
+
+<Shot desc="The SKR Pico with the RGB header circled, and the data and ground wires plugged into its middle and outer pins." />

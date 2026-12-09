@@ -1,0 +1,59 @@
+---
+title: Install the boards
+summary: Screw the motion board and the Raspberry Pi into the electronics box, and join them with the 5-wire cable.
+time: 20 min
+tools:
+  - Small Phillips screwdriver
+parts:
+  - The motion board, with its screw-terminal leads fitted
+  - The Raspberry Pi, with its SD card in
+  - The printed electronics box (main electronics, rear)
+  - The 5-wire cable from the SKR Pico's box (or 5 female-to-female jumpers)
+  - Screws from the hardware kit
+checklist:
+  - Both boards are screwed down on their standoffs
+  - The screw-terminal leads run free, with none trapped under a board
+  - The 5-wire cable is straight, with no wires crossed
+  - It's on the first five pins of the Pi header's outer row (pins 2, 4, 6, 8, 10)
+  - The Pi has no other power supply connected
+walkthrough:
+  format: "camera"
+  length: "4 min"
+  beats:
+    - "Where each board sits in the box"
+    - "The motion board onto its standoffs, leads out"
+    - "The Pi onto its standoffs, and the one standoff without a screw"
+    - "The 5-wire cable: the pin map, and why a straight cable is right"
+    - "Never adding the Pi's own USB power as well"
+skills:
+  - reading-polarity-and-pinouts
+---
+
+## The boards
+
+<Todo>
+Write where each board sits in the box, with the screws for each and a photo.
+</Todo>
+
+1. **Motion board first.** Lay it on its standoffs with the screw-terminal leads running out, none trapped underneath, and screw it down.
+2. **Then the Pi.** One of its standoffs has no hole: that corner is too hard to reach with a screwdriver, so it just rests there.
+
+## The 5-wire cable
+
+The motion board's 5-pin header (**IO0 IO1 GND 5V 5V**, on its left edge next to FAN1) connects straight to the first five pins of the Pi header's **outer row**:
+
+| Motion board | Pi pin |
+|---|---|
+| 5V | 2 |
+| 5V | 4 |
+| GND | 6 |
+| IO1 | 8 |
+| IO0 | 10 |
+
+<Shot desc="The two boards in the box, with the 5-wire cable between the motion board and the Pi header and the pin numbers marked." />
+
+The two boards' pin orders already mirror each other, so a straight cable crosses the data lines by itself. **Don't swap IO0 and IO1.**
+
+<Callout type="warning">
+This cable powers the Pi. **Never plug the Pi's own USB power in as well.** Two supplies would be fighting each other.
+</Callout>

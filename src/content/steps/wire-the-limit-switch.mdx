@@ -4,7 +4,7 @@ summary: Rewire the 3-pin switch cable so it can't short the motion board's 5 V.
 time: 20 min
 tools:
   - Multimeter (optional)
-  - A pin or small pick, for the connector tabs
+  - Small flat screwdriver, for the connector flaps
   - Heat shrink and a heat source
 parts:
   - Limit switch module with its 3-wire cable
@@ -19,7 +19,7 @@ walkthrough:
   beats:
     - "Why a straight 3-pin cable can destroy the board"
     - "The switch's S, G and V labels"
-    - "Lifting the tabs and pulling the contacts out of the switch-end housing"
+    - "Pressing the flaps down and pulling the contacts out of the switch-end housing"
     - "Moving the middle wire to S"
     - "The spare wire: cut flush or folded under heat shrink"
     - "Checking it before it goes into X-STOP: tracing each wire by eye, and the optional meter check"
@@ -42,7 +42,7 @@ All of the changes are at the **switch end**:
 
 1. **Leave the board-end plug alone.** It plugs into X-STOP normally.
 2. **Leave the wire in the switch's V slot.** It runs to IO4.
-3. **Pull the other two wires out of the switch-end housing.** Lift each tab with a pin and slide the contact out. One is the middle wire, which runs to GND at the board. The other is the outer wire from S, which runs to 5 V at the board.
+3. **Pull the other two wires out of the switch-end housing.** It's a JST XH: press each contact's locking flap down through its window with the small flat screwdriver and slide the contact out. Lift the flap back up on the wire you'll reuse, or it won't lock in its new slot. One is the middle wire, which runs to GND at the board. The other is the outer wire from S, which runs to 5 V at the board.
 4. **Put the middle (GND) wire into the switch's S slot.** G stays empty.
 5. **Deal with the leftover wire.** It still connects to 5 V at the board. Cut it off flush at the board plug, or trim it and fold its end under heat shrink. Never leave a bare end.
 

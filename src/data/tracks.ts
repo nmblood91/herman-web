@@ -35,7 +35,9 @@ export interface Track {
   short: string;
   description: string;
   who: string;
-  // Everything the build needs, gathered from the steps, for First steps.
+  // The number the first step gets: 0 when it is the Prepare step.
+  numberFrom?: number;
+  // Everything the build needs, gathered from the steps, for Prepare.
   tools?: Tool[];
   stages: Stage[];
   // Every step in reading order, for the step-by-step pages and progress.
@@ -74,8 +76,10 @@ export const tracks: Track[] = [
     description:
       'Every module arrives built: electronics box, pump, sensors and lights. You build the shelf and the gantry, mount the modules and make the final connections. No soldering, no flashing.',
     who: 'For the Pre-Wired Kit.',
+    numberFrom: 0,
     tools: [
       { name: 'The tools IKEA lists for the VITTSJÖ' },
+      { name: 'Spray paint and primer', note: 'optional, to paint the frame to your color scheme' },
       { name: 'Hex keys: 2.5, 3 and 4 mm', note: 'for the socket-head screws: M3 takes 2.5 mm, M4 and the M5 flat heads take 3 mm, M5 takes 4 mm' },
       { name: 'A small screwdriver set', note: 'flat and Phillips, for the screw terminals and small screws' },
       { name: 'Wire strippers', note: 'the final connections in the electronics box' },
@@ -86,7 +90,7 @@ export const tracks: Track[] = [
     ],
     stages: [
       {
-        ...inOrder('Get ready', 'Start with First steps. Unpacking and building the IKEA shelf can happen in either order.', [
+        ...inOrder('First steps', 'Start with Prepare. Unpacking the kit and building the IKEA shelf can happen in either order.', [
           'before-you-start',
           'unpack-the-kit',
           'assemble-the-shelf',
@@ -105,19 +109,21 @@ export const tracks: Track[] = [
     title: 'Maker build',
     short: 'Maker',
     description:
-      'Four stages: get the parts and shelf ready, build the electronics box, build the other modules, then install them on the shelf and connect them. Everything you bought as an add-on is already done.',
+      'Four stages: prepare and get the parts and shelf ready, build the electronics box, build the other modules, then install them on the shelf and connect them. Everything you bought as an add-on is already done.',
     who: 'For the Maker Kit.',
+    numberFrom: 0,
     tools: [
       { name: 'A desktop or laptop computer', note: 'with a USB-C cable and a microSD card reader, to flash the motion board and set up the Pi. Not needed with the Brain Box' },
       { name: 'A 3D printer', note: 'about 1 kg of PETG or PLA. Not needed with Printed Parts' },
       { name: 'A soldering iron and solder', note: 'the sensor address pads, the LED strip cable and the pump leads. Not needed with the Sensor, Light and Gantry Packs' },
       { name: 'A heat-set insert kit', note: 'insert tips for your soldering iron, to press in the threaded inserts. Not needed with Printed Parts' },
       { name: 'A heat gun or lighter', note: 'for heat shrink' },
-      { name: 'Tweezers and a pin or small pick', note: 'hot inserts, and the home switch connector' },
+      { name: 'Tweezers', note: 'for the hot inserts' },
       { name: 'The tools IKEA lists for the VITTSJÖ' },
+      { name: 'Spray paint and primer', note: 'optional, to paint the frame to your color scheme' },
       { name: 'Hex keys: 2.5, 3 and 4 mm', note: 'for the socket-head screws: M3 takes 2.5 mm, M4 and the M5 flat heads take 3 mm, M5 takes 4 mm' },
       { name: 'The printed 11 mm wrench', note: "in the print files, for the DC jack's nut. Comes printed with Printed Parts, and isn't needed with the Brain Box" },
-      { name: 'A small screwdriver set', note: 'flat and Phillips, for the screw terminals and small screws' },
+      { name: 'A small screwdriver set', note: 'flat and Phillips, for the screw terminals, small screws and the home switch connector' },
       { name: 'Wire strippers', note: 'every module, and the final connections' },
       { name: 'A tape measure', note: 'for cutting wire to length' },
       { name: 'A drill or a hot nail', note: 'one hole in the reservoir lid' },
@@ -128,8 +134,8 @@ export const tracks: Track[] = [
     stages: [
       {
         ...inOrder(
-          'Prework',
-          'Start with First steps. The rest can happen in any order, or at the same time: build the shelf while the parts print, or while you wait for orders to arrive. With Printed Parts, skip the printing.',
+          'First steps',
+          'Start with Prepare. The rest can happen in any order, or at the same time: build the shelf while the parts print, or while you wait for orders to arrive. With Printed Parts, skip the printing.',
           ['before-you-start', 'buy-the-parts', 'assemble-the-shelf', 'print-the-parts'],
         ),
         anyOrder: true,
@@ -137,12 +143,21 @@ export const tracks: Track[] = [
       {
         title: 'Electronics box',
         description:
-          'The heart of Herman, built on the bench before anything else: flash the motion board, wire the power, connect the Raspberry Pi and install the software. With the Brain Box, it arrives done: skip this stage.',
+          'The heart of Herman, built on the bench before anything else: flash the motion board and the Pi, wire the board\'s screw terminals, put both boards in the box, wire the power, fit the sensor hub and the harnesses the modules plug into, then install the software. With the Brain Box, the flashing and the power come done.',
         modules: [
           {
             title: '',
             addOn: 'brain-box',
-            steps: ['flash-the-pico', 'wire-the-power', 'connect-pi-and-pico', 'install-the-software'],
+            steps: [
+              'flash-the-pico',
+              'flash-the-sd-card',
+              'wire-the-screw-terminals',
+              'install-the-boards',
+              'wire-the-power',
+              'install-the-branch-hub',
+              'wire-the-box-harnesses',
+              'install-the-software',
+            ],
           },
         ],
       },

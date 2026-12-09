@@ -1,0 +1,49 @@
+---
+title: Install the sensor hub
+summary: Screw the branch hub into the electronics box and cable it to the Raspberry Pi.
+time: 10 min
+tools:
+  - Small Phillips screwdriver
+parts:
+  - The branch hub (a STEMMA QT 5-port hub)
+  - STEMMA QT to Dupont header cable
+  - "#4 × 3/8\" screws from the hardware kit"
+checklist:
+  - The supply is unplugged
+  - The branch hub is screwed down in the box
+  - The Dupont cable is on Pi pins 1, 3, 5 and 9
+  - The sensor ground is on pin 9, not pin 6
+walkthrough:
+  format: "camera"
+  length: "2 min"
+  beats:
+    - "The hub into its holes in the box"
+    - "The Dupont cable onto the Pi header, pin by pin"
+    - "Why ground goes on pin 9"
+skills:
+  - reading-polarity-and-pinouts
+---
+
+The branch hub is where the sensor bus meets the Pi. The two side hubs plug into it in [Connect the modules](../connect-the-modules/).
+
+Keep the supply **unplugged**.
+
+1. **Screw the hub down** into its holes in the electronics box with **#4 × 3/8"** screws.
+2. **Plug the Dupont cable** into the hub, and put its other end on the Pi header:
+
+| Wire | Pi pin |
+|---|---|
+| 3.3 V (red) | 1 |
+| SDA (blue) | 3 |
+| SCL (yellow) | 5 |
+| GND (black) | **9** |
+
+<Todo>
+Say how many screws hold the hub, and add a photo of where it sits in the box.
+</Todo>
+
+<Shot desc="The Pi header with the motion board cable on pins 2–10 and the sensor cable on 1, 3, 5 and 9." />
+
+<Callout type="caution">
+The sensor ground goes on **pin 9**. Pin 6 is taken by the motion board cable.
+</Callout>

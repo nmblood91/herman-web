@@ -39,7 +39,7 @@ skills:
   - reading-polarity-and-pinouts
 ---
 
-This step makes the pump module: the pump with its harness, ending in two ferruled leads. It is done on the bench. The leads go into the board's **HB** screw terminal in [Connect the modules](../connect-the-modules/).
+This step makes the pump module: the pump with its harness, ending in two ferruled leads. It is done on the bench. The leads go into the electronics box's **HB +** and **HB IO21** lever nuts in [Connect the modules](../connect-the-modules/).
 
 The board switches the pump's ground side, so the **HB 12/24V terminal is live whenever the board has power**, even when the pump is off.
 
@@ -60,12 +60,12 @@ Keep track of which lead is on **+**: it goes to the + block below.
 A pump is a motor. When it switches off, it kicks back a voltage spike that can destroy the switch on the board. The diode gives that spike somewhere safe to go. It sits **across the pump**, on two lever connectors right next to the pump:
 
 ```
-to HB "12/24V" ◄── ferrule ──[1 A fuse]──► "+" block ──► Pump (+)
+to box "HB +"    ◄─ ferrule ─[1 A fuse]──► "+" block ──► Pump (+)
                                               │
                                          striped end
                                            1N5822
                                               │
-to HB "IO21"   ◄── ferrule ──────────────► "−" block ──► Pump (−)
+to box "HB IO21" ◄─ ferrule ─────────────► "−" block ──► Pump (−)
 ```
 
 <Shot desc="The two lever nuts next to the pump, with the diode across them, its striped end on the + block, and the + block labeled." />
