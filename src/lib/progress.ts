@@ -13,6 +13,8 @@ export interface StepProgress {
 export interface Progress {
   steps: Record<string, StepProgress>;
   lastStep?: { track: string; step: string };
+  // Ticked ids in each list on a step page, such as the shopping list.
+  lists?: Record<string, string[]>;
 }
 
 export function loadProgress(): Progress {
@@ -49,6 +51,22 @@ export function toggleTick(step: string, index: number) {
   const s = stepState(p, step);
   const ticks = s.ticks.includes(index) ? s.ticks.filter((i) => i !== index) : [...s.ticks, index];
   p.steps[step] = { ...s, ticks };
+  save(p);
+}
+
+export function listTicks(p: Progress, list: string): string[] {
+  return p.lists?.[list] ?? [];
+}
+
+// Tick or untick ids in a list; with `on` unset, each id is flipped.
+export function setListTicks(list: string, ids: string[], on?: boolean) {
+  const p = loadProgress();
+  const ticked = new Set(listTicks(p, list));
+  for (const id of ids) {
+    if (on ?? !ticked.has(id)) ticked.add(id);
+    else ticked.delete(id);
+  }
+  p.lists = { ...p.lists, [list]: [...ticked] };
   save(p);
 }
 
