@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { title, description, track, stepTitles, current } = Astro.props;
-const titleOf = new Map(stepTitles.map((s, i) => [s.slug, { title: s.title, n: i + 1 }]));
+const titleOf = new Map(stepTitles.map((s, i) => [s.slug, { title: s.title, n: i + (track.numberFrom ?? 1) }]));
 // Step pages are for owners only (served through the PHP gate), so they're
 // marked noindex: out of the public search index and out of search engines.
 ---

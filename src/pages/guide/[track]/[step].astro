@@ -48,7 +48,7 @@ const addOnNotes = track.id === 'diy' ? addOnNotesFor(entry.id) : [];
 
 <Guide title={d.title} description={d.summary} track={track} stepTitles={stepTitles} current={entry.id}>
   <nav class="mb-4 text-sm text-soil-500" aria-label="Breadcrumb" data-pagefind-ignore>
-    <a href="/guide/">Guide</a> / <a href={`/guide/${track.id}/`}>{track.title}</a> / Step {index + 1} of {stepTitles.length}
+    <a href="/guide/">Guide</a> / <a href={`/guide/${track.id}/`}>{track.title}</a> / Step {index + (track.numberFrom ?? 1)} of {stepTitles.length - 1 + (track.numberFrom ?? 1)}
   </nav>
 
   <header class="mb-6">

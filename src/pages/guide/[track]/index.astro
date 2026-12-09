@@ -42,7 +42,7 @@ const others = tracks.filter((t) => t.id !== track.id);
       <OwnerStatus client:idle returnTo={`/guide/${track.id}/`} />
     </div>
     <div class="mt-6">
-      <TrackSteps client:load track={track.id} stages={stages} />
+      <TrackSteps client:load track={track.id} stages={stages} numberFrom={track.numberFrom} />
     </div>
     <TrackTools track={track} />
     <p class="mt-10 text-sm text-soil-700">

@@ -19,9 +19,11 @@ export interface StageInfo {
 interface Props {
   track: string;
   stages: StageInfo[];
+  // The number the first step gets.
+  numberFrom?: number;
 }
 
-export default function TrackSteps({ track, stages }: Props) {
+export default function TrackSteps({ track, stages, numberFrom = 1 }: Props) {
   const [progress, setProgress] = useState<Progress | null>(null);
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export default function TrackSteps({ track, stages }: Props) {
   }, []);
 
   const steps = stages.flatMap((s) => s.modules.flatMap((m) => m.steps));
-  const number = new Map(steps.map((s, i) => [s.slug, i + 1]));
+  const number = new Map(steps.map((s, i) => [s.slug, i + numberFrom]));
   const done = (slug: string) => Boolean(progress?.steps[slug]?.done);
   const doneCount = steps.filter((s) => done(s.slug)).length;
   const pct = Math.round((doneCount / steps.length) * 100);
@@ -78,7 +80,7 @@ export default function TrackSteps({ track, stages }: Props) {
               <p className="font-semibold text-leaf-800">All done. Nice work.</p>
             ) : (
               <a className="btn btn-primary" href={href(steps[firstOpen].slug)}>
-                {doneCount === 0 ? 'Start at step 1' : `Resume at step ${firstOpen + 1}`} →
+                {doneCount === 0 ? `Start at step ${numberFrom}` : `Resume at step ${firstOpen + numberFrom}`} →
               </a>
             )}
             {doneCount > 0 && (
