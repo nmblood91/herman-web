@@ -57,7 +57,7 @@ The `motor` camera in the JSON isn't on the home page any more: only the colour 
 Things to know:
 
 - **Keep the camera 500 mm or more from what it's aiming at.** Closer than that, the renderer drops the rail. For a tighter shot, narrow the lens instead (`fov` 0.3 from twice as far frames like 0.6), or render from further out and crop.
-- **Colours in the home scene:** fronts `#7562D0`, rears and the nozzle tube `#6FAE5F`, the rail aluminium (`#D4D8DE`, metallic 0.35, roughness 0.35, so the grooves show).
+- **Colours in the home scene:** fronts `#7562D0`, rears and the nozzle tube `#6FAE5F`, the lid in the default 4 colour style (text and border `#FEC600`, V accents `#F4F4F0`, corner and side inlays with the rears), the rail aluminium (`#D4D8DE`, metallic 0.35, roughness 0.35, so the grooves show).
 - **Give `render.export` the render's job number.** Without it, it exports the previous picture. It also answers "not completed" until the render is done. `render.status` with the job says when it has finished.
 - **Take a checkpoint before see-through colours** (the carriage shot), and restore it after, so they don't leak into other shots.
 - **Reshoot the colour preview with the home shots.** `/customize` shows face, hero, water and motor (not the sensor or strip shots), recoloured from its own renders in `public/preview/`; see the README's "Colour preview" for `scripts/color-preview.cjs`.
