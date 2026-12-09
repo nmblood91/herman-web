@@ -21,6 +21,10 @@ const path = require("path");
 // background, the two masks a black one.
 const views = ["hero", "face", "water", "motor"];
 
+const range = (n, f) => Array.from({ length: n }, (_, i) => f(i + 1));
+// SolidCraft names a feature's extra bodies "name (2)", "name (3)"...
+const numbered = (name, i) => (i === 1 ? name : `${name} (${i})`);
+
 // Which bodies each colour group is (src/data/colors.ts has the groups).
 const groups = {
   frame: ["Frame"],
@@ -34,6 +38,12 @@ const groups = {
     "Herman lettering",
     ...[2, 3, 4, 5, 6].map((i) => `Herman lettering (${i})`),
     "Front border",
+    // The inlay pattern inside the border, printed with it.
+    ...range(4, (i) => numbered("Front corner inlays", i)),
+    ...range(4, (i) => numbered("Front side inlays", i)),
+    ...range(4, (i) => numbered("Front side accents", i)),
+    ...range(6, (i) => numbered("Front accent inlays", i)),
+    ...range(2, (i) => numbered("Front chevrons", i)),
   ],
   fronts: [
     "front",
@@ -66,7 +76,6 @@ const nozzle = [
 
 // Every other body in the render copy, with the see-through ones' opacity,
 // so the masks are hidden behind exactly what hides the base render.
-const range = (n, f) => Array.from({ length: n }, (_, i) => f(i + 1));
 const others = [
   ...range(4, (i) => `Mini V wheel ${i}`),
   "Spacer 1",
