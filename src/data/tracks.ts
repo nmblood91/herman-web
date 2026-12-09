@@ -85,6 +85,7 @@ export const tracks: Track[] = [
       { name: 'Wire strippers', note: 'the final connections in the electronics box' },
       { name: 'A tape measure', note: 'for cutting wire to length' },
       { name: 'A drill or a hot nail', note: 'one hole in the reservoir lid' },
+      { name: 'Isopropyl alcohol and a lint-free cloth', note: 'to clean the glass before the LED strip goes on' },
       { name: 'Cable ties', note: 'or the printed clips' },
       { name: 'A phone or computer on your Wi-Fi', note: "to open Herman's app" },
     ],
@@ -97,7 +98,8 @@ export const tracks: Track[] = [
         ]),
         anyOrder: true,
       },
-      inOrder('Final install', 'Every module arrives built. Fit the rail and build the gantry on it, put the modules on the shelf, connect them to the electronics box, and home the robot.', [
+      inOrder('Final install', 'Every module arrives built. Stick the LED strip on, fit the rail and build the gantry on it, put the modules on the shelf, connect them to the electronics box, and home the robot.', [
+        'stick-the-led-strip',
         ...finalInstall.slice(0, 5),
         'power-on-and-connect',
         ...finalInstall.slice(5),
@@ -127,6 +129,7 @@ export const tracks: Track[] = [
       { name: 'Wire strippers', note: 'every module, and the final connections' },
       { name: 'A tape measure', note: 'for cutting wire to length' },
       { name: 'A drill or a hot nail', note: 'one hole in the reservoir lid' },
+      { name: 'Isopropyl alcohol and a lint-free cloth', note: 'to clean the glass before the LED strip goes on' },
       { name: 'Cable ties', note: 'or the printed clips' },
       { name: 'A phone or computer on your Wi-Fi', note: "to open Herman's app" },
       { name: 'A multimeter', note: 'optional: handy for checking wiring, never required' },
@@ -169,7 +172,7 @@ export const tracks: Track[] = [
         grid: true,
         modules: [
           { title: 'Sensors', addOn: 'sensor-pack', steps: ['bridge-the-sensor-pads', 'seal-the-sensors', 'wire-the-sensors'] },
-          { title: 'Lights', addOn: 'light-pack', steps: ['wire-the-led-strip'] },
+          { title: 'Lights', addOn: 'light-pack', steps: ['wire-the-led-strip', 'stick-the-led-strip'] },
           {
             title: 'Right gantry',
             addOn: 'gantry-pack',
