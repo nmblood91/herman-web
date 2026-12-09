@@ -2,15 +2,17 @@
 // See docs/renders.md, "Colour preview".
 //
 //   node scripts/color-preview.cjs batches <folder>
-//     writes three SolidCraft batches into <folder>: base.json (the five colour
-//     groups white, for the base render), mask-a.json (frame red, rears green,
-//     fronts blue, everything else black) and mask-b.json (rail covers red,
-//     shelf green, everything else black). Take an edit.checkpoint first and
-//     restore it after: they repaint the whole model.
+//     writes five SolidCraft batches into <folder>: base.json (every colour
+//     group white, for the base render), mask-a.json (frame red, rears green,
+//     fronts blue, everything else black), mask-b.json (rail covers red, shelf
+//     green), mask-c.json (lid border red, lettering green, corner inlays blue)
+//     and mask-d.json (lid side inlays red, accents green). Take an
+//     edit.checkpoint first and restore it after: they repaint the whole model.
+//     mask-c and mask-d are only rendered for the views that show the lid.
 //
 //   node scripts/color-preview.cjs images <folder>
-//     reads <view>-base.png, <view>-a.png and <view>-b.png from <folder> for
-//     each view, and writes public/preview/<view>.webp and one alpha mask per
+//     reads <view>-base.png, <view>-a.png and <view>-b.png (and for the lid
+//     views <view>-c.png and <view>-d.png) from <folder> for each view, and writes public/preview/<view>.webp and one alpha mask per
 //     group, <view>-<group>.png, scaled down to 1600 × 1200.
 
 const fs = require("fs");
@@ -20,6 +22,9 @@ const path = require("path");
 // scripts/guide-renders.json; the base render uses that shot's light grey
 // background, the two masks a black one.
 const views = ["hero", "face", "water", "motor"];
+// The views that show the electronics box lid, whose parts get masks of their
+// own (src/data/colors.ts, lidParts).
+const lidViews = ["hero", "face"];
 
 const range = (n, f) => Array.from({ length: n }, (_, i) => f(i + 1));
 // SolidCraft names a feature's extra bodies "name (2)", "name (3)"...
@@ -35,12 +40,13 @@ const groups = {
     "base",
     "base (2)",
     "gantry adapter",
-    "Herman lettering",
-    ...[2, 3, 4, 5, 6].map((i) => `Herman lettering (${i})`),
-    "Front border",
-    // The inlay pattern inside the border, printed with it.
-    ...range(4, (i) => numbered("Front corner inlays", i)),
-    ...range(4, (i) => numbered("Front side inlays", i)),
+  ],
+  // The lid's raised parts, each its own part in the multicolour lid print.
+  border: ["Front border"],
+  lettering: range(6, (i) => numbered("Herman lettering", i)),
+  corners: range(4, (i) => numbered("Front corner inlays", i)),
+  sides: range(4, (i) => numbered("Front side inlays", i)),
+  accents: [
     ...range(4, (i) => numbered("Front side accents", i)),
     ...range(6, (i) => numbered("Front accent inlays", i)),
     ...range(2, (i) => numbered("Front chevrons", i)),
@@ -141,6 +147,14 @@ const seeThrough = {
   ...Object.fromEntries([...range(4, (i) => `Suction tube ${i}`), ...range(3, (i) => `Tube to chain ${i}`)].map((n) => [n, 0.85])),
 };
 
+// Which group each mask render shows in its red, green and blue.
+const maskSets = [
+  ["a", ["frame", "rears", "fronts"]],
+  ["b", ["covers", "shelf"]],
+  ["c", ["border", "lettering", "corners"]],
+  ["d", ["sides", "accents"]],
+];
+
 const paint = (bodies, color, opacity) => ({
   command: "appearance.assign",
   params: { bodies, color, ...(opacity ? { opacity } : {}) },
@@ -157,24 +171,18 @@ function batches(dir) {
   const write = (name, steps) => fs.writeFileSync(path.join(dir, name), JSON.stringify({ commands: steps }));
   const all = Object.values(groups).flat();
   write("base.json", [paint(all, "#FFFFFF"), paintShelfTop("#FFFFFF"), paintNozzle("#FFFFFF")]);
-  write("mask-a.json", [
-    ...everythingBlack,
-    paint(groups.frame, "#FF0000"),
-    paint(groups.rears, "#00FF00"),
-    paint(groups.fronts, "#0000FF"),
-    paintNozzle("#00FF00"),
-    paint([...groups.covers, ...groups.shelf], black),
-    paintShelfTop(black),
-  ]);
-  write("mask-b.json", [
-    ...everythingBlack,
-    paint([...groups.frame, ...groups.rears, ...groups.fronts], black),
-    paintNozzle(black),
-    paint(groups.covers, "#FF0000"),
-    paint(groups.shelf, "#00FF00"),
-    paintShelfTop("#00FF00"),
-  ]);
-  console.log(`${others.length + Object.keys(seeThrough).length} other bodies; wrote base.json, mask-a.json, mask-b.json`);
+  // One mask render: the named groups red, green and blue, the rest black.
+  const mask = (r, g, b) => {
+    const lit = [r, g, b];
+    const steps = [...everythingBlack, paint(all.filter((n) => !lit.some((k) => k && groups[k].includes(n))), black)];
+    lit.forEach((k, c) => k && steps.push(paint(groups[k], ["#FF0000", "#00FF00", "#0000FF"][c])));
+    // The nozzle goes with the rears, the shelf's top face with the shelf.
+    steps.push(paintNozzle(lit.includes("rears") ? "#00FF00" : black));
+    steps.push(paintShelfTop(lit.includes("shelf") ? ["#FF0000", "#00FF00", "#0000FF"][lit.indexOf("shelf")] : black));
+    return steps;
+  };
+  for (const [s, names] of maskSets) write(`mask-${s}.json`, mask(...names));
+  console.log(`${others.length + Object.keys(seeThrough).length} other bodies; wrote base.json and ${maskSets.map(([s]) => `mask-${s}.json`).join(", ")}`);
 }
 
 // A pixel belongs to a channel when that channel is clearly the strongest:
@@ -201,10 +209,7 @@ async function images(dir) {
     const file = (s) => path.join(dir, `${v}-${s}.png`);
     await sharp(file("base")).resize(size).webp({ quality: 88 }).toFile(path.join(outDir, `${v}.webp`));
     const masks = {};
-    for (const [s, names] of [
-      ["a", ["frame", "rears", "fronts"]],
-      ["b", ["covers", "shelf"]],
-    ]) {
+    for (const [s, names] of maskSets.filter(([s]) => "ab".includes(s) || lidViews.includes(v))) {
       const { data, info } = await sharp(file(s)).removeAlpha().raw().toBuffer({ resolveWithObject: true });
       classify(data, info.channels).forEach((alpha, c) => {
         if (names[c]) masks[names[c]] = { alpha, info };
