@@ -46,25 +46,39 @@ const inOrder = (title: string, description: string, steps: string[]): Stage => 
   modules: [{ title: '', steps }],
 });
 
+// Stage 3 is the same for both kits: every module is built by then, whether
+// the builder made it, bought it as a pack, or got it in the Pre-Wired Kit.
+const finalInstall = [
+  'fit-the-rail',
+  'build-the-gantry',
+  'mount-the-modules',
+  'route-the-cables',
+  'connect-the-modules',
+  'set-up-the-reservoir',
+  'first-home',
+];
+
 export const tracks: Track[] = [
   track({
     id: 'prewired',
     title: 'Pre-Wired Kit build',
     short: 'Pre-wired',
     description:
-      'You build the shelf and mount the parts that arrive ready-made: gantry, electronics box, pump and lights. No soldering, no flashing.',
+      'Every module arrives built: electronics box, pump, sensors and lights. You build the shelf and the gantry, mount the modules and make the final connections. No soldering, no flashing.',
     who: 'For the Pre-Wired Kit.',
     stages: [
-      inOrder('Get ready', 'Check the kit and build the shelf.', ['before-you-start', 'unpack-the-kit', 'assemble-the-shelf']),
-      inOrder('Final install', 'Mount the ready-made parts on the shelf, connect them and home the robot.', [
-        'fit-the-rail',
-        'mount-the-gantry',
-        'mount-the-electronics',
-        'fit-sensors-and-lights',
-        'set-up-the-reservoir',
-        'route-the-cables',
+      {
+        ...inOrder('Get ready', 'Read Before you start first. Unpacking and building the IKEA shelf can happen in either order.', [
+          'before-you-start',
+          'unpack-the-kit',
+          'assemble-the-shelf',
+        ]),
+        anyOrder: true,
+      },
+      inOrder('Final install', 'Every module arrives built. Fit the rail and build the gantry on it, put the modules on the shelf, connect them to the electronics box, and home the robot.', [
+        ...finalInstall.slice(0, 5),
         'power-on-and-connect',
-        'first-home',
+        ...finalInstall.slice(5),
       ]),
     ],
   }),
@@ -96,20 +110,13 @@ export const tracks: Track[] = [
             addOn: 'brain-box',
             steps: ['flash-the-pico', 'wire-the-power', 'connect-pi-and-pico', 'install-the-software'],
           },
-          { title: 'Motion', addOn: 'motion-pack', steps: ['build-the-gantry', 'wire-the-limit-switch'] },
           { title: 'Sensors', addOn: 'sensor-pack', steps: ['wire-the-sensors'] },
-          { title: 'Pump', addOn: 'pump-pack', steps: ['wire-the-pump'] },
           { title: 'Lights', addOn: 'light-pack', steps: ['wire-the-led-strip'] },
+          { title: 'Pump', addOn: 'pump-pack', steps: ['wire-the-pump'] },
+          { title: 'Motion', steps: ['wire-the-limit-switch'] },
         ],
       },
-      inOrder('Final install', 'Put the modules on the shelf, connect them to the electronics box, and home the robot.', [
-        'fit-the-rail',
-        'mount-the-modules',
-        'route-the-cables',
-        'connect-the-modules',
-        'set-up-the-reservoir',
-        'first-home',
-      ]),
+      inOrder('Final install', 'Fit the rail and build the gantry on it, put the modules on the shelf, connect them to the electronics box, and home the robot.', finalInstall),
     ],
   }),
   track({

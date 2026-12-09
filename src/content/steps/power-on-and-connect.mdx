@@ -1,38 +1,27 @@
 ---
-title: Power on and connect to Wi-Fi
-summary: Plug in power, then put Herman on your Wi-Fi network.
+title: Connect to Wi-Fi
+summary: Put Herman on your Wi-Fi network and open the app.
 time: 15 min
 tools:
   - Your phone or computer
-parts:
-  - 12 V power supply
+parts: []
 checklist:
-  - Every tagged plug is in its labeled socket
   - The power supply is plugged in, and the motion board's light is on
   - I can open Herman's app in my browser
 walkthrough:
   format: "camera + screen"
   length: "3 min"
   beats:
-    - "Matching each tagged plug to its socket"
-    - "Plugging the power supply in last"
     - "Getting Herman onto your Wi-Fi (to film once the Pre-Wired Wi-Fi method is decided)"
     - "Opening herman.local, or finding Herman in the router if it doesn't open"
 skills:
-  - working-safely-with-12v
   - finding-herman-on-your-network
 ---
 
-Plug each tagged cable into the socket with the same label on the electronics box. Plug in the power supply **last**.
-
-<Shot desc="The electronics box with every cable plugged in, labels visible." />
-
-<Callout type="warning">
-Plug in power only after every other cable is connected. Never plug or unplug the switch, motor or sensor cables while it's powered.
-</Callout>
+Everything is connected and the supply is plugged in. Now Herman joins your Wi-Fi.
 
 <Todo>
-Decide how a Pre-Wired Kit joins the customer's Wi-Fi. Today the Wi-Fi details are written onto the SD card when it's flashed. Options: ask for the network at checkout and preload it (that collects a password, which is a privacy issue); ship with a setup hotspot (needs building; see BLE/Wi-Fi provisioning on the roadmap); or have the customer reflash the card with Raspberry Pi Imager. Write this step to match the choice.
+Decide how a Pre-Wired Kit (and a Brain Box) joins the customer's Wi-Fi. Today the Wi-Fi details are written onto the SD card when it's flashed. Options: ask for the network at checkout and preload it (that collects a password, which is a privacy issue); ship with a setup hotspot (needs building; see BLE/Wi-Fi provisioning on the roadmap); or have the customer reflash the card with Raspberry Pi Imager. Write this step to match the choice.
 </Todo>
 
 Once it's on your network, open **http://herman.local** in a browser on the same Wi-Fi. If that doesn't open, find Herman's address in your router's list of connected devices and open that instead.

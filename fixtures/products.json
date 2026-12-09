@@ -4,17 +4,17 @@
     {
       "handle": "pre-wired-kit",
       "title": "Herman Pre-Wired Kit",
-      "blurb": "Every part printed and every wire run for you. You build the shelf, bolt Herman on and plug it in.",
-      "description": "The fastest way to a self-watering planter. Every printed part comes made, the gantry comes built, and the electronics come wired and tested on our bench, so there's no soldering, crimping or board flashing to do. You put together the IKEA VITTSJÖ shelf, mount the rail, gantry and electronics box, plug in four connectors and follow the setup guide.",
+      "blurb": "Every part printed and every module built and tested for you. You build the shelf and the gantry, mount the modules and make a few connections.",
+      "description": "The fastest way to a self-watering planter. Every printed part comes made, and every module comes built and tested on our bench: the electronics box, the pump, the sensors and the lights. There's no soldering, crimping or board flashing to do. You put together the IKEA VITTSJÖ shelf, fit the rail and build the gantry on it, mount the modules, and make the final connections in the electronics box with a screwdriver and lever nuts, step by step.",
       "price": { "amount": "0.00", "currencyCode": "USD" },
       "priceLabel": "Price coming soon",
       "variantId": "fixture-pre-wired-kit",
       "availableForSale": false,
       "guideTrack": "prewired",
-      "difficulty": "Weekend afternoon. Basic hand tools, no electronics experience needed.",
+      "difficulty": "A weekend afternoon. Basic hand tools and a few simple, guided connections; no soldering or electronics experience needed.",
       "includes": [
         "All printed parts, ready to mount",
-        "1000 mm rail with the gantry built and the belt fitted",
+        "1000 mm rail, motor, belt and pulleys, and the home switch rewired, for the gantry",
         "Electronics box, wired and bench-tested: Raspberry Pi, SKR Pico motion board, pump, wiring",
         "Four soil moisture sensors with their cables and hubs",
         "LED grow strip, cut to length",
@@ -155,34 +155,6 @@
       ],
       "steps": {
         "wire-the-led-strip": "Your strip arrives with its cable soldered on, sealed and labeled. Skip this step."
-      }
-    },
-    {
-      "handle": "motion-pack",
-      "title": "Herman Motion Pack",
-      "addOn": "maker-kit",
-      "blurb": "The rail, motor, belt and pulleys, with the home switch already rewired. One box instead of five orders.",
-      "description": "Every part that moves the watering carriage, in one bag: the rail with its gantry plate, the motor, the belt and pulleys, the cable chain, and the home switch, rewired so it can't short the motion board. You assemble the gantry with your printed parts.",
-      "price": { "amount": "0.00", "currencyCode": "USD" },
-      "priceLabel": "Price coming soon",
-      "variantId": "fixture-motion-pack",
-      "availableForSale": false,
-      "guideTrack": "diy",
-      "difficulty": "Sourcing the motion parts, and rewiring the home switch.",
-      "includes": [
-        "1000 mm 2020 aluminum rail, with its gantry plate",
-        "NEMA 17 stepper motor, 42 × 23 mm, with its cable",
-        "GT2 belt, drive pulley and 3 idler pulleys",
-        "Belt tensioner block and 4 M5 T-nuts",
-        "Home switch, rewired and checked",
-        "S10 cable chain, 1 m"
-      ],
-      "youProvide": [
-        "The Maker Kit, which this adds to",
-        "The printed gantry parts, printed yourself or from Printed Parts"
-      ],
-      "steps": {
-        "wire-the-limit-switch": "Your home switch arrives rewired and checked. Skip this step, and it plugs into X-STOP when you connect the modules."
       }
     },
     {

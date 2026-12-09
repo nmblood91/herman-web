@@ -9,13 +9,15 @@ tools:
 parts:
   - 12 V power supply (5 A or more)
   - 5 A fast-blow fuse and holder
-  - 3-way Wago (+12 V) and 5-way Wago (ground) for the busbar
-  - 18 AWG wire
+  - 3-way Wago (+12 V) and 5-way Wago (ground) for the busbar, and the 3-way Wago for the LED grounds
+  - 14 AWG wire
+  - Superglue, to hold the Wagos down
 checklist:
   - The 5 A main fuse is between the supply and the busbar
   - The motion board's POWER input has the correct polarity
   - The pump hangs off the board's HB terminal, not the busbar
   - The board's USB Power jumper is OFF
+  - The three Wagos are glued down in their places in the electronics box
 walkthrough:
   format: "camera"
   length: "6 min"
@@ -43,7 +45,7 @@ Everything runs from one 12 V supply:
                                                  └─► HB ──[1 A fuse]──► pump
 ```
 
-The busbar is two **Wago lever connectors**: a **3-way for +12 V** and a **5-way for ground**.
+The busbar is two **Wago lever connectors**: a **3-way for +12 V** and a **5-way for ground**. A third Wago, a 3-way, sits beside them for the LED strip's grounds. Glue all three down in their places in the electronics box with a few drops of superglue, so they don't shift when you work the levers.
 
 <Shot desc="The busbar Wagos with the supply, the board and the LED feed in place, and the main fuse holder." />
 
