@@ -48,6 +48,7 @@
         "Heat-set inserts",
         "Wago lever connectors",
         "Every STEMMA QT cable for the sensors, and a 5-pin Dupont housing for the Pi end",
+        "Two googly eyes for the gantry face",
         "To be confirmed: more small hardware from the bill of materials"
       ],
       "youProvide": [
@@ -72,7 +73,7 @@
       "includes": [
         "Every printed part for one planter",
         "Heat-set inserts already pressed in",
-        "The printed 11 mm wrench for the DC jack"
+        "The printed 11 mm wrench for the DC jack, and the eccentric nut wrench for the carriage wheels"
       ],
       "youProvide": [
         "The Maker Kit, which this adds to"
@@ -96,7 +97,7 @@
       "includes": [
         "4 Adafruit STEMMA capacitive soil sensors, address pads soldered",
         "3 STEMMA QT 5-port hubs",
-        "4 STEMMA QT cables, 200 mm, one per sensor",
+        "4 STEMMA QT cables, 200 mm, one per sensor, sealed on with the sensor in heat shrink",
         "2 STEMMA QT cables, 500 mm, heat-shrunk, sub hubs to the branch hub",
         "STEMMA QT to Dupont cable, 200 mm, with its 5-pin housing fitted"
       ],
@@ -107,7 +108,7 @@
       "steps": {
         "install-the-branch-hub": "Your Dupont cable arrives with its 5-pin block fitted. Screw the hub down, then skip to Onto the Pi.",
         "bridge-the-sensor-pads":"Your sensors arrive addressed and labeled 1 to 4. Skip this step.",
-        "seal-the-sensors": "Your sensors arrive sealed in heat shrink. Skip this step.",
+        "seal-the-sensors": "Your sensors arrive with their cables on, sealed in heat shrink. Skip this step.",
         "wire-the-sensors": "Your sensors arrive cabled to their hubs. Skip to Test them, and test them all the same."
       }
     },
@@ -115,8 +116,8 @@
       "handle": "gantry-pack",
       "title": "Herman Gantry Pack",
       "addOn": "maker-kit",
-      "blurb": "Everything on the right-hand gantry end, wired: the motor, the pump and the home switch, in one labeled harness.",
-      "description": "The motor end of the gantry, ready to bolt on. The pump arrives with its flyback diode fitted the right way round and its 1 A fuse in line, the home switch arrives rewired and checked, and the motor, switch and pump leads run together in one heat-shrunk harness, each end labeled for its socket on the motion board. The tubing comes cut, with its fittings.",
+      "blurb": "Everything on the right-hand gantry end, wired: the motor, the pump and the home switch, in one harness.",
+      "description": "The motor end of the gantry, ready to bolt on. The pump arrives with its flyback diode fitted the right way round and its 1 A fuse in line, the home switch arrives rewired and checked, and the motor, switch and pump leads run together in one heat-shrunk harness, each end easy to tell apart at the box. The tubing comes cut, with its fittings.",
       "price": {
         "amount": "0.00",
         "currencyCode": "USD"
@@ -131,7 +132,7 @@
         "12 V peristaltic pump, its leads soldered on and sealed, with its harness: 1N5822 flyback diode in two lever nuts, labeled +",
         "1 A fast-blow fuse in an inline holder",
         "Home switch, rewired and checked",
-        "The gantry harness: motor, home switch and pump leads in one heat-shrunk run, ends labeled, pump leads with crimped ferrules",
+        "The gantry harness: motor, home switch and pump leads in one heat-shrunk run, pump leads red and black with crimped ferrules",
         "Tubing and barb fittings"
       ],
       "youProvide": [
@@ -141,7 +142,7 @@
       "steps": {
         "wire-the-pump": "Your pump arrives with its harness made up and the diode fitted and checked. Skip this step.",
         "wire-the-limit-switch": "Your home switch arrives rewired and checked. Skip this step.",
-        "build-the-harness": "Your gantry harness arrives made up and labeled. Skip this step."
+        "build-the-harness": "Your gantry harness arrives made up. Skip this step."
       }
     },
     {

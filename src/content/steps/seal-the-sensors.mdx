@@ -1,40 +1,44 @@
 ---
 title: Seal the sensors
-summary: Heat shrink over each sensor's electronics, so water and soil can't reach them.
-time: 15 min
+summary: Plug in each sensor's cable, then heat shrink over the electronics, the connector and the cable, so water and soil can't get in.
+time: 20 min
 tools:
   - Heat gun or lighter
   - Scissors
 parts:
   - The 4 addressed sensors
+  - 4 STEMMA QT cables, 200 mm
   - Heat shrink for the sensors
   - Labels or tape and a pen
 checklist:
-  - Each sensor's electronics are covered in heat shrink, with the probe left bare
-  - The STEMMA QT socket is still clear, so a cable plugs in
+  - Each sensor has its 200 mm cable plugged in
+  - The heat shrink covers the electronics, the connector and the cable, with the probe left bare
+  - A short free end of each cable is left out of the heat shrink, to plug into its hub
   - Each sensor is labeled 1 to 4 on the outside of the heat shrink
 walkthrough:
   format: "camera"
-  length: "3 min"
+  length: "4 min"
   beats:
     - "Why the electronics need sealing: the sensors live in wet soil"
-    - "Cutting the heat shrink to length"
-    - "Where it goes: over the electronics, the probe left bare, the socket left clear"
+    - "Plugging the cable in first, because the heat shrink locks it on"
+    - "Cutting the heat shrink to length, leaving a free end for the hub"
+    - "Sliding it on over the cable, the connector and the electronics, the probe left bare"
     - "Shrinking it evenly without scorching the board"
     - "Labeling each sensor again on the outside"
 skills:
   - heat-shrink
 ---
 
-The sensors sit in wet soil, watered every day. The probe is made for that, but the electronics above it aren't. A sleeve of heat shrink keeps water and soil off them.
+The sensors sit in wet soil, watered every day. The probe is made for that, but the electronics above it aren't, and neither is the cable's connector. One long sleeve of heat shrink seals all of it, and holds the cable on for good.
 
 <Todo>
-Give the heat shrink size and the length to cut for each sensor, and exactly where its edges sit.
+The seal takes three sizes of heat shrink, in a set order. Give each size, its length, where it sits and the order they go on, and how much of the cable's end to leave free. Then rewrite steps 2 to 4 below to match.
 </Todo>
 
-1. **Cut a length of heat shrink** for each sensor.
-2. **Slide it over the electronics,** leaving the probe bare and the **STEMMA QT socket** clear, so the cable can still plug in.
-3. **Shrink it** evenly, moving the heat around. Don't hold the heat on one spot, or it scorches the board.
-4. **Label it again.** The heat shrink covers the label from [Set the sensor addresses](../bridge-the-sensor-pads/), so put the plant number on the outside.
+1. **Plug the 200 mm cable into the sensor.** Once the heat shrink is on, it stays plugged in, so push it fully home now.
+2. **Cut a length of heat shrink** that reaches from the top of the probe to near the cable's far end.
+3. **Slide it on from the cable's far end,** up over the cable and the connector and onto the electronics. Leave the probe bare. Leave a **short free end** of cable at the far end, so it stays flexible enough to plug into its hub.
+4. **Shrink it,** working from the sensor end along the cable, moving the heat around. Don't hold the heat on one spot, or it scorches the board.
+5. **Label it again.** The heat shrink covers the label from [Set the sensor addresses](../bridge-the-sensor-pads/), so put the plant number on the outside.
 
-<Shot desc="A sensor before and after: the heat shrink over its electronics, the probe bare, the socket clear, and its number on the outside." />
+<Shot desc="A finished sensor: the heat shrink over the electronics, the connector and the cable, the probe bare, a short free cable end, and its number on the outside." />

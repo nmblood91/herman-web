@@ -18,7 +18,7 @@ parts:
 checklist:
   - A lead is soldered to each pump terminal, and both joints are sealed in heat shrink
   - The diode's striped end is on the + block
-  - The fuse is in the lead to the + block, and that lead is labeled HB +
+  - The fuse is in the red lead, to the + block
   - The + block is labeled
 walkthrough:
   format: "camera"
@@ -39,7 +39,7 @@ skills:
   - reading-polarity-and-pinouts
 ---
 
-This step makes the pump module: the pump with its harness, ending in two ferruled leads. It is done on the bench. The leads go into the electronics box's **HB +** and **HB IO21** lever nuts in [Connect the modules](../connect-the-modules/).
+This step makes the pump module: the pump with its harness, ending in two ferruled leads. It is done on the bench. The leads go into the electronics box's **red** and **black** lever nuts in [Connect the modules](../connect-the-modules/).
 
 The board switches the pump's ground side, so the **HB 12/24V terminal is live whenever the board has power**, even when the pump is off.
 
@@ -60,27 +60,31 @@ Keep track of which lead is on **+**: it goes to the + block below.
 A pump is a motor. When it switches off, it kicks back a voltage spike that can destroy the switch on the board. The diode gives that spike somewhere safe to go. It sits **across the pump**, on two lever connectors right next to the pump:
 
 ```
-to box "HB +"    ◄─ ferrule ─[1 A fuse]──► "+" block ──► Pump (+)
+to box red   ◄─ red ferrule ─[1 A fuse]──► "+" block ──► Pump (+)
                                               │
                                          striped end
                                            1N5822
                                               │
-to box "HB IO21" ◄─ ferrule ─────────────► "−" block ──► Pump (−)
+to box black ◄─ black ferrule ───────────► "−" block ──► Pump (−)
 ```
 
 <Shot desc="The two lever nuts next to the pump, with the diode across them, its striped end on the + block, and the + block labeled." />
 
-1. **+ block:** the fused 18 AWG lead, the diode's **striped end**, and the pump's **+** lead.
-2. **− block:** the other 18 AWG lead, the diode's plain end, and the pump's **−** lead.
+1. **+ block:** the fused **red** 18 AWG lead, the diode's **striped end**, and the pump's **+** lead.
+2. **− block:** the **black** 18 AWG lead, the diode's plain end, and the pump's **−** lead.
 3. Keep the leads from the blocks to the pump short, under 10 cm, and run them together.
-4. **Label the + block,** and label the far ends of the leads **HB +** (the fused one) and **HB IO21**. Putting the diode back the wrong way round is the one mistake here that costs a board.
+4. **Label the + block.** The red and black leads need no labels: their colors match the lever nuts in the box. Putting the diode back the wrong way round is the one mistake here that costs a board.
 
 The far ends of the two leads take the crimped ferrules from your kit.
 
 <Callout type="warning" title="Striped end to +">
-A diode fitted backwards doesn't show at power-up. It shorts the first time the pump runs, and blows the 1 A fuse, if you're lucky. Check before you power on: the stripe must sit in the same block as the fuse lead and the pump's **+**. If you have a multimeter, also measure across the pump terminals both ways with the board **off**. One way reads the motor, the other reads the diode. A dead short either way means the diode is reversed or a lead is bridged.
+A diode fitted backwards doesn't show at power-up. It shorts the first time the pump runs, and blows the 1 A fuse, if you're lucky. Check before you power on: the stripe must sit in the same block as the fused **red** lead. If you have a multimeter, also measure across the pump terminals both ways with the board **off**. One way reads the motor, the other reads the diode. A dead short either way means the diode is reversed or a lead is bridged.
 </Callout>
 
 <Callout type="caution">
 Never open the junction blocks while the board has power.
+</Callout>
+
+<Callout type="tip" title="Pump running backward?">
+If the pump pulls water back toward the reservoir instead of out to the nozzle, switch its polarity. With the board **off**, swap **only the pump's own two leads** between the blocks: the one in **+** goes to **−**, and the one in **−** goes to **+**. Leave the diode, the red lead and the black lead where they are. The diode's stripe must stay in the block with the fused red lead.
 </Callout>

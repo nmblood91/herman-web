@@ -55,6 +55,9 @@ export const printedParts: PrintedSection[] = [
   {
     id: 'tools',
     title: 'Tools',
-    parts: [{ id: 'wrench-11mm', name: '11 mm wrench, for the DC jack', qty: 1 }],
+    parts: [
+      { id: 'wrench-11mm', name: '11 mm wrench, for the DC jack', qty: 1 },
+      { id: 'wrench-eccentric', name: 'Eccentric nut wrench, for the carriage wheels', qty: 1 },
+    ],
   },
 ];

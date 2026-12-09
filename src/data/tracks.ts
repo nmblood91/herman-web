@@ -59,6 +59,7 @@ const inOrder = (title: string, description: string, steps: string[]): Stage => 
 // Stage 3 is the same for both kits: every module is built by then, whether
 // the builder made it, bought it as a pack, or got it in the Pre-Wired Kit.
 const finalInstall = [
+  'build-the-carriage',
   'fit-the-rail',
   'build-the-gantry',
   'mount-the-modules',
@@ -66,6 +67,7 @@ const finalInstall = [
   'connect-the-modules',
   'set-up-the-reservoir',
   'first-home',
+  'give-herman-eyes',
 ];
 
 export const tracks: Track[] = [
@@ -82,6 +84,7 @@ export const tracks: Track[] = [
       { name: 'Spray paint and primer', note: 'optional, to paint the frame to your color scheme' },
       { name: 'Hex keys: 2.5, 3 and 4 mm', note: 'for the socket-head screws: M3 takes 2.5 mm, M4 and the M5 flat heads take 3 mm, M5 takes 4 mm' },
       { name: 'A small screwdriver set', note: 'flat and Phillips, for the screw terminals and small screws' },
+      { name: 'The printed eccentric nut wrench', note: 'comes with the printed parts, for setting the carriage wheels' },
       { name: 'Wire strippers', note: 'the final connections in the electronics box' },
       { name: 'A tape measure', note: 'for cutting wire to length' },
       { name: 'A drill or a hot nail', note: 'one hole in the reservoir lid' },
@@ -98,11 +101,11 @@ export const tracks: Track[] = [
         ]),
         anyOrder: true,
       },
-      inOrder('Final install', 'Every module arrives built. Stick the LED strip on, fit the rail and build the gantry on it, put the modules on the shelf, connect them to the electronics box, and home the robot.', [
+      inOrder('Final install', 'Every module arrives built. Stick the LED strip on, put the carriage on the rail, fit the rail and build the gantry on it, put the modules on the shelf, connect them to the electronics box, and home the robot.', [
         'stick-the-led-strip',
-        ...finalInstall.slice(0, 5),
+        ...finalInstall.slice(0, 6),
         'power-on-and-connect',
-        ...finalInstall.slice(5),
+        ...finalInstall.slice(6),
       ]),
     ],
   }),
@@ -125,6 +128,7 @@ export const tracks: Track[] = [
       { name: 'Spray paint and primer', note: 'optional, to paint the frame to your color scheme' },
       { name: 'Hex keys: 2.5, 3 and 4 mm', note: 'for the socket-head screws: M3 takes 2.5 mm, M4 and the M5 flat heads take 3 mm, M5 takes 4 mm' },
       { name: 'The printed 11 mm wrench', note: "in the print files, for the DC jack's nut. Comes printed with Printed Parts, and isn't needed with the Brain Box" },
+      { name: 'The printed eccentric nut wrench', note: 'in the print files, for setting the carriage wheels. Comes printed with Printed Parts' },
       { name: 'A small screwdriver set', note: 'flat and Phillips, for the screw terminals, small screws and the home switch connector' },
       { name: 'Wire strippers', note: 'every module, and the final connections' },
       { name: 'A tape measure', note: 'for cutting wire to length' },
@@ -180,7 +184,7 @@ export const tracks: Track[] = [
           },
         ],
       },
-      inOrder('Final install', 'Fit the rail and build the gantry on it, put the modules on the shelf, connect them to the electronics box, and home the robot.', finalInstall),
+      inOrder('Final install', 'Put the carriage on the rail, fit the rail and build the gantry on it, put the modules on the shelf, connect them to the electronics box, and home the robot.', finalInstall),
     ],
   }),
   track({

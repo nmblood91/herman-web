@@ -5,15 +5,15 @@ time: 20 min
 tools:
   - A phone or computer on your Wi-Fi
 parts:
-  - The 4 sealed sensors
+  - The 4 sealed sensors, each with its 200 mm cable on
   - 2 STEMMA QT hubs
-  - 4 STEMMA QT cables, 200 mm, and 2 heat-shrunk cables, 500 mm
+  - 2 heat-shrunk STEMMA QT cables, 500 mm
   - The finished electronics box
 checklist:
   - Sensors 1 and 2 are cabled to the left hub, and 3 and 4 to the right
   - Each side hub has its 500 mm cable
   - The supply was unplugged while I plugged the hubs into the branch hub
-  - All four sensors show a reading in the app
+  - All four sensors show a reading on the Calibration tab
   - Each sensor's reading changed when I touched it, and the number matched its label
   - I unplugged the supply and the hubs again
 walkthrough:
@@ -22,7 +22,7 @@ walkthrough:
   beats:
     - "The hub layout and which cable goes where"
     - "Plugging both side hubs into the box's branch hub, supply unplugged"
-    - "Power on: four readings in the app"
+    - "Power on: four readings on the app's Calibration tab"
     - "Touching each sensor in turn and watching its number move"
     - "Unplugging again, ready for the shelf"
 ---
@@ -33,8 +33,8 @@ This is the last of the three sensor steps. The module is done once all four sen
 
 There are two side hubs here. The third, the branch hub, is already in the electronics box from [Install the sensor hub](../install-the-branch-hub/).
 
-- **Left hub:** sensors 1 and 2, each on a 200 mm cable, and a 500 mm cable that will go to the branch hub.
-- **Right hub:** sensors 3 and 4, each on a 200 mm cable, and its own 500 mm cable.
+- **Left hub:** sensors 1 and 2, by the free ends of their sealed cables, and a 500 mm cable that will go to the branch hub.
+- **Right hub:** sensors 3 and 4, the same way, and its own 500 mm cable.
 
 Plug the cables into the hubs and keep each set together, so the module goes onto the shelf in one piece.
 
@@ -43,14 +43,12 @@ Plug the cables into the hubs and keep each set together, so the module goes ont
 The electronics box is finished, so test the sensors on it now, on the bench. A bad address or cable is far easier to find here than once the hubs are on the shelf.
 
 1. **With the supply unplugged,** plug both 500 mm cables into the box's **branch hub**.
-2. **Plug in the supply,** wait for the Pi to boot, and open **http://herman.local**.
+2. **Plug in the supply,** wait for the Pi to boot, and open **http://herman.local**. Go to the **Calibration** tab: it shows each sensor's live reading.
 3. **Check for four readings,** one for each sensor.
 4. **Touch each sensor's probe in turn,** with a damp finger. Its reading should move, and its number in the app should match its label.
 5. **Unplug the supply,** then unplug the hubs. They go on the shelf in [Mount the modules](../mount-the-modules/), and plug in again in [Connect the modules](../connect-the-modules/).
 
-<Todo>
-Name the app page that shows the live sensor readings, and add a screenshot.
-</Todo>
+<Shot desc="The app's Calibration tab with all four sensors reading, one of them moving as its probe is touched." />
 
 <Callout type="tip">
 A sensor that's missing has a cable that isn't pushed fully home, or the same address as another sensor. If two numbers move at once, or one never shows, check that sensor's pads against the table in [Set the sensor addresses](../bridge-the-sensor-pads/).
