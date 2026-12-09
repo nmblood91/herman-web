@@ -44,7 +44,7 @@ export const shoppingList: ShoppingSection[] = [
         note: 'the stepper drivers are built in, and the 5-wire cable to the Pi comes in its box',
         source: 'BIQU or Alibaba',
       },
-      { id: 'raspberry-pi', name: 'Raspberry Pi', note: '3 A+, 3 B, 3 B+ or 4', source: 'PiShop' },
+      { id: 'raspberry-pi', name: 'Raspberry Pi', note: '3 A+; a 4 or 3 B+ works too', source: 'PiShop' },
       { id: 'microsd', name: 'microSD card', note: '32 GB', source: 'Any store' },
       { id: 'psu-12v', name: '12 V power supply', note: 'at least 5 A', source: 'Amazon' },
     ],
