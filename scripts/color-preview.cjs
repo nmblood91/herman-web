@@ -60,7 +60,6 @@ const groups = {
     "frontcover (2)",
     "backcover",
     "backcover (2)",
-    "Belt clamp block",
   ],
   covers: ["left cover", "right gantry cover"],
   shelf: ["Shelf bottom (white board)"],
@@ -132,6 +131,8 @@ const others = [
   "M5x16 right cover top",
   "M5x16 right cover bottom",
   ...range(4, (i) => `M3x6 gantry face ${i}`),
+  // The belt tensioner block is bought aluminium, not printed: it keeps its colour.
+  "Belt clamp block",
   "M4x12 clamp bolt",
   "M4x8 cable chain 1",
   "M4x8 cable chain 2",
