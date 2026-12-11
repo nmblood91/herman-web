@@ -14,13 +14,13 @@ const zlib = require("zlib");
 
 const groups = [
   { name: "Plate", color: "#5E43B7", match: (n) => n === "front" },
-  { name: "Border", color: "#3F8E43", match: (n) => n === "Front border" },
-  { name: "Lettering", color: "#3F8E43", match: (n) => n.startsWith("Herman lettering") },
+  { name: "Border", color: "#FEC600", match: (n) => n === "Front border" },
+  { name: "Lettering", color: "#FEC600", match: (n) => n.startsWith("Herman lettering") },
   { name: "Corner inlays", color: "#3F8E43", match: (n) => n.startsWith("Front corner inlays") },
   { name: "Side inlays", color: "#3F8E43", match: (n) => n.startsWith("Front side inlays") },
   {
     name: "Accents",
-    color: "#3F8E43",
+    color: "#FFFFFF",
     match: (n) => /^Front (side accents|accent inlays|chevrons)/.test(n),
   },
 ];
