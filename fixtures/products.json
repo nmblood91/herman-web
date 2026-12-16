@@ -132,7 +132,7 @@
       "difficulty": "Soldering the pump's leads, building its harness, rewiring the home switch, and making up the gantry harness.",
       "includes": [
         "NEMA 17 stepper motor, 42 × 23 mm, with its cable",
-        "12 V peristaltic pump, its leads soldered on and sealed, with its harness: 1N5822 flyback diode in two lever nuts, labeled +",
+        "12 V peristaltic pump, its leads soldered on and sealed, with its harness: 1N5822 flyback diode across two 3-way Wagos, labeled +",
         "1 A fast-blow fuse in an inline holder",
         "Home switch, rewired and checked",
         "The gantry harness: motor, home switch and pump leads in one heat-shrunk run, pump leads red and black with crimped ferrules",

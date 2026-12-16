@@ -22,6 +22,13 @@ export interface PrintedSection {
 
 export const printedParts: PrintedSection[] = [
   {
+    id: 'practice',
+    title: 'Practice',
+    parts: [
+      { id: 'insert-test-block', name: 'Insert test block, to practise setting inserts', qty: 1, inserts: '3 × M3 long, 3 × M4 long, 3 × M5 short' },
+    ],
+  },
+  {
     id: 'gantry',
     title: 'Gantry',
     parts: [
