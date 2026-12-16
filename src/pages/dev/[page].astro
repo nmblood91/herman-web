@@ -10,6 +10,7 @@ import Base from '../../layouts/Base.astro';
 import ShotList, { type Kind, type ShotPage } from '../../components/dev/ShotList';
 import { tracks } from '../../data/tracks';
 import { marketingVideos } from '../../data/marketing';
+import { exploreVideos } from '../../data/explore';
 
 export function getStaticPaths() {
   return import.meta.env.DEV ? [{ params: { page: 'shots' } }] : [];
@@ -55,6 +56,16 @@ for (const s of [...skills].sort((a, b) => a.data.order - b.data.order)) {
     shots: shots(s.body),
   });
 }
+for (const v of exploreVideos.filter((v) => !v.video)) {
+  pages.push({
+    id: `explore:${v.id}`,
+    title: v.title,
+    group: 'Explore',
+    href: '/explore/',
+    walkthrough: { format: v.format, length: v.length ?? 'length to be decided', beats: v.beats },
+    shots: [],
+  });
+}
 for (const v of marketingVideos) {
   pages.push({
     id: `marketing:${v.id}`,
@@ -72,7 +83,7 @@ for (const v of marketingVideos) {
     <p class="mb-2 text-sm font-bold uppercase tracking-wide text-soil-500">Dev only · not in the built site</p>
     <h1 class="mb-2 text-4xl font-bold text-leaf-900">Shot list</h1>
     <p class="mb-6 text-soil-700">
-      Every video, photo, render and 3D model the guide still needs, in guide order, then the marketing videos. It's read from each
+      Every video, photo, render and 3D model the guide still needs, in guide order, then the Explore and marketing videos. It's read from each
       page's <code>walkthrough:</code> and its <code>&lt;Shot&gt;</code> placeholders, and from <code>src/data/marketing.ts</code>, so
       it updates as they change. A video still is a frame taken from that step's walkthrough, so hold each one steady for a second or two
       while filming. Ticks are kept in this browser.

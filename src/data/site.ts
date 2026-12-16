@@ -7,6 +7,7 @@ export const site = {
 };
 
 export const nav = [
+  { href: '/explore/', label: 'Explore' },
   { href: '/shop/', label: 'Shop' },
   { href: '/guide/', label: 'Guide' },
   { href: '/faq/', label: 'FAQ' },

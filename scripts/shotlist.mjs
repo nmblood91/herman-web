@@ -1,7 +1,7 @@
 // Lists every photo, video, render, 3D model and to-do still to make, grouped
-// by page, in guide order, then the skills and marketing videos. Videos come
+// by page, in guide order, then the skills, Explore and marketing videos. Videos come
 // from each page's `walkthrough:` (until it has a `video:`) and from
-// src/data/marketing.ts; the rest from the <Shot> and <Todo> placeholders in
+// src/data/explore.ts and src/data/marketing.ts; the rest from the <Shot> and <Todo> placeholders in
 // its text. For what each video should cover, see `npm run outline`.
 //
 //   npm run shotlist            everything
@@ -10,6 +10,7 @@
 
 import { tracks, loadSteps, loadSkills, placeholders } from './content.mjs';
 import { marketingVideos } from '../src/data/marketing.ts';
+import { exploreVideos } from '../src/data/explore.ts';
 
 const only = process.argv[2];
 const steps = loadSteps();
@@ -37,6 +38,11 @@ for (const page of pages) {
   }
 }
 if (!only || only === 'video') {
+  console.log('\n## Explore');
+  for (const v of exploreVideos.filter((v) => !v.video)) {
+    counts.video = (counts.video ?? 0) + 1;
+    console.log(`  [VIDEO] ${v.title}: ${v.format}${v.length ? `, about ${v.length}` : ''}`);
+  }
   console.log('\n## Marketing');
   for (const v of marketingVideos) {
     counts.video = (counts.video ?? 0) + 1;

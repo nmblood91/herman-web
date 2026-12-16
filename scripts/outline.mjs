@@ -9,6 +9,7 @@
 // front matter. The plan itself is each page's `walkthrough:` block.
 
 import { tracks, loadSteps, loadSkills, minutes } from './content.mjs';
+import { exploreVideos } from '../src/data/explore.ts';
 
 const todoOnly = process.argv.includes('--todo');
 const steps = loadSteps();
@@ -36,6 +37,16 @@ line();
 line(`${steps.size} walkthroughs and ${skills.size} skills videos. Filmed: ${filmed.length}. To film: ${toFilm.length}, about ${mins(toFilm)} minutes of finished video.`);
 line();
 line('Each walkthrough is one guide step. Film steps one per video, or a whole track as one video and give each step its start time.');
+
+line();
+line('## Explore');
+line();
+line('The free videos for people deciding whether to buy, from src/data/explore.ts.');
+for (const v of exploreVideos.filter((v) => !todoOnly || !v.video)) {
+  line();
+  line(`- ${v.video ? '[x]' : '[ ]'} **${v.title}** (${v.format}${v.length ? `, ${v.length}` : ', length to be decided'})`);
+  v.beats.forEach((b) => line(`  - ${b}`));
+}
 
 line();
 line('## Skills videos');

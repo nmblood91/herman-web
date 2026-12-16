@@ -5,14 +5,16 @@ interface Props {
   id: string;
   start?: number;
   title?: string;
+  // The anchor id; change it when a page shows more than one video.
+  anchor?: string;
 }
-const { id, start = 0, title = 'Video for this step' } = Astro.props;
+const { id, start = 0, title = 'Video for this step', anchor = 'video' } = Astro.props;
 const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&start=${start}`;
 const mm = Math.floor(start / 60);
 const ss = String(start % 60).padStart(2, '0');
 ---
 
-<figure id="video" class="not-prose my-6 scroll-mt-24">
+<figure id={anchor} class="not-prose my-6 scroll-mt-24">
   <div class="relative aspect-video overflow-hidden rounded-xl bg-soil-900" data-video={src} data-title={title}>
     <button type="button" class="group absolute inset-0 flex flex-col items-center justify-center gap-3 text-white" aria-label={`Play: ${title}`}>
       <span class="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-soil-900 shadow-lg transition group-hover:scale-105">
