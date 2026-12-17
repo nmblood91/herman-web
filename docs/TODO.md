@@ -19,8 +19,8 @@ The pattern: Nick dictates a take, and Claude writes the script in `docs/nicks-v
 ### Maker track
 
 - [x] 1. Prepare: [prepare.md](nicks-video-outlines/prepare.md) (2026-12-17; one video for both kits)
-- [ ] 2. Buy parts and electronics
-- [ ] 3. Buy and assemble the VITTSJÖ
+- [ ] 2. Buy parts and electronics: [stub](nicks-video-outlines/buy-the-parts.md). A screen recording, no camera, so it can wait
+- [x] 3. Buy and assemble the VITTSJÖ: [assemble-the-shelf.md](nicks-video-outlines/assemble-the-shelf.md) (2026-12-17)
 - [x] 4. Print the parts and fit the inserts: [print-the-parts.md](nicks-video-outlines/print-the-parts.md)
 - [x] 5. Flash the motion board: the [Flashing a Pico](nicks-video-outlines/skills/flashing-a-pico.md) script
 - [x] 6. Flash the Pi's SD card: the [Flashing an SD card](nicks-video-outlines/skills/flashing-an-sd-card.md) script
@@ -87,6 +87,7 @@ Shares Prepare and the final install with the Maker track. Its own steps:
 - [ ] **Lid** filament-change layers, for a printer without multicolour.
 - [ ] **Lever connector** strip lengths, checked on the real parts (and which Wago series and lever nut brand).
 - [ ] **Hairdryer test:** does one shrink the heat shrink? Before saying it on camera.
+- [ ] **Buy the parts:** say the Pi 3 A+ is in production until 2030, or not? Does the hardware kit check belong here or in Unpack the kit?
 - [ ] **SSH:** check that `sudo apt update` doesn't ask for a password on the filmed Pi.
 
 ## Decisions (Nick)
@@ -96,7 +97,7 @@ Shares Prepare and the final install with the Maker track. Its own steps:
 - [ ] **The print download:** one 3MF, a set of STLs, or both. (Claude's suggestion: both.)
 - [ ] **How DIY buyers get the software:** a public repo, or in the download? The install step's clone line follows.
 - [ ] **Fit the rail:** does fixing the holder rears to the frame open the rail video, or belong to another step?
-- [ ] **No bottom shelf** (an idea): with big enough pots, stand them on the floor. It needs a new home for the cable chain's bracket first.
+- [x] ~~**No bottom shelf** (an idea).~~ Dropped for now (Nick, 2026-12-17): the cable chain's bracket screws to the bottom shelf. The guide no longer mentions it.
 
 ## CAD and printing
 
@@ -111,7 +112,7 @@ Shares Prepare and the final install with the Maker track. Its own steps:
 
 Each of these is a `<Todo>` on the page. Most need photos or measurements from the real build.
 
-- [ ] **Assemble the shelf:** a paint and primer that hold on the VITTSJÖ, and the cure time. What changes from IKEA's build: shelf heights, parts left out, anything to do before the glass goes in, any holes to drill.
+- [ ] **Assemble the shelf:** which screw stays out, with a photo (Nick, once he has the VITTSJÖ). Fitting the support rings, once they exist.
 - [ ] **Prepare:** a buy link for each tool. (The heat-set insert tip's Amazon link is the first one needed.)
 - [ ] **Buy the parts:** a link for each part, in `src/data/shopping.ts`.
 - [ ] **Unpack the kit:** the final packing list, with a photo of each hardware bag.

@@ -52,6 +52,8 @@ Build steps that get split into shorter sub-step videos. These belong to the gui
 | [The fit the rail video](fit-the-rail.md) (Fit the rail) | Draft: the rail skill, a free sample |
 | [The belt video](tension-the-belt.md) (Fit and tension the belt) | Draft: the last build step, the belt skill, a free sample |
 | [The Prepare video](prepare.md) (Prepare) | Draft: one video for both kits |
+| [The Buy the parts video](buy-the-parts.md) (Buy parts and electronics) | Stub: screen only, no camera |
+| [The shelf video](assemble-the-shelf.md) (Buy and assemble the VITTSJÖ) | Draft |
 
 ## Conventions
 

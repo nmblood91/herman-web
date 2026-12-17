@@ -82,7 +82,7 @@ export const tracks: Track[] = [
     numberFrom: 0,
     tools: [
       { name: 'The tools IKEA lists for the VITTSJÖ' },
-      { name: 'Spray paint and primer', note: 'optional, to paint the frame to your color scheme' },
+      { name: 'Spray paint', note: 'optional, any kind, to paint the frame to your color scheme' },
       { name: 'Hex keys: 2.5, 3 and 4 mm', note: 'for the socket-head screws: M3 takes 2.5 mm, M4 and the M5 flat heads take 3 mm, M5 takes 4 mm' },
       { name: 'A small screwdriver set', note: 'flat and Phillips, for the screw terminals and small screws' },
       { name: 'The printed eccentric nut wrench', note: 'comes with the printed parts, for setting the carriage wheels' },
@@ -127,7 +127,7 @@ export const tracks: Track[] = [
       { name: 'A heat-set insert tip', note: 'required: fits your soldering iron, to press in the threaded inserts. Not needed with the Printed Parts Pack' },
       { name: 'A heat gun', note: 'for heat shrink' },
       { name: 'The tools IKEA lists for the VITTSJÖ' },
-      { name: 'Spray paint and primer', note: 'optional, to paint the frame to your color scheme' },
+      { name: 'Spray paint', note: 'optional, any kind, to paint the frame to your color scheme' },
       { name: 'Hex keys: 2.5, 3 and 4 mm', note: 'for the socket-head screws: M3 takes 2.5 mm, M4 and the M5 flat heads take 3 mm, M5 takes 4 mm' },
       { name: 'The printed DC jack wrench', note: "in the print files, for the DC jack's nut. Comes printed with the Printed Parts Pack, and isn't needed with the Boards Pack" },
       { name: 'The printed eccentric nut wrench', note: 'in the print files, for setting the carriage wheels. Comes printed with the Printed Parts Pack' },
