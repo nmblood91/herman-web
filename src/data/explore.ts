@@ -56,7 +56,5 @@ export type SneakPeek = { step: string } | { skill: string };
 export const sneakPeeks: SneakPeek[] = [
   { step: 'flash-the-pico' },
   { step: 'fit-the-rail' },
-  // Becomes the last sub-step of "Build the gantry" once that step is split
-  // (docs/nicks-video-outlines/build-the-gantry.md).
-  { skill: 'tensioning-a-belt' },
+  { step: 'tension-the-belt' },
 ];

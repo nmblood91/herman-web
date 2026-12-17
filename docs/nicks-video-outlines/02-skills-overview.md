@@ -35,7 +35,7 @@
      - Printing the parts: PLA, with PETG as an option
    - **Mechanical** (every kit needs these; both are free sneak-peek samples from the build guide)
      - Mounting the V-slot rail, including fastening with T-nuts (from the build step "Fit the rail")
-     - Tensioning the belt (from the build step "Build the gantry")
+     - Tensioning the belt (from the build step "Fit and tension the belt")
 4. **Close.** Watch a few, then pick your kit.
 
 ## Script
@@ -96,7 +96,7 @@
   - The LED strip video ("Wire the LED strip"): one take; the "Soldering a wire to a pad" skill plays it from the soldering
   - The print the parts video ("Print the parts and fit the inserts", the printing half): the "Printing the parts" skill
   - Mounting the V-slot rail ("Fit the rail")
-  - Tensioning the belt ("Build the gantry")
+  - Tensioning the belt ("Fit and tension the belt")
 
   Pick any others when the outlines are merged with the guide's video plan.
 - **No "Tidy cable runs" skill.** Nick covers cable tidiness throughout the build videos instead of in one skill.

@@ -66,6 +66,7 @@ const finalInstall = [
   'route-the-cables',
   'connect-the-modules',
   'set-up-the-reservoir',
+  'tension-the-belt',
   'first-home',
   'give-herman-eyes',
 ];
@@ -103,7 +104,7 @@ export const tracks: Track[] = [
         ]),
         anyOrder: true,
       },
-      inOrder('Final install', 'Every module arrives built. Stick the LED strip on, put the carriage on the rail, fit the rail and build the gantry on it, put the modules on the shelf, connect them to the electronics box, and home the robot.', [
+      inOrder('Final install', 'Every module arrives built. Stick the LED strip on, put the carriage on the rail, fit the rail and build the gantry on it, put the modules on the shelf, connect them to the electronics box, fit the belt last, and home the robot.', [
         'stick-the-led-strip',
         ...finalInstall.slice(0, 6),
         'power-on-and-connect',
@@ -187,7 +188,7 @@ export const tracks: Track[] = [
           },
         ],
       },
-      inOrder('Final install', 'Put the carriage on the rail, fit the rail and build the gantry on it, put the modules on the shelf, connect them to the electronics box, and home the robot.', finalInstall),
+      inOrder('Final install', 'Put the carriage on the rail, fit the rail and build the gantry on it, put the modules on the shelf, connect them to the electronics box, fit the belt last, and home the robot.', finalInstall),
     ],
   }),
   track({

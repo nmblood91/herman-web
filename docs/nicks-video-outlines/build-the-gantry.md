@@ -3,7 +3,9 @@
 **Status:** Stub, for Nick to draft
 **Replaces:** the single "Build the gantry" build step (one 10 min video, `src/content/steps/build-the-gantry.mdx`)
 
-Each sub-step gets its own short video. The last one, tensioning the belt, is also a free sneak-peek video on the Explore page (see [Skills overview](02-skills-overview.md)).
+Each sub-step gets its own short video.
+
+**The belt moved out (2026-12-17).** Tensioning the belt is now its own step, "Fit and tension the belt", the last step of the build: once the belt is on, the electronics box is hard to reach. See [the belt video](tension-the-belt.md). Sub-step 4 below is kept for the record.
 
 ## Sub-steps
 
@@ -16,7 +18,7 @@ Each sub-step gets its own short video. The last one, tensioning the belt, is al
 3. **Idlers.** The 3 idler pulleys on their shoulder bolts, on the left-hand holder.
    - Old beat: "The idlers on their shoulder bolts, and why ordinary screws won't do"
    - Check: the idlers spin freely.
-4. **Tensioning the belt** *(free sample)*. Route the GT2 belt around the drive pulley and the idlers, and clamp it in the aluminium belt clamp block (40 × 10 × 5 mm, on its M4×12 clamp bolt). The clamp block is what sets the tension. Then test it.
+4. **Tensioning the belt** *(moved: now the step "Fit and tension the belt", see [the belt video](tension-the-belt.md))*. Route the GT2 belt around the drive pulley and the idlers, and clamp it in the aluminium belt clamp block (40 × 10 × 5 mm, on its M4×12 clamp bolt). The clamp block is what sets the tension. Then test it.
    - Old beats, from this step and the "Fitting and tensioning a GT2 belt" skill:
      - "Fitting the belt teeth-in on the pulleys"
      - "Routing it around the idlers"
@@ -36,4 +38,4 @@ Each sub-step gets its own short video. The last one, tensioning the belt, is al
 
 ## Still open
 
-- Add, split or reorder sub-steps as you see fit. Only "tensioning the belt last" is fixed.
+- Add, split or reorder sub-steps as you see fit. The belt is no longer one of them.
