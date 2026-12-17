@@ -42,16 +42,17 @@
       "difficulty": "A few evenings. Needs a 3D printer, a soldering iron for the heat-set inserts, a little soldering (bridging the sensor address pads and attaching wire to the LED strip), wire strippers for basic wiring, and some software installing and board flashing.",
       "includes": [
         "Print files for every part, on your Downloads page as soon as you've ordered",
-        "Hardware kit: final contents being decided, see below"
+        "A hardware kit of every small, hard-to-find part, listed below"
       ],
       "kitContents": [
-        "Flyback diode for the pump",
-        "Shoulder bolts for the belt idlers",
-        "Heat-set inserts",
-        "Wago lever connectors",
-        "Every STEMMA QT cable for the sensors, and a 5-pin Dupont housing for the Pi end",
-        "Two googly eyes for the gantry face",
-        "To be confirmed: more small hardware from the bill of materials"
+        "38 heat-set inserts, plus 9 spares to practise on with the insert test block",
+        "Every screw and bolt, 73 in all, including the 3 shoulder bolts the belt idlers ride on",
+        "The belt drive: a GT2 belt, the drive pulley, 3 idler pulleys, the aluminium belt tensioner block and its bolt, and 4 T nuts for the rail",
+        "The home switch",
+        "The wiring parts: Wagos and lever nuts, the pump's flyback diode, the three fuses in their holders, the DC jack, the wire, a ferruled lead and the heat shrink",
+        "Every sensor cable: four 200 mm, two 500 mm, and the cable to the Pi with its 5-pin Dupont housing",
+        "Tubing and barb fittings for the pump",
+        "Two googly eyes for the gantry face"
       ],
       "youProvide": [
         "An IKEA VITTSJÖ shelf, bought separately",
