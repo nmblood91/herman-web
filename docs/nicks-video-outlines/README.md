@@ -23,12 +23,12 @@ Nick's drafts of the individual skills videos listed in [Skills overview](02-ski
 | [Stripping wire](skills/stripping-wire.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
 | [Lever connectors](skills/lever-connectors.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
 | [Screw terminals](skills/screw-terminals.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
-| [Heat shrink](skills/heat-shrink.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
+| [Heat shrink](skills/heat-shrink.md) | Low-voltage electronics | Draft | Part 3 of [the DC jack video](wire-the-dc-jack.md) |
 | [Reading polarity and pin numbers](skills/reading-polarity-and-pin-numbers.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
 | [Moving a wire between JST XH connectors](skills/moving-a-wire-between-jst-xh-connectors.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
 | [Flashing a Raspberry Pi SD card](skills/flashing-an-sd-card.md) | Computers and software | Draft | First draft, from dictated plan |
 | [Flashing a Pico](skills/flashing-a-pico.md) | Computers and software | Draft | First draft, from the build step |
-| [Soldering a wire to a terminal](skills/soldering-a-wire-to-a-terminal.md) | Soldering iron | Outline drafted | Waiting for Nick's take |
+| [Soldering a wire to a terminal](skills/soldering-a-wire-to-a-terminal.md) | Soldering iron | Draft | Parts 1–2 of [the DC jack video](wire-the-dc-jack.md) |
 | [Connecting to the Pi with SSH](skills/ssh-into-the-pi.md) | Computers and software | Draft | First draft, from the outline |
 | [Setting heat-set inserts](skills/setting-heat-set-inserts.md) | Soldering iron | Draft | First draft, from dictated plan |
 | [Bridging a solder pad](skills/bridging-a-solder-pad.md) | Soldering iron | Draft | First draft, from dictated plan |
@@ -40,6 +40,7 @@ Build steps that get split into shorter sub-step videos. These belong to the gui
 | Step | Status |
 |---|---|
 | [Build the gantry](build-the-gantry.md) | Stub |
+| [The DC jack video](wire-the-dc-jack.md) (Wire the power) | Draft: one take, two skills, a free sample |
 
 ## Conventions
 

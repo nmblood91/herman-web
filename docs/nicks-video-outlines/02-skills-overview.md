@@ -92,7 +92,7 @@
   - Flashing the Pi's SD card (build step "Flash the Pi's SD card", the same video one to one)
   - Flashing the Pico (build step "Flash the motion board")
   - Connecting to the Pi with SSH (stops at logging in; the installer stays in "Install the software")
-  - Soldering a wire to a terminal, on the DC jack ("Wire the power"), with the same joint as the heat shrink example
+  - The DC jack video ("Wire the power"): one take that is both the "Soldering a wire to a terminal" and the "Insulating with heat shrink" skill videos, each starting at its own part
   - Mounting the V-slot rail ("Fit the rail")
   - Tensioning the belt ("Build the gantry")
 
