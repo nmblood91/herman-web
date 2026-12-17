@@ -93,6 +93,7 @@
   - Flashing the Pico (build step "Flash the motion board")
   - Connecting to the Pi with SSH (stops at logging in; the installer stays in "Install the software")
   - The DC jack video ("Wire the power"): one take that is both the "Soldering a wire to a terminal" and the "Insulating with heat shrink" skill videos, each starting at its own part
+  - The LED strip video ("Wire the LED strip"): one take; the "Soldering a wire to a pad" skill plays it from the soldering
   - Mounting the V-slot rail ("Fit the rail")
   - Tensioning the belt ("Build the gantry")
 

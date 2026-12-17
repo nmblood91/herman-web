@@ -32,6 +32,7 @@ less.
 
 ## Notes
 
+- **Only the DC jack video** (Nick, 2026-12-17): the LED strip video shows heat shrink again in its part 3, but one heat shrink video is enough, so this page doesn't link it.
 - **One video for two skills** (Nick, 2026-12-17): the DC jack is filmed straight through, and this skill page plays it from the start of the heat shrink part. Once it's up, give the page `video: { id, start }` with that second.
 - **Hairdryer:** most heat shrink needs about 90 °C or more to shrink fully, and many hairdryers don't get that hot. Test one before saying it on camera, or say "a hot hairdryer can work, slowly".
 - **Cut,** from the site's beats: choosing the tubing size, and folding a spare wire end back (the limit switch step can show that).

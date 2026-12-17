@@ -3,28 +3,31 @@ title: Wire the LED strip
 summary: Solder the 3-wire cable to the strip's input end and seal it. It joins the electronics box later.
 time: 30 min
 tools:
-  - Soldering iron and solder
+  - Soldering iron with a fine tip, and solder
   - Wire strippers
-  - Tape measure, for cutting wire to length
-  - Heat shrink and a heat source
+  - Tape measure
+  - Tape, to hold the strip down
+  - Scissors
+  - Heat gun
 parts:
-  - WS2811 12 V LED strip, 1 m
+  - WS2811 12 V LED strip, at least 1 m (60 LEDs)
   - About 2 ft of 3-conductor 20 AWG cable
   - Heat shrink
 checklist:
   - The cable is on the strip's input end, where the arrows start
   - +12 V, data (DIN) and ground each go to the pad with the same label
   - Each joint is sealed in heat shrink, with no bare copper showing
+  - The strip is cut to 1 m (60 LEDs) from the soldered end, on a cut line
   - The cable's far end is labeled +12V, DATA and GND
 walkthrough:
   format: "camera"
   length: "5 min"
   beats:
-    - "Finding the input end: the arrows point away from it"
-    - "The three pads: +12 V, DIN and GND"
-    - "Heat shrink on first, then tinning and soldering each wire"
-    - "Sealing the joints"
-    - "Labeling the far end for the electronics box"
+    - "One meter, 60 LEDs, and why you don't cut it yet"
+    - "Taping the strip down, and tinning the three pads"
+    - "Laying each wire on its pad and heating through it"
+    - "Bad joints, and cutting off a section to start again"
+    - "Heat shrink over the joints, then cutting the strip to length"
 skills:
   - stripping-wire
   - soldering-a-wire-to-a-pad
@@ -33,11 +36,21 @@ skills:
 
 This step makes the light module: the strip with its cable on. It is done on the bench, away from the shelf. The cable joins the electronics box in [Connect the modules](../connect-the-modules/).
 
+Herman uses **1 m** of strip: **60 LEDs**. **Don't cut it yet.** If a joint goes wrong, you can cut off that end and solder onto the next pads, and still have a full meter.
+
 1. **Find the input end.** The arrows printed on the strip point away from it.
-2. **Slide the heat shrink onto the cable first.** It can't go on once the wires are soldered.
-3. **Solder each wire to its pad:** the cable's +12 V to **+12V**, data to **DIN**, ground to **GND**.
-4. **Shrink the heat shrink** over the three joints so no copper shows.
-5. **Label the far end** of each wire: +12V, DATA, GND.
+2. **Tape the strip down** to the table, input end toward you, so it can't move. Get the iron hot, with a fine tip.
+3. **Tin the three pads:** a small blob of solder on each.
+4. **Strip the cable's three wires.**
+5. **Solder each wire to its pad:** lay the wire on its tinned pad, put the iron on top of the wire, and let the solder melt around it, then lift the iron away. The cable's +12 V goes to **+12V**, data to **DIN**, ground to **GND**. Don't heat a wire so long that its insulation melts back.
+6. **Check the joints.** A rough joint is fine under heat shrink. A really bad one isn't: cut the strip across the first cut line and start again on the next pads.
+7. **Heat shrink the joints** so no copper shows. It slides on from the cable's free end.
+8. **Cut the strip to length:** measure 1 m from the soldered end and cut across the copper pads at the cut line there.
+9. **Label the far end** of each wire: +12V, DATA, GND.
+
+<Todo>
+Give the heat shrink's size and length for the three joints.
+</Todo>
 
 <Shot kind="still" desc="The strip's input end with the three wires soldered on, before and after the heat shrink." />
 
