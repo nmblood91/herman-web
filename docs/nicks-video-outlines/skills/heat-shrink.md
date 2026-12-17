@@ -4,9 +4,11 @@
 **Category:** Low-voltage electronics
 **Tools:** a heat gun (required); heat shrink tubing
 
+**Example:** the DC jack's solder joints, the same jack as in [Soldering a wire to a terminal](soldering-a-wire-to-a-terminal.md). Film them one after the other.
+
 ## Outline
 
-1. **The setup.** The heat gun on the bench, a wire, and a piece of heat shrink cut to length.
+1. **The setup.** The heat gun on the bench, the DC jack with a lead soldered on, and a piece of heat shrink cut to length.
 2. **The tool.** A heat gun. A hairdryer at a push; a lighter or a candle works but isn't recommended.
 3. **Slide it on, then shrink it.** Slide the heat shrink over the spot, then heat it. Don't burn the wire or melt the plastic: be quick and keep the heat moving.
 4. **Flatten it.** While it's still warm, press it flat under something heavy, like a book, and let it cool.
@@ -15,13 +17,13 @@
 
 **Status:** First draft (2026-12-17), from Nick's dictated plan. Nick's own words where they fit; lines marked *(new)* fill gaps.
 
-> **[The bench: heat gun, a wire, a strip of heat shrink]**
+> **[The bench: heat gun, the DC jack with its leads, a strip of heat shrink]**
 >
 > For heat shrinking wires, the tool you need is a heat gun. You could use a lighter or a candle, but I don't recommend it. I'd use a hairdryer before that.
 >
-> **[Cutting a piece of heat shrink and sliding it onto the wire]**
+> **[Cutting a 1 inch piece of heat shrink and sliding it down a lead, over the DC jack's solder joint]**
 >
-> Cut a piece of heat shrink and slide it over the spot you want to cover. *(new)* If you're covering a joint, slide it on before you make the joint. It won't go over a connector afterwards.
+> Cut a piece of heat shrink, about an inch here, and slide it over the spot you want to cover. *(new)* If you're covering a joint, slide it on before you make the joint. It won't go over a connector afterwards.
 >
 > **[Heat gun on the heat shrink, moving back and forth as it shrinks]**
 >

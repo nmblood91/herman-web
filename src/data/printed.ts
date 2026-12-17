@@ -62,7 +62,8 @@ export const printedParts: PrintedSection[] = [
     id: 'tools',
     title: 'Tools',
     parts: [
-      { id: 'wrench-11mm', name: '11 mm wrench, for the DC jack', qty: 1 },
+      // TODO: size to confirm (about 13 mm?) against the kit's DC jack nut, then model it.
+      { id: 'wrench-dc-jack', name: 'DC jack wrench, for its nut', qty: 1 },
       { id: 'wrench-eccentric', name: 'Eccentric nut wrench, for the carriage wheels', qty: 1 },
     ],
   },

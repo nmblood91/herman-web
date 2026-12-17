@@ -4,8 +4,10 @@ summary: The DC jack, the main fuse and the busbar, then the motion board's powe
 time: 30 min
 tools:
   - Wire strippers
+  - Soldering iron and solder
+  - Heat gun
   - Tape measure, for cutting wire to length
-  - The printed 11 mm wrench, for the DC jack's nut
+  - The printed DC jack wrench, for the jack's nut
   - Multimeter (optional)
   - Superglue, to hold the Wagos down
 parts:
@@ -14,7 +16,9 @@ parts:
   - 5 A fast-blow fuse and holder
   - 3-way Wago (+12 V) and 5-way Wago (ground) for the busbar, and the 3-way Wago for the LED grounds
   - 14 AWG wire
+  - Heat shrink, two 1 in (25 mm) pieces for the jack's solder joints
 checklist:
+  - A lead is soldered to each of the jack's lugs, red on +, and both joints are sealed in heat shrink
   - The DC jack is tight in the box's side wall
   - The three Wagos are glued down in their places in the electronics box
   - The 5 A main fuse is between the jack and the busbar
@@ -26,7 +30,9 @@ walkthrough:
   length: "6 min"
   beats:
     - "The power tree, from the supply to every branch"
-    - "The DC jack into the side wall, and the printed wrench"
+    - "Which lug is + and which is −"
+    - "Thinning the 14 AWG end so it loops through the lug, soldering it, and sealing it with heat shrink"
+    - "The jack into the side wall, and tightening its nut with the printed wrench"
     - "Gluing the three Wagos down"
     - "The main fuse between the jack and the busbar"
     - "The board's leads into the busbar, red to +12 V"
@@ -34,6 +40,8 @@ walkthrough:
 skills:
   - working-safely-with-12v
   - stripping-wire
+  - soldering-a-wire-to-a-terminal
+  - heat-shrink
   - lever-connectors
   - multimeter-basics
 ---
@@ -52,7 +60,22 @@ This step wires everything up to the board. The LED branch comes later, in [Fit 
 
 ## The DC jack
 
-The jack screws into the 12 mm hole in the electronics box's side wall. Tighten its nut from the inside with the printed 11 mm wrench. The supply plugs in here.
+Solder the leads on **before** the jack goes in the wall. The jack has two solder lugs, + and −. Solder a 14 AWG lead to each, **red on +** and **black on −**:
+
+<Shot kind="still" desc="The back of the DC jack with its + and − lugs labeled." />
+
+1. **Heat shrink first.** Cut two 1 in (25 mm) pieces and slide one onto each lead before anything else. The + lead runs to the screw-type fuse holder, so once that's fitted there's no way to get heat shrink onto it.
+2. **Thin the end to fit.** 14 AWG is too thick to go through a lug's ring. Strip the end, then trim away some of the strands, until what's left is a size or two thinner and passes through the ring.
+3. Loop it through the ring and back on itself, heat the lug and the wire together, and feed in solder until it flows around both.
+4. Slide the heat shrink over the joint and shrink it, so no metal shows.
+
+<Shot kind="still" desc="The DC jack's two lugs with the red and black leads looped through and soldered, before and after the heat shrink." />
+
+<Todo>
+Give the length of each lead. Confirm the size of the jack's nut (about 13 mm?), then model the printed wrench to fit.
+</Todo>
+
+Push the jack through the 12 mm hole in the electronics box's side wall from the outside, then thread its nut on from the inside and tighten it with the printed DC jack wrench. The supply plugs in here.
 
 ## The busbar
 

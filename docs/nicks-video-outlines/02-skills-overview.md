@@ -29,7 +29,8 @@
      - Finding Herman on your network
    - **Soldering iron**
      - Bridging a solder pad (the soil sensors' address pads)
-     - Soldering a wire to a pad (the LED strip and the pump diode)
+     - Soldering a wire to a pad (the LED strip)
+     - Soldering a wire to a terminal (the DC jack and the pump's terminals). A free sample, filmed on the DC jack.
      - Setting heat-set inserts in printed parts
    - **3D printing**
      - Printing the parts: PLA, with PETG as an option
@@ -91,6 +92,7 @@
 - **Free samples from the build guide.** Some build-step videos are also free skills videos, a sneak peek of what the guide is like. So far:
   - Flashing the Pi's SD card (build step "Flash the Pi's SD card", the same video one to one)
   - Flashing the Pico (build step "Flash the motion board")
+  - Soldering a wire to a terminal, on the DC jack ("Wire the power"), with the same joint as the heat shrink example
   - Mounting the V-slot rail ("Fit the rail")
   - Tensioning the belt ("Build the gantry")
 
