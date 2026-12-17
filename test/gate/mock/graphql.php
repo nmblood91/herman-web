@@ -11,7 +11,7 @@ $orders = match (getallheaders()['Authorization'] ?? '') {
     'tok-owner' => [$order($other), $order($herman)],
     'tok-none' => [$order($other)],
     'tok-cancelled' => [$order($herman, '2026-01-01T00:00:00Z'), $order($herman, null, 'REFUNDED')],
-    'tok-title' => [$order('gid://shopify/Product/222', null, 'PAID', 'Herman Pre-Wired Kit')],
+    'tok-title' => [$order('gid://shopify/Product/222', null, 'PAID', 'Herman Ready Kit')],
     default => null,
 };
 if ($orders === null) { http_response_code(401); echo json_encode(['errors' => [['message' => 'unauthorized']]]); exit; }

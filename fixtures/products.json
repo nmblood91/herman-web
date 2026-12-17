@@ -3,7 +3,7 @@
   "products": [
     {
       "handle": "pre-wired-kit",
-      "title": "Herman Pre-Wired Kit",
+      "title": "Herman Ready Kit",
       "blurb": "Every part printed and every module built and tested for you. You build the shelf and the gantry, mount the modules and make a few connections.",
       "description": "The fastest way to a self-watering planter. Every printed part comes made, and every module comes built and tested on our bench: the electronics box, the pump, the sensors and the lights. There's no soldering, crimping or board flashing to do. You put together the IKEA VITTSJÖ shelf, fit the rail and build the gantry on it, mount the modules, and make the final connections in the electronics box with a screwdriver and lever nuts, step by step.",
       "price": { "amount": "0.00", "currencyCode": "USD" },
@@ -55,14 +55,14 @@
       ],
       "youProvide": [
         "An IKEA VITTSJÖ shelf, bought separately",
-        "A 3D printer and about 1 kg of PETG or PLA, or the Printed Parts add-on",
+        "A 3D printer and about 1 kg of PETG or PLA, or the Printed Parts Pack add-on",
         "The main electronics, from the shopping list in the build guide",
         "A water reservoir, pots, soil and plants"
       ]
     },
     {
       "handle": "printed-parts",
-      "title": "Herman Printed Parts",
+      "title": "Herman Printed Parts Pack",
       "addOn": "maker-kit",
       "blurb": "An add-on to the Maker Kit: every part printed for you, with the heat-set inserts already in.",
       "description": "For makers without a 3D printer, or without the time. We print every part of the planter and press its heat-set inserts in, so it arrives ready to build. Add it to a Maker Kit, which brings the print files, the hardware kit and the build guide; you then skip the printing step and go straight to the modules.",
@@ -89,7 +89,7 @@
       "handle": "sensor-pack",
       "title": "Herman Sensor Pack",
       "addOn": "maker-kit",
-      "blurb": "All four soil sensors, soldered, sealed and cabled, with the hubs. Plug them in and go.",
+      "blurb": "All four soil sensors, soldered, sealed and cabled, with their two side hubs. Plug them in and go.",
       "description": "The fiddliest wiring in the build, done for you. Each sensor arrives with its address pads soldered, so all four answer on their own address, and every cable is made up and heat-shrunk. You mount the hubs and plug the cables in.",
       "price": { "amount": "0.00", "currencyCode": "USD" },
       "priceLabel": "Price coming soon",
@@ -99,17 +99,15 @@
       "difficulty": "The small soldering on the sensors and making up their cables.",
       "includes": [
         "4 Adafruit STEMMA capacitive soil sensors, address pads soldered",
-        "3 STEMMA QT 5-port hubs",
+        "2 STEMMA QT 5-port hubs, the side hubs",
         "4 STEMMA QT cables, 200 mm, one per sensor, sealed on with the sensor in heat shrink",
-        "2 STEMMA QT cables, 500 mm, heat-shrunk, sub hubs to the branch hub",
-        "STEMMA QT to Dupont cable, 200 mm, with its 5-pin housing fitted"
+        "2 STEMMA QT cables, 500 mm, heat-shrunk, side hubs to the branch hub"
       ],
       "youProvide": [
         "The Maker Kit, which this adds to",
-        "The printed sub hubs, printed yourself or from Printed Parts"
+        "The printed sub hubs, printed yourself or from the Printed Parts Pack"
       ],
       "steps": {
-        "install-the-branch-hub": "Your Dupont cable arrives with its 5-pin block fitted. Screw the hub down, then skip to Onto the Pi.",
         "bridge-the-sensor-pads":"Your sensors arrive addressed and labeled 1 to 4. Skip this step.",
         "seal-the-sensors": "Your sensors arrive with their cables on, sealed in heat shrink. Skip this step.",
         "wire-the-sensors": "Your sensors arrive cabled to their hubs. Skip to Test them, and test them all the same."
@@ -120,7 +118,7 @@
       "title": "Herman Gantry Pack",
       "addOn": "maker-kit",
       "blurb": "Everything on the right-hand gantry end, wired: the motor, the pump and the home switch, in one harness.",
-      "description": "The motor end of the gantry, ready to bolt on. The pump arrives with its flyback diode fitted the right way round and its 1 A fuse in line, the home switch arrives rewired and checked, and the motor, switch and pump leads run together in one heat-shrunk harness, each end easy to tell apart at the box. The tubing comes cut, with its fittings.",
+      "description": "The wiring for the right-hand (motor) end of the gantry, done for you. You still mount the parts on your printed holders and fit the belt. The pump arrives with its flyback diode fitted the right way round and its 1 A fuse in line, the home switch arrives rewired and checked, and the motor, switch and pump leads run together in one heat-shrunk harness, each end easy to tell apart at the box. The tubing comes cut, with its fittings.",
       "price": {
         "amount": "0.00",
         "currencyCode": "USD"
@@ -140,7 +138,7 @@
       ],
       "youProvide": [
         "The Maker Kit, which this adds to",
-        "The printed gantry parts, printed yourself or from Printed Parts"
+        "The printed gantry parts, printed yourself or from the Printed Parts Pack"
       ],
       "steps": {
         "wire-the-pump": "Your pump arrives with its harness made up and the diode fitted and checked. Skip this step.",
@@ -153,7 +151,7 @@
       "title": "Herman Light Pack",
       "addOn": "maker-kit",
       "blurb": "The LED strip cut to length, with its cable soldered on and sealed.",
-      "description": "The LED strip arrives cut to 1 m, with its 3-wire cable soldered to the input end and sealed in heat shrink, plus the fuse and lever nuts that join it to the electronics box.",
+      "description": "The LED strip arrives cut to 1 m, with its 3-wire cable soldered to the input end and sealed in heat shrink, ready to plug into the LED harness in the electronics box.",
       "price": { "amount": "0.00", "currencyCode": "USD" },
       "priceLabel": "Price coming soon",
       "variantId": "fixture-light-pack",
@@ -162,9 +160,7 @@
       "difficulty": "Soldering the strip's cable.",
       "includes": [
         "WS2811 12 V addressable LED strip, 60 LEDs/m, cut to 1 m",
-        "3-conductor 20 AWG cable, about 60 cm, soldered and heat-shrunk",
-        "2 A fast-blow fuse in an inline holder",
-        "3 lever nuts for the joins in the electronics box"
+        "3-conductor 20 AWG cable, about 60 cm, soldered and heat-shrunk"
       ],
       "youProvide": [
         "The Maker Kit, which this adds to"
@@ -175,32 +171,38 @@
     },
     {
       "handle": "brain-box",
-      "title": "Herman Brain Box",
+      "title": "Herman Boards Pack",
       "addOn": "maker-kit",
-      "blurb": "The motion board flashed, the Raspberry Pi set up, and the power wired. No flashing, no terminal.",
-      "description": "The electronics that run Herman, ready to go: the SKR Pico flashed with Herman's firmware, the Raspberry Pi with its SD card set up and the software installed, the cable that joins them, and the 12 V supply with its jack, main fuse and busbar wired. You mount them in the printed electronics box.",
+      "blurb": "The boards and power that run Herman, set up and ready: no flashing, no terminal.",
+      "description": "The electronics that run Herman, ready to go: the SKR Pico flashed with Herman's firmware, the Raspberry Pi with its SD card set up and the software installed, the cable that joins them, the motion board's screw terminals wired, the 12 V supply with its jack, main fuse and busbar wired, the sensor hub with its cable to the Pi, and the LED harness made up. That's the whole electronics box: nothing in it is left to buy or wire. You mount it all in the printed electronics box and plug it together.",
       "price": { "amount": "0.00", "currencyCode": "USD" },
       "priceLabel": "Price coming soon",
       "variantId": "fixture-brain-box",
       "availableForSale": false,
       "guideTrack": "diy",
-      "difficulty": "Flashing the board, installing the software and wiring the power.",
+      "difficulty": "Flashing the board, installing the software, wiring the board's screw terminals and wiring the power.",
       "includes": [
         "BTT SKR Pico motion board, flashed with Herman's firmware",
         "Raspberry Pi 3 A+ with a 32 GB microSD card, Herman installed",
         "The 5-wire cable that joins the Pi to the motion board",
+        "The motion board's screw terminals wired: the 14 AWG power leads, and the pump leads with their red and black lever nuts",
         "12 V power supply, 5 A or more",
-        "Panel-mount DC jack, 5 A main fuse and the busbar, wired"
+        "Panel-mount DC jack, 5 A main fuse and the busbar, wired",
+        "The sensor hub: a STEMMA QT 5-port hub, with its STEMMA QT to Dupont cable in the 5-pin block",
+        "The LED harness, made up: the 2 A fuse off the busbar, the data lead on the board's RGB header, and the three lever nuts (red +12 V, yellow DATA, black GND)"
       ],
       "youProvide": [
         "The Maker Kit, which this adds to",
-        "The printed electronics box, printed yourself or from Printed Parts"
+        "The printed electronics box, printed yourself or from the Printed Parts Pack"
       ],
       "steps": {
         "flash-the-pico": "Your motion board arrives flashed. Skip this step.",
+        "wire-the-screw-terminals": "Your motion board arrives with its power leads and pump leads fitted, and the pump's lever nuts on. Skip this step.",
         "flash-the-sd-card": "Your SD card arrives set up, with Herman installed. Push it into the Pi's slot and skip this step.",
-        "install-the-boards": "The 5-wire cable is in your Brain Box, with the motion board. Fit it exactly as below.",
+        "install-the-boards": "The 5-wire cable is in your Boards Pack, with the motion board. Fit it exactly as below.",
         "wire-the-power": "Your supply, jack, main fuse and busbar arrive wired. Mount them in the box, then do the first power-up check at the end of this step.",
+        "install-the-branch-hub": "Your sensor hub arrives with its Dupont cable in the 5-pin block. Screw the hub down, then skip to Onto the Pi.",
+        "wire-the-box-harnesses": "Your LED harness arrives made up, on the busbar's 2 A fuse and the board's RGB header. Check it against the list below and skip this step.",
         "install-the-software": "Your SD card arrives with Raspberry Pi OS and Herman installed. Skip to part 2, Check it's up."
       }
     }

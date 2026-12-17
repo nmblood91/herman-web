@@ -16,7 +16,7 @@ const products = new Map((await getProducts()).map((p) => [p.handle, p]));
 const productName = (handle: string) => products.get(handle)?.title ?? handle;
 
 // The skills a kit's build uses, each with the add-ons whose steps use it
-// ('' for a step every builder does). Printed Parts isn't a module add-on in
+// ('' for a step every builder does). The Printed Parts Pack isn't a module add-on in
 // tracks.ts (the guide just says to skip printing), so it's mapped here.
 const impliedAddOn: Record<string, string> = { 'print-the-parts': 'printed-parts' };
 // The set-up track comes after either build, so it counts for both kits.
@@ -48,7 +48,7 @@ const kits = [
   },
   {
     handle: 'maker-kit',
-    lead: "You make it: the print files, a hardware kit, and the main electronics from the shopping list. You don't need a 3D printer: add Printed Parts. Each add-on takes some skills off the list.",
+    lead: "You make it: the print files, a hardware kit, and the main electronics from the shopping list. You don't need a 3D printer: add the Printed Parts Pack. Each add-on takes some skills off the list.",
     skills: skillsFor('diy'),
   },
 ];

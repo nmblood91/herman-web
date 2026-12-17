@@ -36,7 +36,7 @@ export const shoppingList: ShoppingSection[] = [
   {
     id: 'electronics',
     title: 'Electronics',
-    addOn: { handle: 'brain-box', name: 'Brain Box' },
+    addOn: { handle: 'brain-box', name: 'Boards Pack' },
     items: [
       {
         id: 'skr-pico',
@@ -47,6 +47,13 @@ export const shoppingList: ShoppingSection[] = [
       { id: 'raspberry-pi', name: 'Raspberry Pi', note: '3 A+; a 4 or 3 B+ works too', source: 'PiShop' },
       { id: 'microsd', name: 'microSD card', note: '32 GB', source: 'Any store' },
       { id: 'psu-12v', name: '12 V power supply', note: 'at least 5 A', source: 'Amazon' },
+      {
+        id: 'branch-hub',
+        name: 'STEMMA QT 5-port hub',
+        note: 'Adafruit product 5625: the branch hub in the electronics box',
+        source: 'Adafruit',
+        href: 'https://www.adafruit.com/product/5625',
+      },
     ],
   },
   {
@@ -63,8 +70,8 @@ export const shoppingList: ShoppingSection[] = [
       },
       {
         id: 'qt-hubs',
-        name: '3 × STEMMA QT 5-port hubs',
-        note: 'Adafruit product 5625',
+        name: '2 × STEMMA QT 5-port hubs',
+        note: 'Adafruit product 5625: the side hubs',
         source: 'Adafruit',
         href: 'https://www.adafruit.com/product/5625',
       },

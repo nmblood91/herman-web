@@ -74,7 +74,7 @@ export const marketingVideos: MarketingVideo[] = [
     format: 'top-down, real footage, items placed one by one',
     length: '45 s',
     beats: [
-      'An empty table, then each part of the Pre-Wired Kit placed down with its name',
+      'An empty table, then each part of the Ready Kit placed down with its name',
       'The electronics box, already wired, picked up and turned',
       'Ends on the full flat lay',
     ],

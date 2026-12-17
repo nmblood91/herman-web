@@ -57,7 +57,7 @@ const inOrder = (title: string, description: string, steps: string[]): Stage => 
 });
 
 // Stage 3 is the same for both kits: every module is built by then, whether
-// the builder made it, bought it as a pack, or got it in the Pre-Wired Kit.
+// the builder made it, bought it as a pack, or got it in the Ready Kit.
 const finalInstall = [
   'build-the-carriage',
   'fit-the-rail',
@@ -73,11 +73,11 @@ const finalInstall = [
 export const tracks: Track[] = [
   track({
     id: 'prewired',
-    title: 'Pre-Wired Kit build',
-    short: 'Pre-wired',
+    title: 'Ready Kit build',
+    short: 'Ready',
     description:
       'Every module arrives built: electronics box, pump, sensors and lights. You build the shelf and the gantry, mount the modules and make the final connections. No soldering, no flashing.',
-    who: 'For the Pre-Wired Kit.',
+    who: 'For the Ready Kit.',
     numberFrom: 0,
     tools: [
       { name: 'The tools IKEA lists for the VITTSJÖ' },
@@ -118,17 +118,17 @@ export const tracks: Track[] = [
     who: 'For the Maker Kit.',
     numberFrom: 0,
     tools: [
-      { name: 'A desktop or laptop computer', note: 'with a USB-C cable and a microSD card reader, to flash the motion board and set up the Pi. Not needed with the Brain Box' },
-      { name: 'A 3D printer', note: 'about 1 kg of PETG or PLA. Not needed with Printed Parts' },
+      { name: 'A desktop or laptop computer', note: 'with a USB-C cable and a microSD card reader, to flash the motion board and set up the Pi. Not needed with the Boards Pack' },
+      { name: 'A 3D printer', note: 'about 1 kg of PETG or PLA. Not needed with the Printed Parts Pack' },
       { name: 'A soldering iron and solder', note: 'the sensor address pads, the LED strip cable and the pump leads. Not needed with the Sensor, Light and Gantry Packs' },
-      { name: 'A heat-set insert kit', note: 'insert tips for your soldering iron, to press in the threaded inserts. Not needed with Printed Parts' },
+      { name: 'A heat-set insert kit', note: 'insert tips for your soldering iron, to press in the threaded inserts. Not needed with the Printed Parts Pack' },
       { name: 'A heat gun or lighter', note: 'for heat shrink' },
       { name: 'Tweezers', note: 'for the hot inserts' },
       { name: 'The tools IKEA lists for the VITTSJÖ' },
       { name: 'Spray paint and primer', note: 'optional, to paint the frame to your color scheme' },
       { name: 'Hex keys: 2.5, 3 and 4 mm', note: 'for the socket-head screws: M3 takes 2.5 mm, M4 and the M5 flat heads take 3 mm, M5 takes 4 mm' },
-      { name: 'The printed 11 mm wrench', note: "in the print files, for the DC jack's nut. Comes printed with Printed Parts, and isn't needed with the Brain Box" },
-      { name: 'The printed eccentric nut wrench', note: 'in the print files, for setting the carriage wheels. Comes printed with Printed Parts' },
+      { name: 'The printed 11 mm wrench', note: "in the print files, for the DC jack's nut. Comes printed with the Printed Parts Pack, and isn't needed with the Boards Pack" },
+      { name: 'The printed eccentric nut wrench', note: 'in the print files, for setting the carriage wheels. Comes printed with the Printed Parts Pack' },
       { name: 'A small screwdriver set', note: 'flat and Phillips, for the screw terminals, small screws and the home switch connector' },
       { name: 'Wire strippers', note: 'every module, and the final connections' },
       { name: 'A tape measure', note: 'for cutting wire to length' },
@@ -142,7 +142,7 @@ export const tracks: Track[] = [
       {
         ...inOrder(
           'First steps',
-          'Start with Prepare. The rest can happen in any order, or at the same time: build the shelf while the parts print, or while you wait for orders to arrive. With Printed Parts, skip the printing.',
+          'Start with Prepare. The rest can happen in any order, or at the same time: build the shelf while the parts print, or while you wait for orders to arrive. With the Printed Parts Pack, skip the printing.',
           ['before-you-start', 'buy-the-parts', 'assemble-the-shelf', 'print-the-parts'],
         ),
         anyOrder: true,
@@ -150,7 +150,7 @@ export const tracks: Track[] = [
       {
         title: 'Electronics box',
         description:
-          'The heart of Herman, built on the bench before anything else: flash the motion board and the Pi, wire the board\'s screw terminals and the pump\'s lever nuts, put both boards in the box, wire the power, fit the sensor hub and the LED harness, then install the software. With the Brain Box, the flashing and the power come done.',
+          'The heart of Herman, built on the bench before anything else: flash the motion board and the Pi, wire the board\'s screw terminals and the pump\'s lever nuts, put both boards in the box, wire the power, fit the sensor hub and the LED harness, then install the software. With the Boards Pack, the whole box comes wired: you mount it and plug it together.',
         modules: [
           {
             title: '',

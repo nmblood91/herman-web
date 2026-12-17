@@ -3,7 +3,7 @@
 This repo is the public website for Herman, the self-watering planter shelf. It holds:
 
 - the home page;
-- the shop: the Pre-Wired Kit and the Maker Kit, with add-ons (Printed Parts and four packs) that take parts of the Maker build off the buyer's hands;
+- the shop: the Ready Kit and the Maker Kit, with add-ons (the Printed Parts Pack and four more packs) that take parts of the Maker build off the buyer's hands;
 - the FAQ, support and legal pages;
 - the interactive build and setup guide.
 
@@ -164,7 +164,7 @@ The `/downloads/` page, also linked from **Account**, gives signed-in owners the
   - an id, a title and a description;
   - a version;
   - the file name;
-  - the kits that get it: `diy` for the Maker Kit (and its add-ons), `prewired` for the Pre-Wired Kit.
+  - the kits that get it: `diy` for the Maker Kit (and its add-ons), `prewired` for the Ready Kit.
 
   The downloads page and the PHP that hands out the files both read it.
 - **The files** go in `public_html/_files/` on Hostinger. Upload them through hPanel's File Manager or over FTP. They don't go in git. Apache refuses to serve that folder directly, and the deploy never touches it.

@@ -42,7 +42,7 @@ const d = entry.data;
 const skills = await getEntries(d.skills);
 const here = `/guide/${track.id}/${entry.id}/`;
 const nextHref = next ? `/guide/${track.id}/${next.slug}/` : `/guide/${track.id}/`;
-// Only the Maker build has add-ons; in the Pre-Wired build it's all done already.
+// Only the Maker build has add-ons; in the Ready Kit build it's all done already.
 const addOnNotes = track.id === 'diy' ? addOnNotesFor(entry.id) : [];
 ---
 

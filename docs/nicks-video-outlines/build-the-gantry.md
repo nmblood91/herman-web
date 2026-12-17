@@ -32,7 +32,8 @@ Each sub-step gets its own short video. The last one, tensioning the belt, is al
 - The pump goes in at an **earlier step**, inside the gantry's printed pieces, so it's already in place here.
 - Time: keep the old step's 1–2 hours for the whole gantry until the videos are shot. No per-sub-step times yet.
 
+- **Gantry Pack buyers skip none of these sub-steps** (2026-12-16). The pack is the wiring for the right-hand end, not an assembled end: the pump's leads soldered, its diode and Wagos set up, the home switch's cables reordered, and the gantry harness made up. The buyer still mounts the motor, pulley, home switch and idlers, and fits the belt. It skips the wiring steps instead: Wire the pump, Wire the home switch and Build the harness.
+
 ## Still open
 
 - Add, split or reorder sub-steps as you see fit. Only "tensioning the belt last" is fixed.
-- Which sub-steps does a **Gantry Pack** buyer skip? The pack's motor end arrives ready to bolt on. Nick will check.

@@ -67,9 +67,9 @@ async function main() {
       CUSTOMER_ACCOUNT_CLIENT_ID: 'test-client',
       CUSTOMER_ACCOUNT_CLIENT_SECRET: 'test-secret',
       SITE_URL: BASE,
-      // The mock's product 111 is the DIY kit; the pre-wired kit is matched by title.
+      // The mock's product 111 is the DIY kit; the Ready Kit is matched by title.
       KIT_DIY_PRODUCTS: 'gid://shopify/Product/111',
-      KIT_PREWIRED_PRODUCTS: 'Herman Pre-Wired Kit',
+      KIT_PREWIRED_PRODUCTS: 'Herman Ready Kit',
       GUIDE_TEST_ENDPOINTS: JSON.stringify({
         authorize: `${BASE}/mock/authorize.php`, // the browser goes here
         token: 'http://localhost/mock/token.php', // the gate calls these from inside the container
@@ -176,11 +176,11 @@ async function main() {
   check('unknown download id is 404', (await owner.get('/members/download.php?id=nope')).status === 404);
   check('download id with a path is 404', (await owner.get('/members/download.php?id=../_private/config.php')).status === 404);
 
-  // The pre-wired owner (matched by title) doesn't get the DIY-only files.
+  // The Ready Kit owner (matched by title) doesn't get the DIY-only files.
   r = await titled.get('/members/status.php');
-  check('pre-wired owner status lists the prewired kit', r.text.includes('"kits":["prewired"]'), r.text);
+  check('Ready Kit owner status lists the prewired kit', r.text.includes('"kits":["prewired"]'), r.text);
   r = await titled.get(dl);
-  check('pre-wired owner is refused DIY-only print files', r.status === 302 && r.location === '/downloads/?denied=print-files', r.location);
+  check('Ready Kit owner is refused DIY-only print files', r.status === 302 && r.location === '/downloads/?denied=print-files', r.location);
 
   // Sign out.
   r = await owner.get('/members/logout.php');

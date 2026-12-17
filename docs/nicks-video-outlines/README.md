@@ -6,10 +6,12 @@ On the site, these videos live on the **Explore** page (`/explore/`). Their plan
 
 Each outline starts as Nick's rough notes, gets checked against the site (product names, FAQ, kits), and is marked **Agreed** once Nick is happy with it. When all of them are agreed, they get merged with the guide's video plan into one list.
 
-| # | Video | Status |
-|---|---|---|
-| 1 | [What is Herman?](01-what-is-herman.md) | Agreed |
-| 2 | [Skills overview](02-skills-overview.md) | Agreed |
+| # | Video | Status | Script |
+|---|---|---|---|
+| 1 | [What is Herman?](01-what-is-herman.md) | Agreed | First draft, from draft take |
+| 2 | [Skills overview](02-skills-overview.md) | Agreed | First draft, from draft take |
+
+Scripts start from Nick's draft takes: transcribe the footage (`transcribe <video or folder>`), then shape the transcript into a **Script** section under the outline, keeping Nick's words and marking new lines *(new)*. The raw transcript stays below the script for reference.
 
 ## Skills videos
 
@@ -29,8 +31,8 @@ Build steps that get split into shorter sub-step videos. These belong to the gui
 
 ## Conventions
 
-- Use the product names from the shop: **Herman Pre-Wired Kit**, **Herman Maker Kit**, and the Maker add-ons **Printed Parts**, **Brain Box**, **Gantry Pack**, **Sensor Pack** and **Light Pack**.
+- Use the product names from the shop: **Herman Ready Kit** (called the Pre-Wired Kit until 2026-12-16), **Herman Maker Kit**, and the Maker add-ons **Printed Parts Pack**, **Boards Pack** (was the Brain Box until 2026-12-16), **Gantry Pack**, **Sensor Pack** and **Light Pack**.
 - Describe what Herman does the way the FAQ does (`src/content/faq/`), so the videos and the site say the same thing.
-- The Maker Kit doesn't need a 3D printer: Printed Parts is for makers without one.
+- The Maker Kit doesn't need a 3D printer: the Printed Parts Pack is for makers without one.
 - Print in PLA. PETG is an option, not the default.
 - Site changes wait until all the outlines are agreed. Each outline's Notes list the changes it needs.

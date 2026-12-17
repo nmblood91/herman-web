@@ -7,9 +7,9 @@
 
 1. **How skills work.** Every skill is a short, free video. Each one lists the tools you need and has a checklist to tick off.
 2. **Which skills you need depends on your kit.**
-   - **Herman Pre-Wired Kit:** only a few: low voltage safety, lever connectors, reading polarity and pin numbers, the mechanical skills, and finding Herman on your network.
+   - **Herman Ready Kit:** only a few: low voltage safety, lever connectors, reading polarity and pin numbers, the mechanical skills, and finding Herman on your network.
    - **Herman Maker Kit:** all of them. Each add-on takes some off:
-     - **Brain Box:** both flashing videos, SSH and screw terminals.
+     - **Boards Pack:** both flashing videos, SSH and screw terminals.
      - **Sensor Pack:** solder-pad bridging.
      - **Light Pack** and **Gantry Pack:** most of the soldering and heat shrink.
 3. **The categories.**
@@ -38,6 +38,55 @@
      - Mounting the V-slot rail, including fastening with T-nuts (from the build step "Fit the rail")
      - Tensioning the belt (from the build step "Build the gantry")
 4. **Close.** Watch a few, then pick your kit.
+
+## Script
+
+**Status:** First draft (2026-12-16), from Nick's draft take (GoPro `GX010191`, 1:35). Nick's own words where they fit the outline; lines marked *(new)* fill gaps the take didn't cover.
+
+> **[Explore page, scrolling the skills list]**
+>
+> Welcome to the skills videos. Each skill is something you'll do while building Herman. *(new)* Every one is a short, free video, and each lists the tools you need and has a checklist to tick off as you go.
+>
+> **[Ready Kit and Maker Kit side by side]**
+>
+> Which skills you need depends on your kit. With the **Maker Kit**, you'll use all of them. With the **Ready Kit**, only a few of the easiest skills are necessary.
+>
+> If you choose the Maker Kit, you can purchase completed packs to avoid having to do certain skills. This way you can adjust your path to a finished Herman to your skill level. *(new)* The **Boards Pack** takes care of the flashing, SSH and screw terminals. The **Sensor Pack** saves you the solder-pad bridging. The **Light Pack** and **Gantry Pack** take care of most of the soldering and heat shrink. That being said, I encourage you to attempt to learn as much as possible throuhgh this project.
+>
+
+> **[Each category title on screen as it's named]**
+>
+> The skills fall into six groups. First is **safety**. Second is **low-voltage electronics**. Third is **computers and software**. Fourth is some light **soldering iron** work. Then **3D printing**. And last, **mechanical**: assembling the rail and tightening the pulley belt. *(new)* The two mechanical videos are free samples straight from the build guide, so you can see what the guide is like.
+>
+> **[Back to the Explore page]**
+>
+> So watch a few of these short videos and decide for yourself what you're comfortable with, then pick your kit. And if you have any questions, feel free to send me an email at herman@hermantherobot.com
+
+### Changes from the draft take
+
+- "The skills page" is now "the skills videos": they live on the Explore page.
+- The take didn't cover tools and checklists, which skills the Ready Kit needs, which add-ons drop which skills, or the mechanical videos being guide samples (outline points 1 to 3). Those lines are marked *(new)*.
+- The close now ends on "pick your kit", as in outline point 4, with Nick's email line kept.
+
+<details>
+<summary>Draft take transcript (GX010191)</summary>
+
+```
+[00:00:00] Welcome to the skills page. So each skill is something that you will need to complete the
+[00:00:08] Herman if you are doing the maker kit. If you're doing the pre-wired kit you will not need all of
+[00:00:16] these skills. Also in addition a lot of these skills can be avoided by purchasing additional
+[00:00:24] packs or kits to the maker kit thereby kind of bridging your own path to completing a Herman.
+[00:00:35] So the categories though fall into a few big groups. First off is safety.
+[00:00:48] Second is low voltage electronics. Third one is computers and software. Fourth one is some
+[00:00:57] soldering iron work.
+[00:00:59] And that's that's pretty light soldering iron work. 3D printing. And then just a mechanical
+[00:01:08] assembly category which is actually assembling the rail yourself which again is really not that hard.
+[00:01:18] So the point of this skills page is for you to watch these short videos and decide for yourself
+[00:01:26] what you feel comfortable with. If you have any questions please.
+[00:01:31] feel free to send an email.
+```
+
+</details>
 
 ## Notes
 
