@@ -29,6 +29,7 @@ Nick's drafts of the individual skills videos listed in [Skills overview](02-ski
 | [Flashing a Raspberry Pi SD card](skills/flashing-an-sd-card.md) | Computers and software | Draft | First draft, from dictated plan |
 | [Flashing a Pico](skills/flashing-a-pico.md) | Computers and software | Draft | First draft, from the build step |
 | [Soldering a wire to a terminal](skills/soldering-a-wire-to-a-terminal.md) | Soldering iron | Outline drafted | Waiting for Nick's take |
+| [Connecting to the Pi with SSH](skills/ssh-into-the-pi.md) | Computers and software | Draft | First draft, from the outline |
 
 ## Build-step breakdowns
 

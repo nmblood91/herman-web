@@ -7,7 +7,7 @@
 
 1. **How skills work.** Every skill is a short, free video. Each one lists the tools you need and has a checklist to tick off.
 2. **Which skills you need depends on your kit.**
-   - **Herman Ready Kit:** only a few: low voltage safety, lever connectors, reading polarity and pin numbers, the mechanical skills, and finding Herman on your network.
+   - **Herman Ready Kit:** only a few: low voltage safety, lever connectors, reading polarity and pin numbers, and the mechanical skills.
    - **Herman Maker Kit:** all of them. Each add-on takes some off:
      - **Boards Pack:** both flashing videos, SSH and screw terminals.
      - **Sensor Pack:** solder-pad bridging.
@@ -26,7 +26,6 @@
      - Flashing a Raspberry Pi SD card
      - Flashing a Pico. You always do this together with the Pi. The video shows the process only; it doesn't include Herman's firmware.
      - Connecting to the Pi with SSH, in a terminal window
-     - Finding Herman on your network
    - **Soldering iron**
      - Bridging a solder pad (the soil sensors' address pads)
      - Soldering a wire to a pad (the LED strip)
@@ -92,18 +91,21 @@
 - **Free samples from the build guide.** Some build-step videos are also free skills videos, a sneak peek of what the guide is like. So far:
   - Flashing the Pi's SD card (build step "Flash the Pi's SD card", the same video one to one)
   - Flashing the Pico (build step "Flash the motion board")
+  - Connecting to the Pi with SSH (stops at logging in; the installer stays in "Install the software")
   - Soldering a wire to a terminal, on the DC jack ("Wire the power"), with the same joint as the heat shrink example
   - Mounting the V-slot rail ("Fit the rail")
   - Tensioning the belt ("Build the gantry")
 
   Pick any others when the outlines are merged with the guide's video plan.
 - **No "Tidy cable runs" skill.** Nick covers cable tidiness throughout the build videos instead of in one skill.
+- **No "Finding Herman on your network" skill** (cut 2026-12-17). Typing an address into a browser isn't a skill. The steps already say it: "Power on and connect" gives herman.local and the router fallback, and the "Open the app" video opens on typing the address.
 - **No "Multimeter basics" skill** (cut 2026-12-17). A multimeter is optional everywhere in the build, and Nick never needed one building Herman. A video would suggest buyers need one. The three optional checks stay in their build steps ("Wire the power", "Wire the limit switch", "Wire the pump"), written for people who already have a meter.
 - **For the site revamp,** after all the outlines are agreed (not before):
   - Change the skill categories to the six above. The site has Safety, Wiring, Software, and Printing and mechanical.
   - Add a "Flashing a Pico" skill. Today it's only the build step "Flash the motion board".
   - Rename "Printing the parts in PETG" to make PLA the default, with PETG as an option.
   - Remove the "Tidy cable runs" skill, and take it off "Route the cables".
+  - Remove the "Finding Herman on your network" skill, and take it off "Open the app" and "Power on and connect".
   - Remove the "Multimeter basics" skill, take it off the skill lists of "Wire the power", "Wire the limit switch" and "Wire the pump", and drop "using a multimeter" from the skills page description (`src/pages/skills/index.astro`).
   - Add checklists to the skill pages. Today they list tools but have no checklist.
   - ~~Build the pre-purchase page.~~ Done early: the **Explore** page (`/explore/`).

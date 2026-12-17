@@ -36,10 +36,10 @@ export async function skillsFor(trackId: string): Promise<KitSkill[]> {
     .sort((a, b) => a.skill.data.order - b.skill.data.order);
 }
 
-// Skills the tracker doesn't ask about: both are cut in Nick's skills overview
+// Skills the tracker doesn't ask about: all are cut in Nick's skills overview
 // and leave the site in the revamp. The multimeter is optional, so "not for me"
 // on it mustn't suggest a pack. Delete this once their pages are gone.
-export const UNRATED = new Set(['multimeter-basics', 'tidy-cable-runs']);
+export const UNRATED = new Set(['multimeter-basics', 'tidy-cable-runs', 'finding-herman-on-your-network']);
 
 // Every skill with what the tracker needs to know about it, for the browser.
 export async function pathSkills(): Promise<PathSkill[]> {
