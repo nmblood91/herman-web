@@ -41,7 +41,7 @@
 
 ## Script
 
-**Status:** First draft (2026-12-16), from Nick's draft take (GoPro `GX010191`, 1:35). Nick's own words where they fit the outline; lines marked *(new)* fill gaps the take didn't cover.
+**Status:** First draft (2026-12-16, updated for the pack changes), from Nick's draft take (GoPro `GX010191`, 1:35). Nick's own words where they fit the outline; lines marked *(new)* fill gaps the take didn't cover.
 
 > **[Explore page, scrolling the skills list]**
 >
@@ -51,9 +51,8 @@
 >
 > Which skills you need depends on your kit. With the **Maker Kit**, you'll use all of them. With the **Ready Kit**, only a few of the easiest skills are necessary.
 >
-> If you choose the Maker Kit, you can purchase completed packs to avoid having to do certain skills. This way you can adjust your path to a finished Herman to your skill level. *(new)* The **Boards Pack** takes care of the flashing, SSH and screw terminals. The **Sensor Pack** saves you the solder-pad bridging. The **Light Pack** and **Gantry Pack** take care of most of the soldering and heat shrink. That being said, I encourage you to attempt to learn as much as possible throuhgh this project.
+> If you choose the Maker Kit, you can purchase completed packs to avoid having to do certain skills. This way you can adjust your path to a finished Herman to your skill level. *(new)* The **Boards Pack** takes care of the whole electronics box: the flashing, SSH and screw terminals. The **Sensor Pack** saves you the solder-pad bridging. The **Light Pack** and **Gantry Pack** take care of most of the soldering and heat shrink. That being said, I encourage you to attempt to learn as much as possible through this project.
 >
-
 > **[Each category title on screen as it's named]**
 >
 > The skills fall into six groups. First is **safety**. Second is **low-voltage electronics**. Third is **computers and software**. Fourth is some light **soldering iron** work. Then **3D printing**. And last, **mechanical**: assembling the rail and tightening the pulley belt. *(new)* The two mechanical videos are free samples straight from the build guide, so you can see what the guide is like.

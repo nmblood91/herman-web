@@ -14,11 +14,11 @@
    - No subscription, no cloud account.
    - It keeps watering if your internet goes down.
 4. **Mainly a DIY project, with two kits.**
-   - **Herman Ready Kit:** every printed part comes made, and every module comes built and tested. No soldering. If you can put together an IKEA shelf, you can build this.
+   - **Herman Ready Kit:** every printed part comes made, and every module comes built and tested. No soldering. If you can put together an IKEA shelf, you can build this. It's the fastest way to a working Herman: about a weekend afternoon.
    - **Herman Maker Kit:** the print files and a hardware kit. You buy the main electronics yourself from the shopping list.
 5. **Add-ons for the Maker Kit,** so you buy only the parts you don't want to make:
    - **Printed Parts Pack:** every part printed, with the heat-set inserts already in. You don't need a 3D printer.
-   - **Boards Pack:** the boards and power that run Herman, set up and ready to go.
+   - **Boards Pack:** the whole electronics box, set up and wired: the boards, the power, the sensor hub and the LED harness.
    - **Gantry Pack:** the wiring for the motor end done for you: the pump soldered with its diode and Wagos, the home switch rewired, and the harness made up.
    - **Sensor Pack:** all four sensors and their cables, ready to plug in.
    - **Light Pack:** the LED strip, cut to length and wired.
@@ -27,7 +27,7 @@
 
 ## Script
 
-**Status:** First draft (2026-12-16), from Nick's draft take (GoPro `GX010185`, 4:12). Nick's own words where they fit the outline; lines marked *(new)* fill gaps the take didn't cover.
+**Status:** First draft (2026-12-16, updated for the pack changes), from Nick's draft take (GoPro `GX010185`, 4:12). Nick's own words where they fit the outline; lines marked *(new)* fill gaps the take didn't cover.
 
 > **[Hero shot: Herman on the shelf, four plants lit]**
 >
@@ -57,11 +57,11 @@
 >
 > **[Each add-on on screen as it's named]**
 >
-> If there are parts of the build you'd rather not do, you can buy just those parts ready-made. *(new)* There's the **Printed Parts Pack**, so you don't even need a printer; the **Boards Pack**, the boards and power set up and ready; the **Gantry Pack**, the pump, home switch and harness wired for you; the **Sensor Pack**; and the **Light Pack**. Spend as little and learn as much as you like.
+> If there are parts of the build you'd rather not do, you can buy just those parts ready-made. *(new)* There's the **Printed Parts Pack**, so you don't even need a printer; the **Boards Pack**, the whole electronics box wired and ready; the **Gantry Pack**, the pump, home switch and harness wired for you; the **Sensor Pack**; and the **Light Pack**. Spend as little and learn as much as you like.
 >
 > **[Ready Kit boxed, then fitted on the shelf]**
 >
-> Or get all of them together: that's the **Ready Kit**. Every printed part comes made, every module comes built and tested, and there's no soldering. You buy and assemble the IKEA shelf yourself, and honestly, if you can put that together, you can put together the Ready Kit.
+> Or get all of them together: that's the **Ready Kit**. Every printed part comes made, every module comes built and tested, and there's no soldering. You buy and assemble the IKEA shelf yourself, and honestly, if you can put that together, you can put together the Ready Kit. *(new)* It's the fastest way to a working Herman: about a weekend afternoon.
 >
 > **[Explore page, skills videos]**
 >
