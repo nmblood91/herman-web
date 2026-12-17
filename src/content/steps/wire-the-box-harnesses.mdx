@@ -8,7 +8,8 @@ tools:
 parts:
   - "3 color-coded lever nuts for the LED strip: red, yellow and black"
   - 2 A fast-blow fuse and holder
-  - 22 AWG wire for the LED data and ground leads
+  - The RGB plug from the hardware kit, made up with its data and ground leads
+  - 22 AWG wire for the other ground leads
 checklist:
   - The supply is unplugged
   - The LED data lead is on the RGB header's middle pin (IO24), and its 5V pin is empty
@@ -42,8 +43,10 @@ RGB "GND" ─────┐
 Busbar GND ────┼── 3-way Wago ───── black lever nut  (GND)
 ```
 
-1. **Data:** a 22 AWG lead from the RGB header's **middle pin (IO24)** into the **yellow** lever nut.
-2. **Ground:** a 22 AWG lead from the RGB header's **GND** into the **3-way Wago**, with a lead from the busbar's ground. A third lead from that Wago goes into the **black** lever nut.
+The **RGB plug** comes made up in the hardware kit, with just its data and ground leads fitted. Push it onto the RGB header.
+
+1. **Data:** the plug's lead on the header's **middle pin (IO24)** goes into the **yellow** lever nut.
+2. **Ground:** the plug's lead on the header's **GND** goes into the **3-way Wago**, with a lead from the busbar's ground. A third lead from that Wago goes into the **black** lever nut.
 3. **Power:** from the busbar's +12 V through the **2 A fuse** into the **red** lever nut.
 4. **Leave the RGB header's 5V pin empty.**
 

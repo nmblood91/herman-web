@@ -9,7 +9,6 @@ import Video from '../../components/guide/Video.astro';
 import WalkthroughPlaceholder from '../../components/guide/WalkthroughPlaceholder.astro';
 import { tracks } from '../../data/tracks';
 import SkillRating from '../../components/skills/SkillRating.tsx';
-import { UNRATED } from '../../lib/skillPaths';
 
 export async function getStaticPaths() {
   const skills = await getCollection('skills');
@@ -53,6 +52,24 @@ const usedIn = users.filter(({ step }) => (seen.has(step.id) ? false : (seen.add
       )
     }
 
+    {
+      d.checklist.length > 0 && (
+        <div class="mb-6 rounded-2xl border border-leaf-200 bg-leaf-50 p-4">
+          <h2 class="mb-2 font-bold text-leaf-800">Checklist</h2>
+          <ul class="space-y-2 text-sm">
+            {d.checklist.map((c) => (
+              <li>
+                <label class="flex cursor-pointer items-start gap-3">
+                  <input type="checkbox" class="mt-0.5 h-4 w-4 accent-leaf-700" />
+                  <span>{c}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
     <article class="prose prose-stone max-w-none prose-headings:text-leaf-900 prose-a:text-leaf-700">
       <Content components={{ Callout, Shot, Todo, Photo, Video }} />
       {
@@ -81,17 +98,13 @@ const usedIn = users.filter(({ step }) => (seen.has(step.id) ? false : (seen.add
       )
     }
 
-    {
-      !UNRATED.has(entry.id) && (
-        <section class="mt-8 rounded-2xl border border-leaf-200 bg-leaf-50 p-4" data-pagefind-ignore>
-          <h2 class="mb-1 font-bold">How do you feel about this one?</h2>
-          <p class="mb-3 text-sm text-soil-700">
-            Your answer helps <a href="/skills/">the skills page</a> suggest a kit. It's saved in this browser only.
-          </p>
-          <SkillRating client:visible skill={entry.id} title={d.title} />
-        </section>
-      )
-    }
+    <section class="mt-8 rounded-2xl border border-leaf-200 bg-leaf-50 p-4" data-pagefind-ignore>
+      <h2 class="mb-1 font-bold">How do you feel about this one?</h2>
+      <p class="mb-3 text-sm text-soil-700">
+        Your answer helps <a href="/skills/">the skills page</a> suggest a kit. It's saved in this browser only.
+      </p>
+      <SkillRating client:visible skill={entry.id} title={d.title} />
+    </section>
 
     <p class="mt-8 text-sm"><a href="/skills/">← All skills videos</a></p>
   </div>

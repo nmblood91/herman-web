@@ -1,0 +1,26 @@
+---
+title: "Flashing a Pico"
+summary: "Put the motion board into its USB drive mode with two jumpers, and copy the firmware file onto it."
+category: "Computers and software"
+order: 85
+tools:
+  - "A computer with a USB-C cable"
+  - "2 jumper caps"
+checklist:
+  - "The 12 V supply is unplugged and nothing else is connected"
+  - "Jumpers are on Boot and USB Power"
+  - "The RPI-RP2 drive appeared after Reset"
+  - "The file is copied, and the drive went away by itself"
+  - "Both jumpers are off again"
+walkthrough:
+  format: "camera + screen"
+  length: "3 min"
+  beats:
+    - "The board bare on the bench, 12 V unplugged"
+    - "Finding the Boot and USB Power jumpers, and fitting both"
+    - "USB in, Reset, and the RPI-RP2 drive appearing"
+    - "Copying the file, and the drive disappearing by itself"
+    - "Taking both jumpers off again"
+---
+
+The SKR Pico is the motion board: it drives the motor and pump. You flash it once, with the board bare on the bench, before anything goes in the box. It can't be locked out: if a flash goes wrong, fit the Boot jumper and do it again. You always do this together with flashing the Pi's SD card.

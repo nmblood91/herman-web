@@ -1,9 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
+import { SKILL_CATEGORIES as categories } from '../../content.config';
 import Base from '../../layouts/Base.astro';
 import SkillRating from '../../components/skills/SkillRating.tsx';
 import YourPath from '../../components/skills/YourPath.tsx';
-import { pathSkills, UNRATED } from '../../lib/skillPaths';
+import { pathSkills } from '../../lib/skillPaths';
 import { getProducts } from '../../lib/shopify';
 
 // Public: these teach techniques, not the build, so anyone can watch them,
@@ -12,7 +13,6 @@ import { getProducts } from '../../lib/shopify';
 const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
 const steps = await getCollection('steps');
 const usedBy = (id: string) => steps.filter((s) => s.data.skills.some((r) => r.id === id)).length;
-const categories = ['Safety', 'Wiring', 'Printing and mechanical', 'Software'] as const;
 
 const allProducts = await getProducts();
 const products = allProducts.map((p) => ({ handle: p.handle, title: p.title, price: Number(p.price.amount) || 0 }));
@@ -53,11 +53,9 @@ const forPath = await pathSkills();
                     {s.data.video ? 'Video' : 'Video coming'} · about {s.data.walkthrough.length} · used in {usedBy(s.id)}{' '}
                     {usedBy(s.id) === 1 ? 'step' : 'steps'}
                   </p>
-                  {!UNRATED.has(s.id) && (
-                    <div class="mt-3" data-pagefind-ignore>
-                      <SkillRating client:visible skill={s.id} title={s.data.title} compact />
-                    </div>
-                  )}
+                  <div class="mt-3" data-pagefind-ignore>
+                    <SkillRating client:visible skill={s.id} title={s.data.title} compact />
+                  </div>
                 </div>
               ))}
             </div>

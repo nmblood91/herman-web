@@ -102,13 +102,14 @@
 - **No "Tidy cable runs" skill.** Nick covers cable tidiness throughout the build videos instead of in one skill.
 - **No "Finding Herman on your network" skill** (cut 2026-12-17). Typing an address into a browser isn't a skill. The steps already say it: "Power on and connect" gives herman.local and the router fallback, and the "Open the app" video opens on typing the address.
 - **No "Multimeter basics" skill** (cut 2026-12-17). A multimeter is optional everywhere in the build, and Nick never needed one building Herman. A video would suggest buyers need one. The three optional checks stay in their build steps ("Wire the power", "Wire the limit switch", "Wire the pump"), written for people who already have a meter.
-- **For the site revamp,** after all the outlines are agreed (not before):
-  - Change the skill categories to the six above. The site has Safety, Wiring, Software, and Printing and mechanical.
-  - Add a "Flashing a Pico" skill. Today it's only the build step "Flash the motion board".
+- **The site revamp** (done 2026-12-17):
+  - ~~Change the skill categories to the six above.~~ Done.
+  - ~~Add a "Flashing a Pico" skill.~~ Done, on the build step "Flash the motion board".
   - ~~Rename "Printing the parts in PETG" to make PLA the default, with PETG as an option.~~ Done 2026-12-17: now "Printing the parts".
-  - Remove the "Tidy cable runs" skill, and take it off "Route the cables".
-  - Remove the "Finding Herman on your network" skill, and take it off "Open the app" and "Power on and connect".
-  - Remove the "Multimeter basics" skill, take it off the skill lists of "Wire the power", "Wire the limit switch" and "Wire the pump", and drop "using a multimeter" from the skills page description (`src/pages/skills/index.astro`).
-  - Add checklists to the skill pages. Today they list tools but have no checklist.
+  - ~~Remove the "Tidy cable runs" skill.~~ Done.
+  - ~~Remove the "Finding Herman on your network" skill.~~ Done.
+  - ~~Remove the "Multimeter basics" skill.~~ Done. The optional meter checks stay in their steps, and the multimeter stays an optional Maker tool.
+  - ~~Add checklists to the skill pages.~~ Done: each skill has a `checklist:` in its frontmatter, shown under "You'll need".
+  - Also done: the LED plug (made up by Nick) is in the hardware kit and in "Fit the LED harness".
   - ~~Build the pre-purchase page.~~ Done early: the **Explore** page (`/explore/`).
 - The kit-to-skill counts come from the build guide (`src/data/tracks.ts` and each step's `skills:` list), as of 2026-12-16.

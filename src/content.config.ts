@@ -38,17 +38,27 @@ const steps = defineCollection({
     }),
 });
 
-// Short videos on a technique the build uses: stripping wire, using a meter,
+// Short videos on a technique the build uses: stripping wire, soldering,
 // flashing an SD card. Public, unlike the steps, so anyone can learn them
 // before buying. A step lists the ones it needs in its `skills`.
+export const SKILL_CATEGORIES = [
+  'Safety',
+  'Low-voltage electronics',
+  'Computers and software',
+  'Soldering iron',
+  '3D printing',
+  'Mechanical',
+] as const;
+
 const skills = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/skills' }),
   schema: z.object({
     title: z.string(),
     summary: z.string(),
-    category: z.enum(['Safety', 'Wiring', 'Printing and mechanical', 'Software']),
+    category: z.enum(SKILL_CATEGORIES),
     order: z.number(),
     tools: z.array(z.string()).default([]),
+    checklist: z.array(z.string()).default([]),
     video: video.optional(),
     walkthrough,
   }),
