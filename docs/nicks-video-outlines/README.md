@@ -17,9 +17,12 @@ Scripts start from Nick's draft takes: transcribe the footage (`transcribe <vide
 
 Nick's drafts of the individual skills videos listed in [Skills overview](02-skills-overview.md), in `skills/`.
 
-| Skill | Category | Status |
-|---|---|---|
-| [Low voltage safety](skills/low-voltage-safety.md) | Safety | Agreed |
+| Skill | Category | Status | Script |
+|---|---|---|---|
+| [Low voltage safety](skills/low-voltage-safety.md) | Safety | Agreed | First draft, from dictated take |
+| [Stripping wire](skills/stripping-wire.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
+| [Lever connectors](skills/lever-connectors.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
+| [Screw terminals](skills/screw-terminals.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
 
 ## Build-step breakdowns
 
