@@ -65,6 +65,7 @@ export const printedParts: PrintedSection[] = [
       // TODO: size to confirm (about 13 mm?) against the kit's DC jack nut, then model it.
       { id: 'wrench-dc-jack', name: 'DC jack wrench, for its nut', qty: 1 },
       { id: 'wrench-eccentric', name: 'Eccentric nut wrench, for the carriage wheels', qty: 1 },
+      { id: 't-nut-pick', name: 'T-nut pick, for lining up the rail\'s T-nuts', qty: 1 },
     ],
   },
 ];

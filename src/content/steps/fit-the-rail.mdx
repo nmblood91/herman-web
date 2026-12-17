@@ -4,6 +4,7 @@ summary: Seat the 1000 mm aluminum rail in the slots of the left and right gantr
 time: 30 min
 tools:
   - Hex keys
+  - The printed T-nut pick
 parts:
   - 1000 mm 2020 aluminum rail, with the carriage on it
   - The left and right gantry holders, rear and front
@@ -15,20 +16,22 @@ checklist:
   - The carriage was on the rail before the rail went into the holders
   - The motor end, the right-hand holder, is on the right
   - The rail sits in the slot of both gantry holder fronts
+  - Each T-nut was lined up under its fin hole with the T-nut pick
+  - The left cover is on the left and the right cover on the right
   - Each cover is on with 2 × M5×16, top and bottom, into T-nuts in the rail
-  - The rail doesn't move when pushed or twisted
+  - The carriage rolls the length of the rail and nothing shifts
 walkthrough:
   format: "camera"
   length: "4 min"
   beats:
-    - "Left and right: the motor end goes on the right"
-    - "The holder rears onto the shelf frame"
-    - "Four T-nuts into the rail's slots: one on top and one underneath at each end"
-    - "The rail into the slots of the holder fronts"
-    - "The covers over the rail, loosely first, then tightened evenly"
-    - "The push-and-twist test"
+    - "Before you start: the carriage on the rail, its adapter on and its eccentric nuts loose"
+    - "The carriage in the middle, and four T-nuts: top and bottom at each end"
+    - "The rail into the fins of the gantry holder fronts"
+    - "The T-nut pick lining each T-nut up with its fin hole"
+    - "The left and right covers, screws hand-tight until they catch, then all tightened"
+    - "Rolling the carriage to check it's all solid"
 skills:
-  - t-nuts-in-aluminum-extrusion
+  - mounting-the-v-slot-rail
 ---
 
 The watering carriage runs along a 1000 mm aluminum rail. The rail is held at each end by a printed **gantry holder**: it sits in a slot in the holder's **front**, and a **cover** clamps it there. The rail is already the exact length and the holders set its height, so there's nothing to measure or level.
@@ -44,14 +47,18 @@ Write the exact mounting procedure with photos: where on the VITTSJÖ frame each
 </Todo>
 
 1. **Fix the two holder rears to the shelf frame,** one M5×16 each, the right-hand one on the right.
-2. **Slide four T-nuts into the rail:** at each end, one into the slot on top and one into the slot underneath.
-3. **Seat the rail in the slots** of the left and right holder fronts.
-4. **Put each cover over the rail** and screw it on with 2 × M5×16, one on top and one underneath, into the T-nuts.
+2. **Slide the carriage to the middle** of the rail.
+3. **Slide four T-nuts into the rail:** at each end, one into the slot on top and one into the slot underneath.
+4. **Seat the rail in the slots** of the left and right holder fronts, between their fins.
+5. **Line up each T-nut with the printed T-nut pick.** It's shaped to push the T-nut along the slot until it sits right under the hole in the fin.
+6. **Put each cover over the rail.** The covers are a left and a right, so check you have the right one at each end. Screw each on with 2 × M5×16, one on top and one underneath, into the T-nuts. Only hand-tight for now, just until each one catches.
+7. **Tighten all four screws.**
+8. **Check it:** roll the carriage along the rail. Everything should feel solid, with nothing shifting.
 
 import railEndRender from '../../assets/guide/render-rail-end.png';
 
 <Photo src={railEndRender} caption="The rail's end in the slot of the left gantry holder front, with the cover over it and its two screws." />
 
 <Callout type="caution">
-Attach both covers loosely first, then tighten them evenly.
+Get all four screws started by hand before tightening any of them. A T-nut that isn't lined up won't catch.
 </Callout>

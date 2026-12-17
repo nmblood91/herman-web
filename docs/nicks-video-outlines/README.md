@@ -34,6 +34,7 @@ Nick's drafts of the individual skills videos listed in [Skills overview](02-ski
 | [Bridging a solder pad](skills/bridging-a-solder-pad.md) | Soldering iron | Draft | First draft, from dictated plan |
 | [Soldering a wire to a pad](skills/soldering-a-wire-to-a-pad.md) | Soldering iron | Draft | Part 2 of [the LED strip video](wire-the-led-strip.md) |
 | [Printing the parts](skills/printing-the-parts.md) | 3D printing | Draft | [The print the parts video](print-the-parts.md) |
+| [Mounting the V-slot rail](skills/mounting-the-v-slot-rail.md) | Mechanical | Draft | [The fit the rail video](fit-the-rail.md) |
 
 ## Build-step breakdowns
 
@@ -45,6 +46,7 @@ Build steps that get split into shorter sub-step videos. These belong to the gui
 | [The DC jack video](wire-the-dc-jack.md) (Wire the power) | Draft: one take, two skills, a free sample |
 | [The LED strip video](wire-the-led-strip.md) (Wire the LED strip) | Draft: one take, the pad soldering skill, a free sample |
 | [The print the parts video](print-the-parts.md) (Print the parts) | Draft: the printing skill, a free sample |
+| [The fit the rail video](fit-the-rail.md) (Fit the rail) | Draft: the rail skill, a free sample |
 
 ## Conventions
 
