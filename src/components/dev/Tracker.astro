@@ -1,0 +1,165 @@
+---
+// The progress tracker at /dev/tracker/: every video's four marks (scripted, filmed,
+// edited, on YouTube) and what's waiting on Nick, read from docs/TODO.md on each reload.
+import { readTodo, nextStage, STAGES, type TodoItem } from '../../lib/todo';
+
+const items = readTodo();
+const videos = items.filter((i) => i.video);
+const groups = [...new Set(videos.map((v) => v.group))];
+const pct = (a: number, b: number) => (b ? Math.round((100 * a) / b) : 0);
+const count = (vs: TodoItem[], key: (typeof STAGES)[number]['key']) => vs.filter((v) => v.marks[key]?.done).length;
+
+const scripted = count(videos, 'script');
+const posted = count(videos, 'YouTube');
+const headline = posted
+  ? `${posted} of ${videos.length} videos are on YouTube`
+  : `${scripted} of ${videos.length} videos scripted, nothing filmed yet`;
+const nextScript = videos.find((v) => v.group === 'Maker track' && !v.done);
+
+// Bar and dot colours, one per stage.
+const colour: Record<string, string> = { script: 'bg-leaf-200', filmed: 'bg-leaf-500', edited: 'bg-leaf-800', YouTube: 'bg-[#fec600]' };
+
+const waiting = ["Soon (Nick's priorities)", 'Measurements and facts (Nick)', 'Decisions (Nick)'].map((section) => {
+  const all = items.filter((i) => i.section === section && !i.video);
+  return { title: section.replace(/\s*\(.*\)$/, ''), open: all.filter((i) => !i.done), done: all.filter((i) => i.done).length };
+});
+---
+
+<div class="mx-auto max-w-5xl px-4 py-10">
+  <p class="mb-2 text-sm font-bold uppercase tracking-wide text-soil-500">Dev only · not in the built site</p>
+  <div class="mb-6 flex items-center gap-4">
+    <img src="/logo.svg" alt="" width="64" height="64" />
+    <div>
+      <h1 class="text-4xl font-bold text-leaf-900">{headline}</h1>
+      <p class="text-soil-700">
+        Read from <code>docs/TODO.md</code> each time you reload.{nextScript && <> Next script: {nextScript.num}. {nextScript.name}.</>}
+      </p>
+    </div>
+  </div>
+
+  <div class="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+    {
+      STAGES.map((s) => {
+        const n = count(videos, s.key);
+        return (
+          <div class="relative overflow-hidden rounded-xl border border-soil-100 bg-white p-4">
+            <p class="text-4xl font-bold text-leaf-900" style="font-family: var(--font-display)">
+              {n}
+              <span class="text-base font-normal text-soil-500"> of {videos.length}</span>
+            </p>
+            <p class="font-semibold text-soil-700">{s.label}</p>
+            <span class:list={['absolute bottom-0 left-0 h-1.5', colour[s.key]]} style={`width:${pct(n, videos.length)}%`} />
+          </div>
+        );
+      })
+    }
+  </div>
+
+  <h2 class="mb-3 text-2xl font-bold text-leaf-900">By track</h2>
+  <div class="mb-3 grid gap-3">
+    {
+      groups.map((g) => {
+        const vs = videos.filter((v) => v.group === g);
+        return (
+          <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 sm:grid-cols-[13rem_minmax(0,1fr)_auto]">
+            <span class="font-semibold">{g}</span>
+            <div class="relative order-3 col-span-2 h-4 overflow-hidden rounded-full bg-soil-100 sm:order-none sm:col-span-1">
+              {STAGES.map((s) => (
+                <span class:list={['absolute inset-y-0 left-0', colour[s.key]]} style={`width:${pct(count(vs, s.key), vs.length)}%`} title={`${s.label}: ${count(vs, s.key)} of ${vs.length}`} />
+              ))}
+            </div>
+            <span class="text-sm text-soil-500">{count(vs, 'script')}/{vs.length} scripted</span>
+          </div>
+        );
+      })
+    }
+  </div>
+  <p class="mb-10 flex flex-wrap gap-x-5 gap-y-1 text-sm text-soil-500">
+    {STAGES.map((s) => <span><span class:list={['mr-1.5 inline-block h-3 w-3 rounded-sm align-[-1px]', colour[s.key]]} />{s.label}</span>)}
+  </p>
+
+  <div class="mb-4 flex flex-wrap items-center gap-2">
+    <h2 class="mr-auto text-2xl font-bold text-leaf-900">Every video</h2>
+    {
+      [['all', 'All'], ['script', 'To script'], ['filmed', 'To film'], ['post', 'To edit or post']].map(([id, label]) => (
+        <button type="button" data-filter={id} aria-pressed={id === 'all' ? 'true' : 'false'} class="tracker-filter min-h-11 rounded-full border-2 border-leaf-700 px-4 font-semibold text-leaf-800 aria-pressed:bg-leaf-700 aria-pressed:text-white">
+          {label}
+        </button>
+      ))
+    }
+  </div>
+  <div class="mb-12 grid gap-8 md:grid-cols-2">
+    {
+      groups.map((g) => (
+        <section>
+          <h3 class="mb-2 border-b-4 border-[#fec600] pb-1 text-xl font-bold text-leaf-900">{g}</h3>
+          <ul>
+            {videos
+              .filter((v) => v.group === g)
+              .map((v) => {
+                const nx = nextStage(v);
+                const dates = STAGES.slice(1)
+                  .filter((s) => v.marks[s.key]?.date)
+                  .map((s) => `${s.label.toLowerCase()} ${v.marks[s.key].date}`)
+                  .join(' · ');
+                return (
+                  <li data-next={nx?.key ?? 'none'} class="grid grid-cols-[2rem_minmax(0,1fr)_auto_3rem] items-center gap-3 border-b border-soil-100 py-2">
+                    <span class="text-right font-semibold text-soil-500">{v.num}</span>
+                    <span class="font-semibold">
+                      {v.name}
+                      {v.note && <span class="block text-sm font-normal text-soil-500">{v.note}</span>}
+                      {dates && <span class="block text-sm font-normal text-leaf-600">{dates}</span>}
+                    </span>
+                    <span class="flex gap-1">
+                      {STAGES.map((s) => (
+                        <span
+                          class:list={['h-4 w-4 rounded-full border-2', v.marks[s.key]?.done ? [colour[s.key], 'border-transparent'] : 'border-soil-300']}
+                          title={`${s.label}${v.marks[s.key]?.date ? ' ' + v.marks[s.key].date : ''}${v.marks[s.key]?.done ? '' : ': not yet'}`}
+                        >
+                          <span class="sr-only">{s.label}: {v.marks[s.key]?.done ? 'done' : 'not yet'}</span>
+                        </span>
+                      ))}
+                    </span>
+                    <span class:list={['text-right text-sm font-semibold', nx ? 'text-soil-700' : 'text-leaf-600']}>{nx ? nx.verb : 'Done'}</span>
+                  </li>
+                );
+              })}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+
+  <h2 class="mb-4 text-2xl font-bold text-leaf-900">Waiting on Nick</h2>
+  <div class="grid gap-8 md:grid-cols-3">
+    {
+      waiting.map((w) => (
+        <section>
+          <h3 class="text-xl font-bold text-leaf-900">{w.title}</h3>
+          <p class="mb-2 text-sm text-soil-500">{w.open.length} open, {w.done} done</p>
+          <ul class="list-disc space-y-1.5 pl-5 text-[15px]">
+            {w.open.length ? w.open.map((i) => <li><strong>{i.name}</strong>{i.note && ` ${i.note}`}</li>) : <li>Nothing open.</li>}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.tracker-filter')];
+  const match: Record<string, (n: string) => boolean> = {
+    all: () => true,
+    script: (n) => n === 'script',
+    filmed: (n) => n === 'filmed',
+    post: (n) => n === 'edited' || n === 'YouTube',
+  };
+  function apply(id: string) {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
+    document.querySelectorAll<HTMLLIElement>('li[data-next]').forEach((li) => (li.hidden = !match[id](li.dataset.next!)));
+    localStorage.setItem('herman-tracker-filter', id);
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter!)));
+  const saved = localStorage.getItem('herman-tracker-filter');
+  if (saved && match[saved]) apply(saved);
+</script>

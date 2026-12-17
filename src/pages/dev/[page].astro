@@ -4,16 +4,19 @@
 //
 //   /dev/shots/   every video, photo, render and 3D model still to make, to tick off
 //                 while filming (the interactive `npm run shotlist`)
+//   /dev/tracker/ progress on every video (scripted, filmed, edited, on YouTube) and what's
+//                 waiting on Nick, read from docs/TODO.md on each reload
 
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ShotList, { type Kind, type ShotPage } from '../../components/dev/ShotList';
+import Tracker from '../../components/dev/Tracker.astro';
 import { tracks } from '../../data/tracks';
 import { marketingVideos } from '../../data/marketing';
 import { exploreVideos } from '../../data/explore';
 
 export function getStaticPaths() {
-  return import.meta.env.DEV ? [{ params: { page: 'shots' } }] : [];
+  return import.meta.env.DEV ? [{ params: { page: 'shots' } }, { params: { page: 'tracker' } }] : [];
 }
 
 const steps = await getCollection('steps');
@@ -78,6 +81,11 @@ for (const v of marketingVideos) {
 }
 ---
 
+{Astro.params.page === 'tracker' ? (
+<Base title="Tracker (dev)" noindex>
+  <Tracker />
+</Base>
+) : (
 <Base title="Shot list (dev)" noindex>
   <div class="mx-auto max-w-4xl px-4 py-10">
     <p class="mb-2 text-sm font-bold uppercase tracking-wide text-soil-500">Dev only · not in the built site</p>
@@ -91,3 +99,4 @@ for (const v of marketingVideos) {
     <ShotList client:load pages={pages} />
   </div>
 </Base>
+)}

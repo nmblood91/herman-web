@@ -16,55 +16,76 @@ Gathered 2026-12-17 from the guide's `<Todo>` notes, the video outlines' notes, 
 
 The pattern: Nick dictates a take, and Claude writes the script in `docs/nicks-video-outlines/` and fixes the step page to match.
 
+To see it all at a glance, run `npm run dev` and open `/dev/tracker/`.
+
+Each video line: the checkbox is the **script**, then three marks: **filmed**, **edited** and **YouTube** (posted). ☐ is not yet; when one is done, change it to ☑ and add the date, e.g. `filmed ☑ 2026-12-20`. Once a video is on YouTube, its id also goes in the step's frontmatter (or `src/data/explore.ts` for the Explore videos).
+
 ### Maker track
 
-- [x] 1. Prepare: [prepare.md](nicks-video-outlines/prepare.md) (2026-12-17; one video for both kits)
-- [ ] 2. Buy parts and electronics: [stub](nicks-video-outlines/buy-the-parts.md). A screen recording, no camera, so it can wait
-- [x] 3. Buy and assemble the VITTSJÖ: [assemble-the-shelf.md](nicks-video-outlines/assemble-the-shelf.md) (2026-12-17)
-- [x] 4. Print the parts and fit the inserts: [print-the-parts.md](nicks-video-outlines/print-the-parts.md)
-- [x] 5. Flash the motion board: the [Flashing a Pico](nicks-video-outlines/skills/flashing-a-pico.md) script
-- [x] 6. Flash the Pi's SD card: the [Flashing an SD card](nicks-video-outlines/skills/flashing-an-sd-card.md) script
-- [x] 7. Wire the board's screw terminals: [wire-the-screw-terminals.md](nicks-video-outlines/wire-the-screw-terminals.md) (2026-12-17)
-- [ ] 8. Wire the power, in the empty box (swapped with Install the boards, 2026-12-17): the DC jack part is [scripted](nicks-video-outlines/wire-the-dc-jack.md); the Wagos, fuse and busbar aren't
-- [ ] 9. Install the boards: now ends with the board's power leads into the busbar and the first power-up
-- [ ] 10. Install the sensor hub
-- [ ] 11. Fit the LED harness
-- [ ] 12. Install the software
-- [ ] 13. Set the sensor addresses
-- [ ] 14. Seal the sensors
-- [ ] 15. Wire and test the sensors
-- [x] 16. Wire the LED strip: [wire-the-led-strip.md](nicks-video-outlines/wire-the-led-strip.md)
-- [ ] 17. Stick the LED strip to the shelf
-- [ ] 18. Wire the home switch
-- [ ] 19. Build the gantry harness
-- [ ] 20. Wire the pump
-- [ ] 21. Build the carriage
-- [x] 22. Fit the rail: [fit-the-rail.md](nicks-video-outlines/fit-the-rail.md)
-- [ ] 23. Build the gantry: motor, home switch and idlers. Split into sub-steps, see [the plan](nicks-video-outlines/build-the-gantry.md)
-- [ ] 24. Mount the modules
-- [ ] 25. Route the cables and tube
-- [ ] 26. Connect the modules
-- [ ] 27. Set up the reservoir and tube
-- [x] 28. Fit and tension the belt: [tension-the-belt.md](nicks-video-outlines/tension-the-belt.md)
-- [ ] 29. First home
-- [ ] 30. Give Herman eyes
+- [x] 1. Prepare: [prepare.md](nicks-video-outlines/prepare.md) (2026-12-17; one video for both kits) · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 2. Buy parts and electronics: [stub](nicks-video-outlines/buy-the-parts.md). A screen recording, no camera, so it can wait · filmed ☐ · edited ☐ · YouTube ☐
+- [x] 3. Buy and assemble the VITTSJÖ: [assemble-the-shelf.md](nicks-video-outlines/assemble-the-shelf.md) (2026-12-17) · filmed ☐ · edited ☐ · YouTube ☐
+- [x] 4. Print the parts and fit the inserts: [print-the-parts.md](nicks-video-outlines/print-the-parts.md) · filmed ☐ · edited ☐ · YouTube ☐
+- [x] 5. Flash the motion board: the [Flashing a Pico](nicks-video-outlines/skills/flashing-a-pico.md) script · filmed ☐ · edited ☐ · YouTube ☐
+- [x] 6. Flash the Pi's SD card: the [Flashing an SD card](nicks-video-outlines/skills/flashing-an-sd-card.md) script · filmed ☐ · edited ☐ · YouTube ☐
+- [x] 7. Wire the board's screw terminals: [wire-the-screw-terminals.md](nicks-video-outlines/wire-the-screw-terminals.md) (2026-12-17) · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 8. Wire the power, in the empty box (swapped with Install the boards, 2026-12-17): starts by gluing the three Wagos into their marked recesses (+, − and L−, carved 2026-12-17); the DC jack part is [scripted](nicks-video-outlines/wire-the-dc-jack.md); the Wago gluing, fuse and busbar still need a take · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 9. Install the boards: now ends with the board's power leads into the busbar and the first power-up · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 10. Install the sensor hub · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 11. Fit the LED harness · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 12. Install the software · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 13. Set the sensor addresses · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 14. Seal the sensors · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 15. Wire and test the sensors · filmed ☐ · edited ☐ · YouTube ☐
+- [x] 16. Wire the LED strip: [wire-the-led-strip.md](nicks-video-outlines/wire-the-led-strip.md) · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 17. Stick the LED strip to the shelf · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 18. Wire the home switch · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 19. Build the gantry harness · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 20. Wire the pump · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 21. Build the carriage · filmed ☐ · edited ☐ · YouTube ☐
+- [x] 22. Fit the rail: [fit-the-rail.md](nicks-video-outlines/fit-the-rail.md) · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 23. Build the gantry: motor, home switch and idlers. Split into sub-steps, see [the plan](nicks-video-outlines/build-the-gantry.md) · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 24. Mount the modules · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 25. Route the cables and tube · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 26. Connect the modules · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 27. Set up the reservoir and tube · filmed ☐ · edited ☐ · YouTube ☐
+- [x] 28. Fit and tension the belt: [tension-the-belt.md](nicks-video-outlines/tension-the-belt.md) · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 29. First home · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] 30. Give Herman eyes · filmed ☐ · edited ☐ · YouTube ☐
 
 ### Ready track
 
 Shares Prepare and the final install with the Maker track. Its own steps:
 
-- [ ] Unpack the kit
-- [ ] Connect to Wi-Fi (waits on the Wi-Fi decision below)
+- [ ] Unpack the kit · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] Connect to Wi-Fi (waits on the Wi-Fi decision below) · filmed ☐ · edited ☐ · YouTube ☐
 
 ### Set up and care
 
-- [ ] Open the app
-- [ ] Mix the soil and calibrate the sensors
-- [ ] Set up your plants
-- [ ] Measure the pump
-- [ ] Set the lights
-- [ ] Turn on auto-watering
-- [ ] Routine care
+- [ ] Open the app · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] Mix the soil and calibrate the sensors · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] Set up your plants · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] Measure the pump · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] Set the lights · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] Turn on auto-watering · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] Routine care · filmed ☐ · edited ☐ · YouTube ☐
+
+### Explore and skill videos
+
+The videos that aren't a build step. A skill that's shot as part of a step video (the DC jack, the LED strip, Print the parts, Fit the rail, the belt, flashing the Pico and the SD card) is tracked on that step, not here.
+
+- [x] What is Herman? (Explore): [01-what-is-herman.md](nicks-video-outlines/01-what-is-herman.md) · filmed ☐ · edited ☐ · YouTube ☐
+- [x] Skills overview (Explore): [02-skills-overview.md](nicks-video-outlines/02-skills-overview.md) · filmed ☐ · edited ☐ · YouTube ☐
+- [x] Low voltage safety: [low-voltage-safety.md](nicks-video-outlines/skills/low-voltage-safety.md) · filmed ☐ · edited ☐ · YouTube ☐
+- [x] Stripping wire: [stripping-wire.md](nicks-video-outlines/skills/stripping-wire.md) · filmed ☐ · edited ☐ · YouTube ☐
+- [x] Lever connectors: [lever-connectors.md](nicks-video-outlines/skills/lever-connectors.md) · filmed ☐ · edited ☐ · YouTube ☐
+- [x] Screw terminals: [screw-terminals.md](nicks-video-outlines/skills/screw-terminals.md) · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] Heat shrink 101: [heat-shrink.md](nicks-video-outlines/skills/heat-shrink.md), waiting on Nick's take · filmed ☐ · edited ☐ · YouTube ☐
+- [x] Reading polarity and pin numbers: [reading-polarity-and-pin-numbers.md](nicks-video-outlines/skills/reading-polarity-and-pin-numbers.md) · filmed ☐ · edited ☐ · YouTube ☐
+- [x] Moving a wire between JST XH connectors: [moving-a-wire-between-jst-xh-connectors.md](nicks-video-outlines/skills/moving-a-wire-between-jst-xh-connectors.md) · filmed ☐ · edited ☐ · YouTube ☐
+- [x] Connecting to the Pi with SSH: [ssh-into-the-pi.md](nicks-video-outlines/skills/ssh-into-the-pi.md) · filmed ☐ · edited ☐ · YouTube ☐
+- [x] Setting heat-set inserts: [setting-heat-set-inserts.md](nicks-video-outlines/skills/setting-heat-set-inserts.md) · filmed ☐ · edited ☐ · YouTube ☐
+- [x] Bridging a solder pad: [bridging-a-solder-pad.md](nicks-video-outlines/skills/bridging-a-solder-pad.md) · filmed ☐ · edited ☐ · YouTube ☐
 
 ### Step videos and skill videos (decided 2026-12-17)
 
