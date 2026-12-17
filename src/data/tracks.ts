@@ -120,7 +120,7 @@ export const tracks: Track[] = [
     numberFrom: 0,
     tools: [
       { name: 'A desktop or laptop computer', note: 'with a USB-C cable and a microSD card reader, to flash the motion board and set up the Pi. Not needed with the Boards Pack' },
-      { name: 'A 3D printer', note: 'about 1 kg of PETG or PLA. Not needed with the Printed Parts Pack' },
+      { name: 'A 3D printer', note: 'about 1 kg of PLA. Not needed with the Printed Parts Pack' },
       { name: 'A soldering iron and solder', note: 'the sensor address pads, the LED strip cable, the DC jack and the pump leads. Not needed with the Boards, Sensor, Light and Gantry Packs' },
       { name: 'A heat-set insert tip', note: 'required: fits your soldering iron, to press in the threaded inserts. Not needed with the Printed Parts Pack' },
       { name: 'A heat gun', note: 'for heat shrink' },

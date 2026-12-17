@@ -1,6 +1,6 @@
 ---
 title: Print the parts and fit the inserts
-summary: Print every part from the download in PETG or PLA, then melt in the threaded inserts.
+summary: Print every part from the download in PLA, then melt in the threaded inserts.
 time: About 2–3 days of printing, then 1 hour of inserts
 tools:
   - A 3D printer
@@ -8,11 +8,11 @@ tools:
   - A heat-set insert tip that fits it
   - A heat-safe surface to work on
 parts:
-  - About 1 kg of PETG or PLA
+  - About 1 kg of PLA
   - Heat-set inserts from the hardware kit
 checklist:
   - Every part on the print list is printed
-  - Supports and brims are removed cleanly
+  - Any brims are removed cleanly
   - Each heat-set insert hole is clean and round
   - Every insert is flush and straight
   - A screw threads into each insert by hand without forcing
@@ -20,16 +20,16 @@ walkthrough:
   format: "camera + screen"
   length: "8 min"
   beats:
-    - "The print list and settings that come in the download"
-    - "Slicing one of the two heaviest parts"
-    - "Keeping the insert holes clean and round"
-    - "Removing supports and brims"
+    - "The printer you need, and the settings"
+    - "About 1 kg of PLA and 2–3 days of printing; PETG is optional"
+    - "No supports, and no orientation to think about"
+    - "The two-colour electronics box, and the lid in up to four colours"
     - "Every part laid out and checked against the list"
     - "Which parts take which inserts, long and short"
     - "One insert up close: set it on the hole, press straight down, stop flush"
     - "Checking each one with a screw by hand"
 skills:
-  - printing-petg
+  - printing-the-parts
   - setting-heat-set-inserts
 ---
 
@@ -47,27 +47,28 @@ Every part prints with the same settings:
 
 | Setting | Value |
 |---|---|
-| Material | PETG or PLA |
+| Material | PLA (PETG is optional) |
 | Nozzle | 0.4 mm |
 | Layer height | 0.2 mm |
 | Walls | 2 |
 | Infill | 15% gyroid |
-| Supports | Only where a part needs them |
+| Supports | None |
 | Bed | Every part fits a 256 × 256 mm bed |
 
+**No part needs supports**, and there's no orientation to work out: print each one lying the way it opens in the file. Expect about **2–3 days** of printing in all.
+
+## Colours
+
+Everything can be printed in **one colour**. A multi-colour printer is never needed. Two parts look better with more, and both work on a basic printer with a filament change:
+
+- **The electronics box rear.** Print its bottom 5 mm in a second colour: add a filament change (or a colour change on a multi-colour printer) at 5 mm, after layer 25. The holes in its floor stand out much better when you're wiring it, and it looks good too.
+- **The electronics box lid.** It's made to take up to **four colours**: the plate, the border and lettering, the inlays, and the white accents. On a multi-colour printer, give each its own filament. On a basic printer, use filament-change pauses, or print the accents in the same colour as the border, or print the whole lid in one colour.
+
 <Todo>
-Draft, to confirm before launch: name the parts that need supports, and give each part's print orientation. The two heaviest parts are the electronics holder rear and the right gantry holder rear.
+Give the lid's filament-change layers for a basic printer, and say whether the download is one 3MF with every part, a set of STLs, or both.
 </Todo>
 
-<Callout type="tip">
-**A two-colour box.** Print the bottom 5 mm of the electronics box rear in a second colour: add a filament change (or a colour change on a multi-colour printer) at 5 mm, after layer 25. The holes in its floor stand out much better when you're wiring it, and it looks good too.
-</Callout>
-
 <Shot kind="render" desc="All the printed parts laid out and labeled, as a check that nothing's missing." />
-
-<Callout type="tip">
-**PETG** copes better with warmth and damp near the plants. PLA works, but keep it out of direct sun.
-</Callout>
 
 <Callout type="caution">
 Print the insert holes at the sizes given. Once a part is printed, its holes can't be re-sized to take a different insert.
@@ -77,7 +78,7 @@ Print the insert holes at the sizes given. Once a part is printed, its holes can
 
 Heat-set inserts give the plastic parts strong metal threads. Each one is pushed in with a hot soldering iron, melting the plastic around it.
 
-1. Fit the **insert tip** to your iron and let it heat up fully. Always use the insert tip, never an ordinary one. It's the same for PLA and PETG.
+1. Fit the **insert tip** to your iron and let it heat up fully. Always use the insert tip, never an ordinary one.
 2. Sit the insert on its hole, the narrow end down.
 3. Press it straight down with the iron, slowly, letting the heat do the work. Stop when it's flush with the surface. Don't go deeper.
 4. Lift the iron straight away, and leave it to cool.

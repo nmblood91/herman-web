@@ -94,6 +94,7 @@
   - Connecting to the Pi with SSH (stops at logging in; the installer stays in "Install the software")
   - The DC jack video ("Wire the power"): one take that is both the "Soldering a wire to a terminal" and the "Insulating with heat shrink" skill videos, each starting at its own part
   - The LED strip video ("Wire the LED strip"): one take; the "Soldering a wire to a pad" skill plays it from the soldering
+  - The print the parts video ("Print the parts and fit the inserts", the printing half): the "Printing the parts" skill
   - Mounting the V-slot rail ("Fit the rail")
   - Tensioning the belt ("Build the gantry")
 
@@ -104,7 +105,7 @@
 - **For the site revamp,** after all the outlines are agreed (not before):
   - Change the skill categories to the six above. The site has Safety, Wiring, Software, and Printing and mechanical.
   - Add a "Flashing a Pico" skill. Today it's only the build step "Flash the motion board".
-  - Rename "Printing the parts in PETG" to make PLA the default, with PETG as an option.
+  - ~~Rename "Printing the parts in PETG" to make PLA the default, with PETG as an option.~~ Done 2026-12-17: now "Printing the parts".
   - Remove the "Tidy cable runs" skill, and take it off "Route the cables".
   - Remove the "Finding Herman on your network" skill, and take it off "Open the app" and "Power on and connect".
   - Remove the "Multimeter basics" skill, take it off the skill lists of "Wire the power", "Wire the limit switch" and "Wire the pump", and drop "using a multimeter" from the skills page description (`src/pages/skills/index.astro`).

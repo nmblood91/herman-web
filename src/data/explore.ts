@@ -44,7 +44,7 @@ export const exploreVideos: ExploreVideo[] = [
       'Safety and low-voltage electronics: stripping wire, lever connectors, screw terminals, heat shrink, polarity and pin numbers',
       'Computers and software: flashing the Pi and the Pico, and SSH',
       'The soldering iron: solder pads, wires to pads and terminals, heat-set inserts',
-      '3D printing in PLA (PETG optional), and the mechanical work: mounting the V-slot rail and tensioning the belt',
+      '3D printing in PLA, and the mechanical work: mounting the V-slot rail and tensioning the belt',
     ],
   },
 ];
