@@ -154,7 +154,7 @@ export const tracks: Track[] = [
       {
         title: 'Electronics box',
         description:
-          'The heart of Herman, built on the bench before anything else: flash the motion board and the Pi, wire the board\'s screw terminals and the pump\'s lever nuts, put both boards in the box, wire the power, fit the sensor hub and the LED harness, then install the software. With the Boards Pack, the whole box comes wired: you mount it and plug it together.',
+          'The heart of Herman, built on the bench before anything else: flash the motion board and the Pi, wire the board\'s screw terminals and the pump\'s lever nuts, wire the power in the empty box, put both boards in and power up, fit the sensor hub and the LED harness, then install the software. With the Boards Pack, the whole box comes wired: you mount it and plug it together.',
         modules: [
           {
             title: '',
@@ -163,8 +163,8 @@ export const tracks: Track[] = [
               'flash-the-pico',
               'flash-the-sd-card',
               'wire-the-screw-terminals',
-              'install-the-boards',
               'wire-the-power',
+              'install-the-boards',
               'install-the-branch-hub',
               'wire-the-box-harnesses',
               'install-the-software',

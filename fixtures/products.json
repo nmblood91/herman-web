@@ -202,8 +202,8 @@
         "flash-the-pico": "Your motion board arrives flashed. Skip this step.",
         "wire-the-screw-terminals": "Your motion board arrives with its power leads and pump leads fitted, and the pump's lever nuts on. Skip this step.",
         "flash-the-sd-card": "Your SD card arrives set up, with Herman installed. Push it into the Pi's slot and skip this step.",
-        "install-the-boards": "The 5-wire cable is in your Boards Pack, with the motion board. Fit it exactly as below.",
-        "wire-the-power": "Your supply, jack, main fuse and busbar arrive wired. Mount them in the box, then do the first power-up check at the end of this step.",
+        "install-the-boards": "The 5-wire cable is in your Boards Pack, with the motion board. Fit it exactly as below, then do the first power-up check at the end of this step.",
+        "wire-the-power": "Your supply, jack, main fuse and busbar arrive wired. Mount them in the box.",
         "install-the-branch-hub": "Your sensor hub arrives with its Dupont cable in the 5-pin block. Screw the hub down, then skip to Onto the Pi.",
         "wire-the-box-harnesses": "Your LED harness arrives made up, on the busbar's 2 A fuse and the board's RGB header. Check it against the list below and skip this step.",
         "install-the-software": "Your SD card arrives with Raspberry Pi OS and Herman installed. Skip to part 2, Check it's up."

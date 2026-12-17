@@ -25,8 +25,8 @@ The pattern: Nick dictates a take, and Claude writes the script in `docs/nicks-v
 - [x] 5. Flash the motion board: the [Flashing a Pico](nicks-video-outlines/skills/flashing-a-pico.md) script
 - [x] 6. Flash the Pi's SD card: the [Flashing an SD card](nicks-video-outlines/skills/flashing-an-sd-card.md) script
 - [x] 7. Wire the board's screw terminals: [wire-the-screw-terminals.md](nicks-video-outlines/wire-the-screw-terminals.md) (2026-12-17)
-- [ ] 8. Install the boards
-- [ ] 9. Wire the power: the DC jack part is [scripted](nicks-video-outlines/wire-the-dc-jack.md); the rest isn't
+- [ ] 8. Wire the power, in the empty box (swapped with Install the boards, 2026-12-17): the DC jack part is [scripted](nicks-video-outlines/wire-the-dc-jack.md); the Wagos, fuse and busbar aren't
+- [ ] 9. Install the boards: now ends with the board's power leads into the busbar and the first power-up
 - [ ] 10. Install the sensor hub
 - [ ] 11. Fit the LED harness
 - [ ] 12. Install the software
@@ -110,9 +110,11 @@ From step 7 on, a step video is a fast "what goes where" take, and each skill ge
 
 ## CAD and printing
 
+- [x] **Insert hole sizes** final: M3 Ø5.5, M4 Ø6.1, M5 Ø7.8, depths as before. The test block and every part updated, STEPs re-exported (2026-12-17).
+- [ ] **Insert length and outer Ø:** measure one of each with calipers for INSERTS.md.
 - [ ] **DC jack wrench:** model it once the nut size is known.
 - [ ] **Eccentric nut wrench:** size and model.
-- [ ] **T-nut pick:** move `tnut pick.stl` into `cad\prints` with the other parts, or export a STEP.
+- [x] **T-nut pick:** rebuilt in SolidCraft as `cad\T-nut pick.sc`, with `prints\T-nut pick.step` (2026-12-17). The old `tnut pick.stl` can go.
 - [ ] **Camera module mount** (paid add-on): design and weigh.
 - [ ] **Insert test block:** weigh it.
 - [ ] **Pot covers** and **support rings:** see Soon.

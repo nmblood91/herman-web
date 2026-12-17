@@ -25,7 +25,7 @@
 >
 > **[Screen: the settings table from the guide]**
 >
-> Here are the settings: a 0.4 millimeter nozzle, 0.2 millimeter layers, two walls, and 15 percent gyroid infill.
+> Here are the settings: a 0.4 millimeter nozzle, 0.2 millimeter layers, two walls, and 15 percent gyroid infill. *(new)* Two walls has always worked for me, but three gives the inserts a little more to grip.
 >
 > **[A 1 kg spool of PLA]**
 >
@@ -73,5 +73,6 @@ It's part of the guide, but also it should be, so this again should be a free sa
 
 - **No slicer walkthrough** (Nick, 2026-12-17). The screen part is just the settings.
 - **The download: 3MF, STLs, or both?** Nick is torn. My suggestion: both. One 3MF with every part laid out, the lid's four colour groups already split (`scripts/lid-3mf.cjs` makes that), and nothing to lose; and the STLs for anyone whose slicer or printer doesn't take Bambu 3MFs. The step has a to-do for it.
+- **Walls (Nick, 2026-12-17):** 2 has always worked, but 3 could be good, for more plastic around the inserts. The settings table says "2, or 3 for extra grip around the inserts".
 - **The lid's four groups,** from `scripts/lid-3mf.cjs`: the plate (purple), the border and lettering (yellow), the corner and side inlays (green), and the accents (white). On a basic printer the inlays need filament-change layers: a to-do in the step.
 - **Updated on the site (2026-12-17):** every PETG line is now PLA, with PETG optional in the settings table only; "Supports: None"; the supports and orientation to-do is closed; a Colours section has the box and the lid; the skill is renamed "Printing the parts" (`printing-the-parts.mdx`, was `printing-petg.mdx`).

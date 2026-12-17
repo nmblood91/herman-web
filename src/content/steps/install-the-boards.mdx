@@ -1,13 +1,15 @@
 ---
 title: Install the boards
-summary: Screw the motion board and the Raspberry Pi into the electronics box, and join them with the 5-wire cable.
+summary: Screw the motion board and the Raspberry Pi into the electronics box, join them with the 5-wire cable, and power up for the first time.
 time: 20 min
 tools:
   - Small Phillips screwdriver
+  - Multimeter (optional)
 parts:
   - The motion board, with its screw-terminal leads fitted
   - The Raspberry Pi, with its SD card in
-  - The printed electronics box (main electronics, rear)
+  - The electronics box, with the power wired
+  - 12 V power supply (5 A or more)
   - The 5-wire cable from the SKR Pico's box (or 5 female-to-female jumpers)
   - Screws from the hardware kit
 checklist:
@@ -16,6 +18,9 @@ checklist:
   - The 5-wire cable is straight, with no wires crossed
   - It's on the first five pins of the Pi header's outer row (pins 2, 4, 6, 8, 10)
   - The Pi has no other power supply connected
+  - The board's red POWER lead is in the +12 V Wago, and the black in the ground Wago
+  - The board's USB Power jumper is OFF
+  - At first power-up the board's light came on, then I unplugged the supply
 walkthrough:
   format: "camera"
   length: "4 min"
@@ -25,7 +30,11 @@ walkthrough:
     - "The Pi onto its standoffs, and the one standoff without a screw"
     - "The 5-wire cable: the pin map, and why a straight cable is right"
     - "Never adding the Pi's own USB power as well"
+    - "The board's power leads into the busbar, red to +12 V"
+    - "First power-up: the board's light, the optional 5 V check, then unplugging"
 skills:
+  - working-safely-with-12v
+  - lever-connectors
   - reading-polarity-and-pinouts
 ---
 
@@ -57,3 +66,22 @@ The two boards' pin orders already mirror each other, so a straight cable crosse
 <Callout type="warning">
 This cable powers the Pi. **Never plug the Pi's own USB power in as well.** Two supplies would be fighting each other.
 </Callout>
+
+## Power leads into the busbar
+
+The board's power leads were fitted in [Wire the board's screw terminals](../wire-the-screw-terminals/), and the busbar is waiting from [Wire the power](../wire-the-power/):
+
+- The **red** POWER lead into the **+12 V** Wago.
+- The **black** lead into the **ground** Wago.
+
+<Shot kind="still" desc="Both boards in the box, with the board's red and black power leads in the busbar." />
+
+<Callout type="warning">
+Follow the red lead from the board's **POWER +** to the +12 V Wago before you plug in the supply. Reversed 12 V can destroy the board. Make sure the **USB Power** jumper is off.
+</Callout>
+
+## First power-up
+
+Plug in the supply. The motion board's light comes on, and the Pi's lights start to flicker as it boots. If you have a multimeter, measure the board's **5V** and **GND** header pins: you should see about **4.9–5.1 V**.
+
+**Unplug the supply again** before the next step.
