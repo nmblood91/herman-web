@@ -17,9 +17,9 @@ parts:
   - The printed electronics box (main electronics, rear)
   - Heat shrink, two 1 in (25 mm) pieces for the jack's solder joints
 checklist:
+  - "The three Wagos are glued in their recesses: the 3-way in +, the 5-way in −, the other 3-way in L−"
   - A lead is soldered to each of the jack's lugs, red on +, and both joints are sealed in heat shrink
   - The DC jack is tight in the box's side wall
-  - The three Wagos are glued down in their places in the electronics box
   - The 5 A main fuse is between the jack and the busbar
   - The jack's + runs through the fuse into the +12 V Wago, and its − into the ground Wago
 walkthrough:
@@ -27,10 +27,10 @@ walkthrough:
   length: "6 min"
   beats:
     - "The power tree, from the supply to every branch"
+    - "Gluing the three Wagos into their marked recesses: + , − and L−"
     - "Which lug is + and which is −"
     - "Thinning the 14 AWG end so it loops through the lug, soldering it, and sealing it with heat shrink"
     - "The jack into the side wall, and tightening its nut with the printed wrench"
-    - "Gluing the three Wagos down"
     - "The main fuse between the jack and the busbar"
 skills:
   - working-safely-with-12v
@@ -51,6 +51,20 @@ Everything runs from one 12 V supply:
 ```
 
 This step wires the box's power up to the busbar, while the box is still empty and easy to work in. The boards go in next, in [Install the boards](../install-the-boards/), and their power leads go straight into the busbar. The LED branch comes later, in [Fit the LED harness](../wire-the-box-harnesses/).
+
+## Glue down the Wagos
+
+Start with the empty box. Its floor has three square recesses, one for each Wago, with a mark carved next to each:
+
+| Mark | Wago | What it's for |
+|---|---|---|
+| **+** | 3-way, lower right | the +12 V busbar |
+| **−** | 5-way, in the middle | the ground busbar |
+| **L−** | 3-way, in the left corner | the LED strip's grounds |
+
+Put a few drops of superglue in each recess and press its Wago in, levers facing up so you can work them. The marks stay visible beside the blocks, so you can tell + from − for good.
+
+<Shot kind="still" desc="The empty box floor with the three Wagos glued into their recesses, the carved +, − and L− marks beside them." />
 
 ## The DC jack
 
@@ -73,9 +87,9 @@ Push the jack through the 12 mm hole in the electronics box's side wall from the
 
 ## The busbar
 
-The busbar is two **Wago lever connectors**: a **3-way for +12 V** and a **5-way for ground**. A third Wago, a 3-way, sits beside them for the LED strip's grounds. Glue all three down in their places in the electronics box with a few drops of superglue, so they don't shift when you work the levers.
+The busbar is the two Wagos you glued down first: the **3-way (+)** for +12 V and the **5-way (−)** for ground. The **L−** Wago waits for the LED harness.
 
 1. **+12 V:** from the jack's + through the **5 A fuse** into the +12 V Wago.
 2. **Ground:** from the jack's − into the ground Wago.
 
-<Shot kind="still" desc="The empty box with the DC jack, the main fuse holder and the three glued Wagos, the jack's leads in the busbar." />
+<Shot kind="still" desc="The empty box with the DC jack, the main fuse holder and the three Wagos, the jack's leads in the busbar." />
