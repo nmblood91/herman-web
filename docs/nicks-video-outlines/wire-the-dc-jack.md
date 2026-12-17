@@ -11,9 +11,11 @@ One video, filmed straight through, that covers two skills. Each skill page play
 |---|---|---|
 | 1. Set up | heat shrink on, the end trimmed, looped and twisted | (the soldering skill starts here, at 0:00) |
 | 2. Solder | the joint | [Soldering a wire to a terminal](skills/soldering-a-wire-to-a-terminal.md) |
-| 3. Heat shrink | sealing the joint | [Insulating with heat shrink](skills/heat-shrink.md) |
+| 3. Heat shrink | sealing the joint | (the heat shrink skill gets its own video, "Heat shrink 101", 2026-12-17) |
 
 Two skills rather than one, so people can see which they already know: "I know heat shrink, but what's this soldering?" (Nick, 2026-12-17).
+
+**Update (2026-12-17):** this video stays the terminal soldering skill and a free sample, because the DC jack is the best example, like the belt. Heat shrink now gets its own short video, "Heat shrink 101", so part 3 here is just the build step.
 
 Once it's filmed, put its YouTube id and each part's start time in the two skill pages (`video: { id, start }` in `src/content/skills/`).
 

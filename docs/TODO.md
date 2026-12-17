@@ -24,7 +24,7 @@ The pattern: Nick dictates a take, and Claude writes the script in `docs/nicks-v
 - [x] 4. Print the parts and fit the inserts: [print-the-parts.md](nicks-video-outlines/print-the-parts.md)
 - [x] 5. Flash the motion board: the [Flashing a Pico](nicks-video-outlines/skills/flashing-a-pico.md) script
 - [x] 6. Flash the Pi's SD card: the [Flashing an SD card](nicks-video-outlines/skills/flashing-an-sd-card.md) script
-- [ ] 7. Wire the board's screw terminals
+- [x] 7. Wire the board's screw terminals: [wire-the-screw-terminals.md](nicks-video-outlines/wire-the-screw-terminals.md) (2026-12-17)
 - [ ] 8. Install the boards
 - [ ] 9. Wire the power: the DC jack part is [scripted](nicks-video-outlines/wire-the-dc-jack.md); the rest isn't
 - [ ] 10. Install the sensor hub
@@ -66,6 +66,14 @@ Shares Prepare and the final install with the Maker track. Its own steps:
 - [ ] Turn on auto-watering
 - [ ] Routine care
 
+### Step videos and skill videos (decided 2026-12-17)
+
+From step 7 on, a step video is a fast "what goes where" take, and each skill gets its own short video. Free samples are rare: the belt and the DC jack stay, because the build itself is the best example of each.
+
+- [x] The DC jack video stays the terminal soldering skill and a free sample (2026-12-17).
+- [ ] **Heat shrink 101:** a new short skill video showing a range of uses. *Nick: the take.*
+- [ ] After shooting, revisit the other one-take videos that also serve a skill: the LED strip (pad soldering), Print the parts, and Fit the rail. Decide whether each skill gets its own video, and which stay Explore sneak peeks.
+
 ### Skill scripts written without a take
 
 - [ ] Flashing a Pico: written from the build step. *Nick: record a take, or approve it as is.*
@@ -77,6 +85,7 @@ Shares Prepare and the final install with the Maker track. Its own steps:
 - [ ] **DC jack** lead lengths, and which lug is +.
 - [ ] **DC jack nut** size (about 13 mm?), so the printed wrench can be modelled.
 - [ ] **Screw terminal** lead lengths, from each terminal to its Wago or lever nut.
+- [x] **Ferruled leads:** four, two sets of two (Nick, 2026-12-17).
 - [ ] **Gantry harness** length, and how much to leave free at the box.
 - [ ] **LED strip** heat shrink size and length for the three joints.
 - [ ] **Sensor seal** heat shrink: the three sizes, their lengths and order, and how much cable end to leave free.

@@ -1,9 +1,9 @@
 # Skill: Insulating with heat shrink
 
-**Status:** No separate video. It's part 3 of [the DC jack video](../wire-the-dc-jack.md), from where the soldering ends. (Nick, 2026-12-17)
+**Status:** Its own short video, "Heat shrink 101", showing a range of uses (Nick, 2026-12-17). Waiting on Nick's take. Until then, the plan below is the old one, from when it was part 3 of [the DC jack video](../wire-the-dc-jack.md).
 **Category:** Low-voltage electronics
 **Tools:** a heat gun (required); heat shrink tubing
-**Free sample:** yes, as part of the DC jack video.
+**Free sample:** no. (The DC jack video, which still shows heat shrink on the jack, stays a free sample.)
 
 ## What it covers
 
