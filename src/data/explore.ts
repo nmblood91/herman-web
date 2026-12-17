@@ -41,7 +41,7 @@ export const exploreVideos: ExploreVideo[] = [
     beats: [
       'Every skill has a short, free video, with the tools it needs and a checklist',
       'The Ready Kit needs only a few; the Maker Kit needs them all, and each add-on takes some off',
-      'Safety and low-voltage electronics: stripping wire, lever connectors, screw terminals, heat shrink, the multimeter, polarity and pin numbers',
+      'Safety and low-voltage electronics: stripping wire, lever connectors, screw terminals, heat shrink, polarity and pin numbers',
       'Computers and software: flashing the Pi and the Pico, SSH, finding Herman on your network',
       'The soldering iron: solder pads, wires to pads, heat-set inserts',
       '3D printing in PLA (PETG optional), and the mechanical work: mounting the V-slot rail and tensioning the belt',

@@ -23,6 +23,7 @@ Nick's drafts of the individual skills videos listed in [Skills overview](02-ski
 | [Stripping wire](skills/stripping-wire.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
 | [Lever connectors](skills/lever-connectors.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
 | [Screw terminals](skills/screw-terminals.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
+| [Heat shrink](skills/heat-shrink.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
 
 ## Build-step breakdowns
 
