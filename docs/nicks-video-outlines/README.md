@@ -30,6 +30,8 @@ Nick's drafts of the individual skills videos listed in [Skills overview](02-ski
 | [Flashing a Pico](skills/flashing-a-pico.md) | Computers and software | Draft | First draft, from the build step |
 | [Soldering a wire to a terminal](skills/soldering-a-wire-to-a-terminal.md) | Soldering iron | Outline drafted | Waiting for Nick's take |
 | [Connecting to the Pi with SSH](skills/ssh-into-the-pi.md) | Computers and software | Draft | First draft, from the outline |
+| [Setting heat-set inserts](skills/setting-heat-set-inserts.md) | Soldering iron | Draft | First draft, from dictated plan |
+| [Bridging a solder pad](skills/bridging-a-solder-pad.md) | Soldering iron | Draft | First draft, from dictated plan |
 
 ## Build-step breakdowns
 
