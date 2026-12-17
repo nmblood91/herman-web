@@ -44,6 +44,8 @@
 >
 > Rule number two: never let a positive and a negative touch while the power is on. That causes a short, which is a big spark, and that's where the fire risk comes from.
 >
+> *(new)* And it's obvious, but keep water away from the electronics. Don't get it wet.
+>
 > **[The three fuses, each one highlighted as it's named]**
 >
 > We also use fuses for safety. A fuse is a purposeful weak link in the wire run. If there's a short and a big draw of electricity, the fuse blows and disconnects the circuit. Otherwise, the wire would heat up like an old light bulb until it catches fire. That's why we fuse at three spots: the main power, *(new)* at 5 amps, the LED strip at 2 amps, and the pump at 1 amp. That way, if one component fails, it can't damage the others. It just blows its own fuse and goes offline.
@@ -97,7 +99,7 @@ things to cool down, and then we can open up, dig in, and find what happened. So
 - **Cut to keep the video short (2026-12-17),** because the build steps already cover them where they matter:
   - The Pico's USB Power jumper: "Flash the Pico" and "Wire the power".
   - Never adding the Pi's own USB power: "Install the boards".
-  - Water stays below the electronics: "Before you start".
+  - ~~Water stays below the electronics: "Before you start".~~ Moved back in as one line after rule 2 (Nick, 2026-12-17): Prepare no longer mentions it, and it's obvious enough for one sentence. Cut it if it slows the video.
 
-  The site's skill summary still mentions the water rule, so drop it there in the revamp.
-- **For the site revamp:** rename the skill to "Low voltage safety", and give it the new beats above.
+  The site skill is updated (2026-12-17): renamed "Low voltage safety", with the beats above. Its file is still `working-safely-with-12v.mdx`.
+- ~~**For the site revamp:** rename the skill to "Low voltage safety", and give it the new beats above.~~ Done 2026-12-17.

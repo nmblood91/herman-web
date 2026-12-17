@@ -4,6 +4,8 @@ The videos people watch **before they buy**: what Herman is, the kits, and what 
 
 On the site, these videos live on the **Explore** page (`/explore/`). Their plans are in `src/data/explore.ts`: once a video is filmed, add its YouTube id there and the page plays it.
 
+Everything still open, across the videos, the guide, the CAD and the shop, is in [the to-do list](../TODO.md).
+
 Each outline starts as Nick's rough notes, gets checked against the site (product names, FAQ, kits), and is marked **Agreed** once Nick is happy with it. When all of them are agreed, they get merged with the guide's video plan into one list.
 
 | # | Video | Status | Script |
@@ -49,6 +51,7 @@ Build steps that get split into shorter sub-step videos. These belong to the gui
 | [The print the parts video](print-the-parts.md) (Print the parts) | Draft: the printing skill, a free sample |
 | [The fit the rail video](fit-the-rail.md) (Fit the rail) | Draft: the rail skill, a free sample |
 | [The belt video](tension-the-belt.md) (Fit and tension the belt) | Draft: the last build step, the belt skill, a free sample |
+| [The Prepare video](prepare.md) (Prepare) | Draft: one video for both kits |
 
 ## Conventions
 

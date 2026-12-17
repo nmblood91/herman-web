@@ -1,6 +1,6 @@
 ---
-title: "Working safely with 12 V"
-summary: "Unplug before you touch the wiring, what the fuses are for, and why water stays below the electronics."
+title: "Low voltage safety"
+summary: "Herman's 12 V, 5 V and 3.3 V, the two rules, what the fuses are for, and what to do if something shorts."
 category: "Safety"
 order: 10
 checklist:
@@ -11,11 +11,12 @@ walkthrough:
   format: "camera"
   length: "3 min"
   beats:
-    - "12 V won't give you a shock, but a short circuit can still melt wire and start a fire"
-    - "Unplugging at the wall before touching any wiring, every time"
-    - "What a fuse does, and why each branch has its own"
-    - "Water and electronics: the height rule the whole build follows"
-    - "What a short looks and smells like, and what to do"
+    - "How Herman is powered: 12 V, 5 V from the Pico, and 3.3 V for the sensors"
+    - "It can't really hurt you, but it can start a fire or fry a board"
+    - "Rule 1: unplug at the wall before you touch anything, every time"
+    - "Rule 2: never let a positive and a negative touch with the power on"
+    - "The three fuses: 5 A main, 2 A for the LED strip, 1 A for the pump"
+    - "If something shorts: unplug first, then find the cause"
 ---
 
-Herman runs on a 12 V supply. That is a low voltage, safe to touch, but a short circuit on it can carry enough current to heat a wire until it melts. Every wiring step assumes you have watched this one.
+Herman runs on a 12 V supply, with a 5 V side from the motion board and 3.3 V for the soil sensors. Low voltage can't really hurt you, but a short can start a fire or fry a board. Every wiring step assumes you have watched this one.
