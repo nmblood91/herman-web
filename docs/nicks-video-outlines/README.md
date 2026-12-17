@@ -26,6 +26,7 @@ Nick's drafts of the individual skills videos listed in [Skills overview](02-ski
 | [Heat shrink](skills/heat-shrink.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
 | [Reading polarity and pin numbers](skills/reading-polarity-and-pin-numbers.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
 | [Moving a wire between JST XH connectors](skills/moving-a-wire-between-jst-xh-connectors.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
+| [Flashing a Raspberry Pi SD card](skills/flashing-an-sd-card.md) | Computers and software | Draft | First draft, from dictated plan |
 
 ## Build-step breakdowns
 

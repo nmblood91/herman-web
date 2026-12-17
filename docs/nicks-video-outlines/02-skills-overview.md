@@ -89,6 +89,7 @@
 ## Notes
 
 - **Free samples from the build guide.** Some build-step videos are also free skills videos, a sneak peek of what the guide is like. So far:
+  - Flashing the Pi's SD card (build step "Flash the Pi's SD card", the same video one to one)
   - Flashing the Pico (build step "Flash the motion board")
   - Mounting the V-slot rail ("Fit the rail")
   - Tensioning the belt ("Build the gantry")
