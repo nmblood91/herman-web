@@ -6,35 +6,14 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Video from '../components/guide/Video.astro';
 import WalkthroughPlaceholder from '../components/guide/WalkthroughPlaceholder.astro';
-import { trackById } from '../data/tracks';
 import { exploreVideos, sneakPeeks } from '../data/explore';
 import { getProducts } from '../lib/shopify';
+import { skillsFor } from '../lib/skillPaths';
 
 const steps = new Map((await getCollection('steps')).map((s) => [s.id, s]));
 const skills = new Map((await getCollection('skills')).map((s) => [s.id, s]));
 const products = new Map((await getProducts()).map((p) => [p.handle, p]));
 const productName = (handle: string) => products.get(handle)?.title ?? handle;
-
-// The skills a kit's build uses, each with the add-ons whose steps use it
-// ('' for a step every builder does). The Printed Parts Pack isn't a module add-on in
-// tracks.ts (the guide just says to skip printing), so it's mapped here.
-const impliedAddOn: Record<string, string> = { 'print-the-parts': 'printed-parts' };
-// The set-up track comes after either build, so it counts for both kits.
-function skillsFor(trackId: string) {
-  const uses = new Map<string, Set<string>>();
-  for (const stage of [trackId, 'care'].flatMap((id) => trackById(id)!.stages))
-    for (const module of stage.modules)
-      for (const slug of module.steps) {
-        const addOn = module.addOn ?? impliedAddOn[slug] ?? '';
-        for (const ref of steps.get(slug)!.data.skills) {
-          if (!uses.has(ref.id)) uses.set(ref.id, new Set());
-          uses.get(ref.id)!.add(addOn);
-        }
-      }
-  return [...uses]
-    .map(([id, addOns]) => ({ skill: skills.get(id)!, addOns: addOns.has('') ? [] : [...addOns] }))
-    .sort((a, b) => a.skill.data.order - b.skill.data.order);
-}
 
 const list = (names: string[]) =>
   names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
@@ -44,12 +23,12 @@ const kits = [
   {
     handle: 'pre-wired-kit',
     lead: 'Every printed part comes made, and every module comes built and tested. If you can put together an IKEA shelf, you can build this.',
-    skills: skillsFor('prewired'),
+    skills: await skillsFor('prewired'),
   },
   {
     handle: 'maker-kit',
     lead: "You make it: the print files, a hardware kit, and the main electronics from the shopping list. You don't need a 3D printer: add the Printed Parts Pack. Each add-on takes some skills off the list.",
-    skills: skillsFor('diy'),
+    skills: await skillsFor('diy'),
   },
 ];
 
@@ -121,6 +100,14 @@ const [intro, skillsVideo] = exploreVideos;
             </article>
           ))
         }
+      </div>
+      <div class="mt-6 rounded-3xl border border-leaf-200 bg-leaf-50 p-6">
+        <h3 class="text-xl font-bold text-leaf-900">Not sure which?</h3>
+        <p class="mt-1 text-soil-700">
+          Rate each skill "I got this", "I think I could" or "Not for me", and we'll suggest a kit and the add-ons that
+          take the rest off your list.
+        </p>
+        <a class="btn btn-primary mt-4" href="/skills/">Find your path</a>
       </div>
     </section>
 

@@ -29,7 +29,7 @@ export const shoppingList: ShoppingSection[] = [
     id: 'rail',
     title: 'Rail',
     items: [
-      { id: 'rail-2020', name: '1000 mm 2020 aluminum rail', note: 'with a gantry plate', source: 'VBX.com' },
+      { id: 'rail-2020', name: '1000 mm 2020 aluminum rail', note: 'with a gantry plate', source: 'VXB.com, or a local store' },
       { id: 'cable-chain', name: 'S10 cable chain', note: '1 m', source: 'Amazon' },
     ],
   },

@@ -1,22 +1,38 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import SkillRating from '../../components/skills/SkillRating.tsx';
+import YourPath from '../../components/skills/YourPath.tsx';
+import { pathSkills, UNRATED } from '../../lib/skillPaths';
+import { getProducts } from '../../lib/shopify';
 
 // Public: these teach techniques, not the build, so anyone can watch them,
-// including someone deciding whether the Maker Kit is for them.
+// including someone deciding whether the Maker Kit is for them. Rating each
+// skill suggests a kit and add-ons (src/lib/recommend.ts).
 const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
 const steps = await getCollection('steps');
 const usedBy = (id: string) => steps.filter((s) => s.data.skills.some((r) => r.id === id)).length;
 const categories = ['Safety', 'Wiring', 'Printing and mechanical', 'Software'] as const;
+
+const allProducts = await getProducts();
+const products = allProducts.map((p) => ({ handle: p.handle, title: p.title, price: Number(p.price.amount) || 0 }));
+const currency = allProducts[0]?.price.currencyCode ?? 'USD';
+const showPrices = allProducts.every((p) => !p.priceLabel);
+const forPath = await pathSkills();
 ---
 
-<Base title="Skills videos" description="Short videos on the techniques the Herman build uses: wiring, using a multimeter, heat-set inserts, flashing an SD card and more.">
+<Base title="Skills videos" description="Short videos on the techniques the Herman build uses: wiring, soldering, heat-set inserts, flashing an SD card and more. Rate each one and we'll suggest a kit.">
   <div class="mx-auto max-w-5xl px-4 py-10">
     <h1 class="text-4xl font-bold text-leaf-900">Skills videos</h1>
     <p class="mt-3 max-w-2xl text-lg text-soil-700">
       Short videos on the techniques the build uses. Each guide step links to the ones it needs, so you can learn a
-      skill before you reach it. Which ones you need depends on your kit: <a href="/explore/#kits">see Explore</a>.
+      skill before you reach it. Not sure which kit suits you? Rate each skill as you go, and we'll suggest a path.
     </p>
+
+    <div class="mt-8" data-pagefind-ignore>
+      <YourPath client:load skills={forPath} products={products} currency={currency} showPrices={showPrices} />
+    </div>
+
     {
       categories.map((cat) => {
         const items = skills.filter((s) => s.data.category === cat);
@@ -26,14 +42,23 @@ const categories = ['Safety', 'Wiring', 'Printing and mechanical', 'Software'] a
             <h2 class="mb-3 text-2xl font-bold">{cat}</h2>
             <div class="grid gap-4 sm:grid-cols-2">
               {items.map((s) => (
-                <a href={`/skills/${s.id}/`} class="block rounded-2xl border border-soil-100 bg-white p-5 no-underline hover:border-leaf-300">
-                  <h3 class="font-bold text-leaf-900">{s.data.title}</h3>
-                  <p class="mt-1 text-sm text-soil-700">{s.data.summary}</p>
+                <div class="flex flex-col rounded-2xl border border-soil-100 bg-white p-5 hover:border-leaf-300">
+                  <h3 class="font-bold text-leaf-900">
+                    <a href={`/skills/${s.id}/`} class="no-underline">
+                      {s.data.title}
+                    </a>
+                  </h3>
+                  <p class="mt-1 flex-1 text-sm text-soil-700">{s.data.summary}</p>
                   <p class="mt-2 text-xs text-soil-500">
                     {s.data.video ? 'Video' : 'Video coming'} · about {s.data.walkthrough.length} · used in {usedBy(s.id)}{' '}
                     {usedBy(s.id) === 1 ? 'step' : 'steps'}
                   </p>
-                </a>
+                  {!UNRATED.has(s.id) && (
+                    <div class="mt-3" data-pagefind-ignore>
+                      <SkillRating client:visible skill={s.id} title={s.data.title} compact />
+                    </div>
+                  )}
+                </div>
               ))}
             </div>
           </section>
