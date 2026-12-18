@@ -196,7 +196,7 @@ of train of thought, but please try to get a good strip out of this.
 ## Notes
 
 - **Example cable:** 18 AWG red and black, the pump's gauge. The kit comes with the wire (Nick, 2026-12-17).
-- **Filmed takes (2026-12-17):** two full takes, both on 16 AWG wire. Nick plans to film it again from this script.
+- **Filmed takes (2026-12-17):** two full takes, both on 16 AWG wire, then take 3 (`stripping-wire_take3_raw`, 3:02) from the second draft, on 18 AWG in the 18 hole. **Take 3 is the keeper** (Nick, 2026-12-17); takes 1 and 2 are in the Recycle Bin. Trim for the edit: the "give yourself some lead" aside and "it's just wire"; no strand check was filmed.
 - **Strip length:** this video says only that it depends on the connection. The lever connector and screw terminal videos each show their own length.
 - **Fixed on the site (2026-12-17):** the beats said "18 AWG for power". They now list 14 AWG for the main power, 18 AWG for the pump, 20 AWG for the LED strip cable and 22 AWG for signals, as in the build steps.
 - **For the site revamp:** replace the beats with the outline above, and move the skill into the "Low-voltage electronics" category.

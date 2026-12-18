@@ -16,48 +16,118 @@
 
 ## Script
 
-**Status:** Second draft (2026-12-17), from Nick's take (`lever-connectors_raw`). Nick's own words from the take, cut down; lines marked *(new)* fill gaps. For the reshoot: about 1:45, down from the take's 4:20.
+**Status:** Third draft (2026-12-17), for take 3. Built from take 2 (`lever-connectors_take2_raw`), which had every beat; this keeps Nick's take 2 wording and drops the tangents. Lines marked *(new)* fill gaps. Aim for about 2:00, down from take 2's 3:57.
 
 > **[A Wago and a colored lever nut on the bench]**
 >
-> Lever connectors are another skill in low-voltage electronics. They're used to connect several different wires into one circuit. If you looked inside the outlets or switches in your house, you'd probably see wires joined with wire nuts. But for these thinner wires, and for ease of use, we're going to use Wagos, which is a brand of lever nut. And for the wiring harnesses, we'll use a more generic lever nut.
+> Lever connectors are another skill in low-voltage electronics. They're used to connect several different wires into one circuit. If you've ever looked inside the outlets or switches in your house, you'd probably see wires joined with wire nuts. But for these thinner wires, and for ease of use, we're going to use Wagos, which is a brand of lever nut. And for wiring harnesses, we'll use a more generic lever nut.
 >
-> **[A 5-slot and a 3-slot Wago, close on the side markings]**
+> **[The 5-slot and the 3-slot Wago, close on the side markings]**
 >
-> Let's get into the Wagos first. Here's one with five slots, and one with three. On the side, it says it takes AWG 24 to 12. That's a really big range of wires. You push the wire in, and this lever clamps it down onto the metal inside.
+> Let's get into the Wagos first. This is a Wago with five slots, and this one has three. On the side, it says each one takes AWG 24 through 12. That's a pretty big range, and it's one reason we're using them.
 >
-> **[A stripped wire held up to the 11 mm guide]**
+> **[Lever up, then a stripped wire held up to the 11 mm guide]**
 >
-> You'll also see 11 millimetres on the side. That's how much to strip. Hold your wire up to it. You don't want to be on the short side, and the long side gets messy too, so stick to the manufacturer's spec. The insulation should go right up into the slot.
+> Here's how they work. Pull the lever up and the slot opens. Over here you can see the 11: that's a guide for how much wire to strip. Don't go shorter than that.
 >
-> **[Close on Nick's hands: three red wires into the 3-slot Wago]**
+> **[Wire in, lever down, a tug]**
 >
-> Let's take three wires, like my positives, and put them all together. In bigger systems, this is called a busbar: one metal block that connects all the wires on the same circuit. Lever up, wire in, lever down. There's one, the middle slot, and the third. Now all three are connected.
+> Push the wire in until the insulation butts right up to the edge, and close it. Give it a tug: it's not going anywhere.
 >
-> **[A gentle tug on each wire]**
+> **[A thinner wire into the second slot, then a third; turn the Wago to show the metal bar on the back]**
 >
-> It's always a good idea to give each wire a little pull, not super hard, to make sure it's held.
+> Now say we want another wire on this circuit. This one's a different gauge, look how much thinner it is, but it goes in just the same. And a third. If we look on the back, we can see this metal bar. The levers clamp each wire down to that bar, and the bar carries the current between them. In bigger systems, that's called a busbar, and this works like one. In Herman's electronics box, we'll have one of the five-slots and two of the three-slots. *(new)* And two more three-slots up on the gantry, for the pump.
 >
-> **[Two generic lever nuts, then a wire into each side of one]**
+> **[Two generic lever nuts, then a wire into each side of one, and a tug]**
 >
-> Now the generic lever nuts. These take a wire from each side, so it's like a butt splice. This one doesn't have the strip guide, but it takes about the same. Put it in, you can feel it, lever down, and give it that pull. Nothing's coming out. Now these two wires are like one single wire. And unlike a crimp, which is permanent, you can easily take this apart.
+> Now these more generic lever nuts. Same idea, but the wires go in from two sides, so it only takes two wires. In electrical work, this is called a butt splice. Save your laughter for after class. *(new)* This one doesn't have the strip guide, but it takes about the same. Put them in, close the levers, and give it a pull. Now this is effectively one wire. And unlike a crimp, which is permanent, we can undo it.
 >
-> **[Three lever nuts slid together side by side]**
+> **[Three lever nuts slid together side by side, then the pair]**
 >
-> They also slide together. The metal inside doesn't connect; each one's still insulated by the plastic. But now three separate wires, like our LED strip's, become a wiring harness. Your car is full of wiring harnesses: groups of wires that come together, made so you can take them apart and work on them later.
+> These also lock together when you slide them in. The wires in each one aren't connected to each other, but they're organized together. We'll have two of these in Herman: a pair for the pump, and three for the LED strip. That's called a harness: two sets of wires that plug together. Your car is full of wiring harnesses, so if something breaks, you can just take it apart and replace it.
 >
 > **[Both connectors held up, wires in]**
 >
-> So that's it. Pretty simple stuff, and that's it for this skill.
+> Real easy-peasy stuff. That's it for this skill.
 
-### Changes from the take
+### Changes from take 2
 
-- **Cut:** the second slot ("my math me just speaking"), the five-slot repeat, and the repeated "the coolest thing about this".
-- **Moved:** the tug check now comes right after the first Wago demo, not before the strip length.
-- **"Wago", not "Wego":** say it "WAH-go".
+- **Cut:** "we don't really need a real bus bar right now" (2:02 to 2:15), "the order doesn't matter which one is which", and the ending's run-on into "welcome to lever connectors". Stop on "That's it for this skill".
+- **Added:** the pump's two 3-slots on the gantry, so the Wago count is complete, and a line saying the generic nut takes about the same strip length.
+- **Kept:** "save your laughter for after class".
 
 <details>
-<summary>Take transcript (lever-connectors_raw, 4:20)</summary>
+<summary>Take 2 transcript (lever-connectors_take2_raw, 3:57)</summary>
+
+```
+[00:00:01] Lever connectors are another skill in low voltage electronics.
+[00:00:05] They're used to connect several different wires into one circuit.
+[00:00:09] If you've ever looked inside the outlets or switches in your house, you'd probably see
+[00:00:12] wires joined with wire nuts. But for these thinner wires, and for ease of use, we're going to use
+[00:00:18] Wegos, which is a brand of lever nut. And for wiring harnesses, we will use a more generic
+[00:00:24] lever nut. So let's get into the Wegos first. So this is a Wego with five slots,
+[00:00:31] and down here's a Wego with three slots. On each side, it says,
+[00:00:40] there we go, it says each one can take a AWG 24 through 12, which is a pretty big range,
+[00:00:48] which is like I said, one reason we're using this. And so here's how they work. So this is the lever
+[00:00:55] you can pull up.
+[00:00:56] You can see this slot opens. So let's say we could take this wire and push it right in there.
+[00:01:05] And we close it. And then we can see a tug here, it's not going anywhere. So let's say we wanted
+[00:01:10] another wire to basically connect to this circuit. Well, right here, this is a different gauge,
+[00:01:15] look how much thinner that is. And over here, you can see the 11. It's a guide for how long to make
+[00:01:24] it the exposed.
+[00:01:26] The wire, you can see it butts up right to the edge. If you were to go in,
+[00:01:32] we'll put it in right here, close. And if we look on the back, we can see this metal bar.
+[00:01:39] And that's exactly what these levers are doing. We can see that the edge of the wires are right
+[00:01:43] there, but these levers clamp this wire down to this bar. And then this giant bar
+[00:01:50] distributes the electrical current. And so in bigger systems, you have entire bars. These are
+[00:01:56] called bus bars and you bolt every wire to it and this is going to act like our bus bar in a way
+[00:02:02] um this is obviously very low voltage so we don't really need a real bus bar right
+[00:02:08] now in this thing we're going to end up having one of these we're going to have two of these
+[00:02:15] and we'll get to that but here you can also see see we can include a third one and the order
+[00:02:20] doesn't matter which one is which really or at least not for this project but sets it for
+[00:02:26] way goes right let's get into these more generic lever nuts so here same idea but you can put in
+[00:02:31] from two sides and that being said you can only do two wires right so this is more you know ideal
+[00:02:37] for what in you know electricity is electric work i guess it's called a butt splice save your laughter
+[00:02:45] for after class butt splice and you can see right here
+[00:02:50] we now have these two connected so this is now effectively one wire so why that's really useful
+[00:02:56] is that we can undo it unlike a crimp which would be permanent what's useful about these two
+[00:03:03] is that these guys uh will lock together when you slide them in and now you know if i were to
+[00:03:11] wires here these these sets of wires won't be connected but they're organized together
+[00:03:17] and we'll have two examples of these where
+[00:03:20] we have a two and then we have a three for our led where we'll call this a harness and harnesses
+[00:03:26] are where two wires or two or two sets of wires come and plug together and inside your car it's
+[00:03:32] full of wire wiring harnesses under the hood inside the cab and everything but it's you know
+[00:03:37] and that's easy so that you know let's say something breaks you can just take that out
+[00:03:42] replace it if you want to put something together like you guys are you can put that together so
+[00:03:47] real easy peasy stuff for you guys so that's it for this video i hope you enjoyed it and i'll see you
+[00:03:50] right here welcome to lever connectors
+```
+
+</details>
+
+<details>
+<summary>Second draft script (filmed as take 2)</summary>
+
+> Lever connectors are another skill in low-voltage electronics. They're used to connect several different wires into one circuit. If you looked inside the outlets or switches in your house, you'd probably see wires joined with wire nuts. But for these thinner wires, and for ease of use, we're going to use Wagos, which is a brand of lever nut. And for the wiring harnesses, we'll use a more generic lever nut.
+>
+> Let's get into the Wagos first. Here's one with five slots, and one with three. On the side, it says it takes AWG 24 to 12. That's a really big range of wires. You push the wire in, and this lever clamps it down onto the metal inside.
+>
+> You'll also see 11 millimetres on the side. That's how much to strip. Hold your wire up to it. You don't want to be on the short side, and the long side gets messy too, so stick to the manufacturer's spec. The insulation should go right up into the slot.
+>
+> Let's take three wires, like my positives, and put them all together. In bigger systems, this is called a busbar: one metal block that connects all the wires on the same circuit. Lever up, wire in, lever down. There's one, the middle slot, and the third. Now all three are connected.
+>
+> It's always a good idea to give each wire a little pull, not super hard, to make sure it's held.
+>
+> Now the generic lever nuts. These take a wire from each side, so it's like a butt splice. This one doesn't have the strip guide, but it takes about the same. Put it in, you can feel it, lever down, and give it that pull. Nothing's coming out. Now these two wires are like one single wire. And unlike a crimp, which is permanent, you can easily take this apart.
+>
+> They also slide together. The metal inside doesn't connect; each one's still insulated by the plastic. But now three separate wires, like our LED strip's, become a wiring harness. Your car is full of wiring harnesses: groups of wires that come together, made so you can take them apart and work on them later.
+>
+> So that's it. Pretty simple stuff, and that's it for this skill.
+
+</details>
+
+<details>
+<summary>Take 1 transcript (lever-connectors_raw, 4:20)</summary>
 
 ```
 Lever connectors are another skill in the low voltage electronics. Lever
@@ -139,6 +209,6 @@ with my hand. Blah, blah, blah. Pretty easy. Keep it short.
 ## Notes
 
 - **Strip length, confirmed on camera (2026-12-17):** the Wagos' housing reads 11 mm and AWG 24 to 12. The generic lever nuts have no guide. Still to name: the Wago series and the lever nut brand.
-- **Filmed take (2026-12-17):** one full take, 4:20. Nick plans to film it again from this script.
+- **Filmed takes (2026-12-17):** one full take (4:20), then take 2 (`lever-connectors_take2_raw`, 3:57) from the second draft. Take 3 is to be filmed from the third draft.
 - **Cut to keep it short,** from the site's beats: seeing the copper through the clear window, and joining different wire sizes in one connector. Opening one to rework a connection is back in, as a line on the lever nuts.
 - **For the site revamp:** replace the beats with the outline above, add "Wire strippers" or a link to Stripping wire, and move the skill into the "Low-voltage electronics" category.
