@@ -1,7 +1,7 @@
 // Explore: the free videos on the Explore page (/explore/), for people
 // deciding whether to buy. The plans come from Nick's agreed outlines in
-// docs/nicks-video-outlines/. They're listed by the shot list (/dev/shots/,
-// `npm run shotlist`) and `npm run outline`, like the guide's own videos.
+// docs/nicks-video-outlines/. They're listed by the shot list
+// (`npm run shotlist`) and `npm run outline`, like the guide's own videos.
 //
 // Add `video` (a YouTube id) once a video is filmed: the page then plays it
 // instead of showing the plan.

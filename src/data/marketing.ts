@@ -1,5 +1,5 @@
-// The marketing videos still to make, for the dev shot list (/dev/shots/ and
-// `npm run shotlist`). Same shape as a guide page's `walkthrough:`.
+// The marketing videos still to make, for the shot list
+// (`npm run shotlist`). Same shape as a guide page's `walkthrough:`.
 
 export interface MarketingVideo {
   id: string;
