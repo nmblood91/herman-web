@@ -27,7 +27,7 @@ Nick's drafts of the individual skills videos listed in [Skills overview](02-ski
 | [Screw terminals](skills/screw-terminals.md) | Low-voltage electronics | Draft | Filmed: one full take, kept |
 | [Heat shrink](skills/heat-shrink.md) | Low-voltage electronics | Draft | Its own video, "Heat shrink 101": waiting on Nick's take |
 | [Reading polarity and pin numbers](skills/reading-polarity-and-pin-numbers.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
-| [Moving a wire between JST XH connectors](skills/moving-a-wire-between-jst-xh-connectors.md) | Low-voltage electronics | Draft | Second draft, from take 3: to film take 4 |
+| [Moving a wire between JST XH connectors](skills/moving-a-wire-between-jst-xh-connectors.md) | Low-voltage electronics | Draft | Filmed: take 4 is the keeper, with the animation |
 | [Flashing a Raspberry Pi SD card](skills/flashing-an-sd-card.md) | Computers and software | Draft | First draft, from dictated plan |
 | [Flashing a Pico](skills/flashing-a-pico.md) | Computers and software | Draft | First draft, from the build step |
 | [Soldering a wire to a terminal](skills/soldering-a-wire-to-a-terminal.md) | Soldering iron | Draft | Parts 1–2 of [the DC jack video](wire-the-dc-jack.md) |
