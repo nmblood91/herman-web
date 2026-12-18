@@ -19,6 +19,7 @@ export interface TodoItem {
   note: string;
   done: boolean; // the checkbox; for a video, its script
   video: boolean;
+  script?: string; // the dev page of its script (/dev/scripts/...), from the first link into nicks-video-outlines
   marks: Record<Stage, { done: boolean; date: string }>;
 }
 
@@ -50,7 +51,9 @@ export function readTodo(): TodoItem[] {
     const rest = t.replace(/^\d+\.\s+/, '');
     const ci = rest.indexOf(': ');
     const split = ci > 0 && ci < 60;
+    const link = m[2].match(/\]\(nicks-video-outlines\/([^)#]+)\.md/);
     items.push({
+      script: link ? `/dev/scripts/${link[1].toLowerCase()}/` : undefined,
       section,
       group,
       num,

@@ -1,0 +1,83 @@
+---
+// Dev-only: Nick's video outlines and scripts from docs/nicks-video-outlines/, one page each,
+// at /dev/scripts/<file>/ (and /dev/scripts/skills/<file>/). /dev/scripts/ is the index:
+// the folder's README, then every script. Left out of every build, like /dev/shots/.
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import DevNav from '../../../components/dev/DevNav.astro';
+
+export async function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  const all = await getCollection('scripts');
+  return [
+    { params: { slug: undefined }, props: { entry: all.find((e) => e.id === 'readme'), all } },
+    ...all.filter((e) => e.id !== 'readme').map((entry) => ({ params: { slug: entry.id }, props: { entry, all } })),
+  ];
+}
+
+interface Props {
+  entry?: CollectionEntry<'scripts'>;
+  all: CollectionEntry<'scripts'>[];
+}
+const { entry, all } = Astro.props;
+const isIndex = !Astro.params.slug;
+const rendered = entry ? await render(entry) : undefined;
+const Content = rendered?.Content;
+type Heading = { depth: number; text: string };
+const title = (e: CollectionEntry<'scripts'>) =>
+  (e.rendered?.metadata?.headings as Heading[] | undefined)?.find((h) => h.depth === 1)?.text ?? e.id;
+const groups = [
+  { label: 'Videos and steps', items: all.filter((e) => e.id !== 'readme' && !e.id.includes('/')) },
+  { label: 'Skills', items: all.filter((e) => e.id.startsWith('skills/')) },
+];
+// Where this page sits, so the browser script can resolve the markdown's relative links.
+const dir = isIndex ? '' : entry!.id.includes('/') ? entry!.id.slice(0, entry!.id.lastIndexOf('/') + 1) : '';
+---
+
+<Base title={`${isIndex ? 'Scripts' : entry ? title(entry) : 'Script'} (dev)`} noindex>
+  <div class="mx-auto max-w-4xl px-4 py-10">
+    <DevNav />
+    {!isIndex && <p class="mb-4 text-sm"><a href="/dev/scripts/">← All scripts</a> · <code>docs/nicks-video-outlines/{entry?.id}.md</code></p>}
+    {
+      isIndex && (
+        <div class="not-prose mb-10 grid gap-8 sm:grid-cols-2">
+          {groups.map((g) => (
+            <section>
+              <h2 class="mb-2 border-b-4 border-[#fec600] pb-1 text-xl font-bold text-leaf-900">{g.label}</h2>
+              <ul class="space-y-1">
+                {g.items.map((e) => (
+                  <li>
+                    <a href={`/dev/scripts/${e.id}/`} class="font-semibold">{title(e)}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      )
+    }
+    <article class="script prose max-w-none prose-headings:text-leaf-900 prose-a:text-leaf-700 prose-blockquote:font-normal prose-blockquote:not-italic" data-dir={dir}>
+      {Content && <Content />}
+    </article>
+  </div>
+</Base>
+
+<script>
+  // The scripts link to each other as relative .md files (skills/foo.md, ../TODO.md).
+  // Point those at their dev pages instead.
+  const article = document.querySelector<HTMLElement>('article.script');
+  if (article) {
+    const base = new URL(`/dev/scripts/${article.dataset.dir ?? ''}`, location.origin);
+    article.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((a) => {
+      const href = a.getAttribute('href')!;
+      if (/^[a-z]+:/i.test(href) || href.startsWith('#') || href.startsWith('/')) return;
+      const [file, hash = ''] = href.split('#');
+      if (!file.endsWith('.md')) return;
+      const url = new URL(file, base);
+      let path = url.pathname.replace(/\.md$/, '/');
+      if (/\/dev\/todo\/$/i.test(path)) path = '/dev/tracker/';
+      else if (/\/readme\/$/i.test(path)) path = '/dev/scripts/';
+      a.href = path.toLowerCase() + (hash ? `#${hash}` : '');
+    });
+  }
+</script>

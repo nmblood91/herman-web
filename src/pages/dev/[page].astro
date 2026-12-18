@@ -11,6 +11,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ShotList, { type Kind, type ShotPage } from '../../components/dev/ShotList';
 import Tracker from '../../components/dev/Tracker.astro';
+import DevNav from '../../components/dev/DevNav.astro';
 import { tracks } from '../../data/tracks';
 import { marketingVideos } from '../../data/marketing';
 import { exploreVideos } from '../../data/explore';
@@ -88,7 +89,7 @@ for (const v of marketingVideos) {
 ) : (
 <Base title="Shot list (dev)" noindex>
   <div class="mx-auto max-w-4xl px-4 py-10">
-    <p class="mb-2 text-sm font-bold uppercase tracking-wide text-soil-500">Dev only · not in the built site</p>
+    <DevNav />
     <h1 class="mb-2 text-4xl font-bold text-leaf-900">Shot list</h1>
     <p class="mb-6 text-soil-700">
       Every video, photo, render and 3D model the guide still needs, in guide order, then the Explore and marketing videos. It's read from each

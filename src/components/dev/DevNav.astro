@@ -1,0 +1,27 @@
+---
+// The links across the dev-only pages, shown at the top of each.
+const path = Astro.url.pathname;
+const links = [
+  ['/dev/tracker/', 'Tracker'],
+  ['/dev/scripts/', 'Scripts'],
+  ['/dev/shots/', 'Shot list'],
+];
+---
+
+<nav aria-label="Dev pages" class="mb-6 flex flex-wrap items-center gap-2 text-sm">
+  <span class="mr-1 font-bold uppercase tracking-wide text-soil-500">Dev only</span>
+  {
+    links.map(([href, label]) => (
+      <a
+        href={href}
+        class:list={[
+          'rounded-full border border-leaf-700 px-3 py-1 font-semibold no-underline hover:no-underline',
+          path.startsWith(href) ? 'bg-leaf-700 text-white' : 'text-leaf-800 hover:bg-leaf-50',
+        ]}
+        aria-current={path.startsWith(href) ? 'page' : undefined}
+      >
+        {label}
+      </a>
+    ))
+  }
+</nav>

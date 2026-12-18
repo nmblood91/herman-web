@@ -73,4 +73,11 @@ const faq = defineCollection({
   }),
 });
 
-export const collections = { steps, skills, faq };
+// Nick's video outlines and scripts (docs/nicks-video-outlines/), shown only by the
+// dev server at /dev/scripts/. Plain markdown with no frontmatter.
+const scripts = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './docs/nicks-video-outlines' }),
+  schema: z.object({}).passthrough(),
+});
+
+export const collections = { steps, skills, faq, scripts };

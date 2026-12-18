@@ -2,6 +2,7 @@
 // The progress tracker at /dev/tracker/: every video's four marks (scripted, filmed,
 // edited, on YouTube) and what's waiting on Nick, read from docs/TODO.md on each reload.
 import { readTodo, nextStage, STAGES, type TodoItem } from '../../lib/todo';
+import DevNav from './DevNav.astro';
 
 const items = readTodo();
 const videos = items.filter((i) => i.video);
@@ -26,7 +27,7 @@ const waiting = ["Soon (Nick's priorities)", 'Measurements and facts (Nick)', 'D
 ---
 
 <div class="mx-auto max-w-5xl px-4 py-10">
-  <p class="mb-2 text-sm font-bold uppercase tracking-wide text-soil-500">Dev only · not in the built site</p>
+  <DevNav />
   <div class="mb-6 flex items-center gap-4">
     <img src="/logo.svg" alt="" width="64" height="64" />
     <div>
@@ -106,7 +107,7 @@ const waiting = ["Soon (Nick's priorities)", 'Measurements and facts (Nick)', 'D
                   <li data-next={nx?.key ?? 'none'} class="grid grid-cols-[2rem_minmax(0,1fr)_auto_3rem] items-center gap-3 border-b border-soil-100 py-2">
                     <span class="text-right font-semibold text-soil-500">{v.num}</span>
                     <span class="font-semibold">
-                      {v.name}
+                      {v.script ? <a href={v.script}>{v.name}</a> : v.name}
                       {v.note && <span class="block text-sm font-normal text-soil-500">{v.note}</span>}
                       {dates && <span class="block text-sm font-normal text-leaf-600">{dates}</span>}
                     </span>
