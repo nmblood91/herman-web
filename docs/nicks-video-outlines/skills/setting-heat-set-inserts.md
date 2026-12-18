@@ -15,13 +15,60 @@ No tweezers, and no ordinary soldering tip: always the insert tip.
 1. **The tips.** A set of insert tips, one per insert size. They screw onto the iron. The tip is required: it centres the insert and pushes it in straight.
 2. **The test block and the inserts.** Three holes for each size, M3, M4 and M5, and the hardware kit has 3 spare inserts of each.
 3. **Heat up.** Plug in the iron with the right tip on and let it heat up.
-4. **Set three, slowly.** Narrow end down, straight down, letting the heat do the work. Stop flush: **don't go too deep.**
+4. **Set three, slowly.** Narrow end down, straight down, letting the heat do the work. Stop flush. A little too deep is fine (the screw still reaches it); not deep enough leaves a ledge.
 5. **Show the block.** One of them is set badly on purpose.
 6. **Fix the bad one.** It's easy.
 7. **Changing size.** Let the tip cool, then swap it for the next size. Most parts take only one size, but a few take more than one.
 8. **Safety.** The tip and the inserts can burn you.
 
 ## Script
+
+**Status:** Second draft (2026-12-18), for reshooting the first part. Nick's words from take 1, tightened; lines marked *(new)* fill gaps. Take 1 is kept from "this can burn you" (6:31) to the end. The tip swap is still to film.
+
+### Reshoot: the opening (new)
+
+> **[An insert up close, turning it to show the ridges]**
+>
+> This video is about heat-set inserts. They're threaded inserts, so you can use standard metric bolts to screw two printed pieces together. All those ridges are called knurls.
+>
+> **[The iron with an insert tip on it, held over the test block]**
+>
+> We use a soldering iron with a special tip to heat the insert and melt it into the printed part. The plastic flows all around the knurls, and when it cools down it locks the insert in, so you can screw right into the print.
+>
+> **[The iron, then the tip set]**
+>
+> You'll need a soldering iron. Mine's just a basic one, about 25 bucks. Any one works as long as you can unscrew the tip. And these insert tips are about five bucks on Amazon. Each one is for a different size of insert, M2 all the way up to M8.
+>
+> **[The three sizes of insert]**
+>
+> *(new)* Herman uses 38 inserts in all: 28 M4s, 6 M3s and 4 M5s. They all come in the hardware kit, so you don't have to buy bags of 100.
+>
+> **[The test block]**
+>
+> This is the test block, so you're not doing your first one on a real part. Print it, and the kit has three extras of each size for it.
+>
+> **[Screwing the M4 tip onto the iron, cold, then plugging it in]**
+>
+> We'll start with the M4s. Screw the M4 tip on while the iron's cold, then plug it in and let it heat up.
+>
+> **[Iron heating, talk over it]**
+>
+> You don't need to push down. Let the weight of the iron and the heat do the work. If you rush it, it'll go in sideways. I'll do the first two right, and the third one sideways on purpose, so I can show you how to fix it.
+
+*(Cut the wait for the heat-up, then take 1 from 6:31.)*
+
+### From take 1 (kept): safety, setting three, the fix
+
+Cut the temperature aside (6:14–6:31), the wait (4:27–6:09) and "that's the cool thing… easy tricks" (about 7:45–8:13).
+
+### Still to film: the tip swap
+
+> **[Iron cooled, swapping the M4 tip for the M3]**
+>
+> Once it's cooled down, switch the tip out for the next size. Most parts take only one size, but a few take more than one. *(Then the M3s and M5s, sped up.)*
+
+<details>
+<summary>First draft (2026-12-17)</summary>
 
 **Status:** First draft (2026-12-17), from Nick's dictated plan. Nick's own words where they fit; lines marked *(new)* fill gaps.
 
@@ -53,6 +100,8 @@ No tweezers, and no ordinary soldering tip: always the insert tip.
 >
 > To do the next size, let the tip cool down, then switch it out for the next one. Most printed parts only use one size of insert, but a few use more than one.
 
+</details>
+
 <details>
 <summary>Dictated plan</summary>
 
@@ -70,6 +119,9 @@ people this can burn you. also i will warn not to go too deep
 </details>
 
 ## Notes
+
+- **Take 1** (`setting-heat-set-inserts_raw`, 10:13, 2026-12-18): Nick will reshoot the opening. Kept from 6:31: the safety lines (unplug it when you're done, don't lay it on its own cord, with the burn marks shown), setting three, and the fix (back on the crooked one, push it straight; touch up the middle one). On camera: "a little too far is okay, still screws in; not far enough leaves a ledge". Nick (2026-12-18): a little deep is OK. The site now says so.
+- **Insert count**, from `src/data/printed.ts`: 38 in the build (28 M4, 6 M3, 4 M5), plus 9 for the test block (3 of each).
 
 - **How the bad one gets fixed** is Nick's to show. The script says "put the hot tip back on it, let it soften, and straighten it"; change the line to match what he does.
 - **No flattening** (Nick, 2026-12-17): pressing the insert flush with something flat is unnecessary. Cut from the build step "Print the parts" and the skill's beats.

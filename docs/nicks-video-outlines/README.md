@@ -32,7 +32,7 @@ Nick's drafts of the individual skills videos listed in [Skills overview](02-ski
 | [Flashing a Pico](skills/flashing-a-pico.md) | Computers and software | Draft | First draft, from the build step |
 | [Soldering a wire to a terminal](skills/soldering-a-wire-to-a-terminal.md) | Soldering iron | Draft | Parts 1–2 of [the DC jack video](wire-the-dc-jack.md) |
 | [Connecting to the Pi with SSH](skills/ssh-into-the-pi.md) | Computers and software | Draft | First draft, from the outline |
-| [Setting heat-set inserts](skills/setting-heat-set-inserts.md) | Soldering iron | Draft | First draft, from dictated plan |
+| [Setting heat-set inserts](skills/setting-heat-set-inserts.md) | Soldering iron | Filmed | Take 1 kept from the safety lines on; opening to reshoot, tip swap to film 
 | [Bridging a solder pad](skills/bridging-a-solder-pad.md) | Soldering iron | Draft | First draft, from dictated plan |
 | [Soldering a wire to a pad](skills/soldering-a-wire-to-a-pad.md) | Soldering iron | Draft | Part 2 of [the LED strip video](wire-the-led-strip.md) |
 | [Printing the parts](skills/printing-the-parts.md) | 3D printing | Draft | [The print the parts video](print-the-parts.md) |
