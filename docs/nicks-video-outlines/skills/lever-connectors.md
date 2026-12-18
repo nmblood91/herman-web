@@ -209,6 +209,6 @@ with my hand. Blah, blah, blah. Pretty easy. Keep it short.
 ## Notes
 
 - **Strip length, confirmed on camera (2026-12-17):** the Wagos' housing reads 11 mm and AWG 24 to 12. The generic lever nuts have no guide. Still to name: the Wago series and the lever nut brand.
-- **Filmed takes (2026-12-17):** one full take (4:20), then take 2 (`lever-connectors_take2_raw`, 3:57) from the second draft. Take 3 is to be filmed from the third draft.
+- **Filmed takes (2026-12-17):** one full take (4:20), then take 2 (`lever-connectors_take2_raw`, 3:57) from the second draft. Take 3 (`lever-connectors_take3_raw`, 3:47) from the third draft: it skips the Wago's 11 mm guide, which take 2 shows at 1:15 to 1:30. **Take 3 is the keeper** (Nick, 2026-12-17), with take 2's 11 mm shot cut in after the first wire; take 1 is in the Recycle Bin, and take 2 goes once that shot is in the edit. Trim: 2:01 to 2:08, the pause at 3:00 to 3:10, and the repeated endings (end about 3:23). Caption the Wago count: box 1 × 5-slot and 2 × 3-slot, pump 2 × 3-slot.
 - **Cut to keep it short,** from the site's beats: seeing the copper through the clear window, and joining different wire sizes in one connector. Opening one to rework a connection is back in, as a line on the lever nuts.
 - **For the site revamp:** replace the beats with the outline above, add "Wire strippers" or a link to Stripping wire, and move the skill into the "Low-voltage electronics" category.

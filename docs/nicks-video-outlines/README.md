@@ -23,7 +23,7 @@ Nick's drafts of the individual skills videos listed in [Skills overview](02-ski
 |---|---|---|---|
 | [Low voltage safety](skills/low-voltage-safety.md) | Safety | Agreed | First draft, from dictated take |
 | [Stripping wire](skills/stripping-wire.md) | Low-voltage electronics | Draft | Filmed: take 3 is the keeper |
-| [Lever connectors](skills/lever-connectors.md) | Low-voltage electronics | Draft | Third draft, from take 2: to film take 3 |
+| [Lever connectors](skills/lever-connectors.md) | Low-voltage electronics | Draft | Filmed: take 3 is the keeper, plus a shot from take 2 |
 | [Screw terminals](skills/screw-terminals.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
 | [Heat shrink](skills/heat-shrink.md) | Low-voltage electronics | Draft | Its own video, "Heat shrink 101": waiting on Nick's take |
 | [Reading polarity and pin numbers](skills/reading-polarity-and-pin-numbers.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
