@@ -121,6 +121,7 @@ people this can burn you. also i will warn not to go too deep
 ## Notes
 
 - **Take 1** (`setting-heat-set-inserts_raw`, 10:13, 2026-12-18): Nick will reshoot the opening. Kept from 6:31: the safety lines (unplug it when you're done, don't lay it on its own cord, with the burn marks shown), setting three, and the fix (back on the crooked one, push it straight; touch up the middle one). On camera: "a little too far is okay, still screws in; not far enough leaves a ledge". Nick (2026-12-18): a little deep is OK. The site now says so.
+- **M3 and M5 clips** (`setting-heat-set-inserts_m3_raw`, 2:40; `_m5_raw`, 2:05; 2026-12-18): each starts with the tip already swapped ("I've let the tips cool down, and now I have my M3 tip on"), so the swap itself isn't on camera. M3: three set, the bad one cranked straight, two touched up; "you can't really take them out… better off just reprinting". M5: the fewest in the build, thicker so they glide in slowly, keep the cord out of the way. Cut: "I might've even had the M2 in there" (end of M3), the wrong-tip aside and "if you bought the…" repeats (M5, about 0:54–1:14). M5 ends "we'll come back and test the pullout strengths".
 - **Insert count**, from `src/data/printed.ts`: 38 in the build (28 M4, 6 M3, 4 M5), plus 9 for the test block (3 of each).
 
 - **How the bad one gets fixed** is Nick's to show. The script says "put the hot tip back on it, let it soften, and straighten it"; change the line to match what he does.
