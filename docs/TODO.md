@@ -79,10 +79,10 @@ The videos that aren't a build step. A skill that's shot as part of a step video
 - [x] Low voltage safety: [low-voltage-safety.md](nicks-video-outlines/skills/low-voltage-safety.md) · filmed ☐ · edited ☐ · YouTube ☐
 - [x] Stripping wire: [stripping-wire.md](nicks-video-outlines/skills/stripping-wire.md) · filmed ☑ 2026-12-17 · edited ☐ · YouTube ☐
 - [x] Lever connectors: [lever-connectors.md](nicks-video-outlines/skills/lever-connectors.md) · filmed ☑ 2026-12-17 · edited ☐ · YouTube ☐
-- [x] Screw terminals: [screw-terminals.md](nicks-video-outlines/skills/screw-terminals.md) · filmed ☐ · edited ☐ · YouTube ☐
+- [x] Screw terminals: [screw-terminals.md](nicks-video-outlines/skills/screw-terminals.md) · filmed ☑ 2026-12-18 · edited ☐ · YouTube ☐
 - [ ] Heat shrink 101: [heat-shrink.md](nicks-video-outlines/skills/heat-shrink.md), waiting on Nick's take · filmed ☐ · edited ☐ · YouTube ☐
 - [x] Reading polarity and pin numbers: [reading-polarity-and-pin-numbers.md](nicks-video-outlines/skills/reading-polarity-and-pin-numbers.md) · filmed ☐ · edited ☐ · YouTube ☐
-- [x] Moving a wire between JST XH connectors: [moving-a-wire-between-jst-xh-connectors.md](nicks-video-outlines/skills/moving-a-wire-between-jst-xh-connectors.md) · filmed ☐ · edited ☐ · YouTube ☐
+- [x] Moving a wire between JST XH connectors: [moving-a-wire-between-jst-xh-connectors.md](nicks-video-outlines/skills/moving-a-wire-between-jst-xh-connectors.md) · filmed ☑ 2026-12-18 · edited ☐ · YouTube ☐
 - [x] Connecting to the Pi with SSH: [ssh-into-the-pi.md](nicks-video-outlines/skills/ssh-into-the-pi.md) · filmed ☐ · edited ☐ · YouTube ☐
 - [x] Setting heat-set inserts: [setting-heat-set-inserts.md](nicks-video-outlines/skills/setting-heat-set-inserts.md) · filmed ☐ · edited ☐ · YouTube ☐
 - [x] Bridging a solder pad: [bridging-a-solder-pad.md](nicks-video-outlines/skills/bridging-a-solder-pad.md) · filmed ☐ · edited ☐ · YouTube ☐

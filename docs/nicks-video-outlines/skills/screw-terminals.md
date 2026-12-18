@@ -51,6 +51,7 @@ don't over tighten. Pretty easy. I know I got a lot of words, but please cut tha
 
 ## Notes
 
+- **Filmed take (2026-12-18):** one full take (`screw-terminals_raw`, 2:42), kept. Trim for the edit: the ferrule crimper and speaker-system aside, and "we'll go over that later, in the guide".
 - **Flat-head,** confirmed by Nick (2026-12-17). The take said "Phillips flathead".
 - **All four screw-terminal leads come ferruled** (Nick, 2026-12-17): the two 14 AWG power leads and the two 18 AWG pump leads. Updated in the build step "Wire the board's screw terminals" and the shop's hardware kit description.
 - **Cut to keep it short,** from the site's beats: no bare copper showing outside the terminal, the tug test, and reading the + and − labels (Reading polarity covers that).

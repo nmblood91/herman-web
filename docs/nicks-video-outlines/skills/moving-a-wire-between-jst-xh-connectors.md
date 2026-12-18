@@ -14,31 +14,131 @@
 
 ## Script
 
-**Status:** First draft (2026-12-17), from Nick's dictated plan. Nick's own words where they fit; lines marked *(new)* fill gaps.
+**Status:** Second draft (2026-12-18), for take 4. Built from take 3 (`moving-a-wire-between-jst-xh-connectors_take3_raw`), keeping Nick's wording, with the warning from take 1. Lines marked *(new)* fill gaps. Aim for about 2:00, down from take 3's 4:57.
 
-> **[The SKR Pico, its small white connectors, then the limit switch plug]**
+> **[The SKR Pico, close on its white connectors; a 3-pin plug clicking onto one]**
 >
-> Some connectors, mostly on the Pico board, are JST XH connectors. For the limit switch, we need to reorder the individual wires in the connector housing. And this order matters: if it's wrong, it can fry the board. *(new)* The limit switch step shows exactly which wire goes where, and how to check it before you plug in.
+> For this video, I want to talk about JST XH connectors. This build is full of them, primarily on this board. Here you can see the pins, and the slot. Here's a 3-pin JST XH connector: see, it just clicks right in there.
 >
-> **[Nick holds up a very small flat-head screwdriver]**
+> **[The limit switch plug]**
 >
-> To do this, you need a very small flat-head screwdriver.
+> These connectors are really great, but we'll need to modify one, on the X limit switch. We'll have to reorder the wires in its housing, and this order matters: if it's wrong, we can fry the board. The limit switch step shows you exactly which wire goes where, so let's not worry about that for now.
 >
-> **[Macro on a contact out of its housing, the clip circled, then the housing's windows]**
+> **[Nick holds up the small flat-head screwdriver]**
 >
-> Each wire ends in a metal contact with a small clip on it. *(new)* The clip sits under a little window in the plastic housing.
+> *(new)* For this, you'll need a very small flat-head screwdriver, like the one in that electronics repair kit.
+>
+> **[Macro on one wire's contact, the flap side, then turned to show the tube]**
+>
+> Let's take one of these wires. On this side, there's a little piece of metal that flips out. That's going to be very crucial. If you look this way, you can see it's kind of a tube. That's what grips around the pin and makes the connection.
+>
+> **[The contact going into the housing, flap toward the window]**
+>
+> See how the housing has that extra slot? That's where this flap locks in. Push it in, you'll hear a click, and now it's not going to come out.
+>
+> **[A yellow wire in the wrong slot]**
+>
+> Now let's say we put this yellow one in the wrong slot. Simple mistake. This is the part that's tough, but really necessary for the limit switch.
 >
 > **[Close on the screwdriver in the window, then the wire sliding out]**
 >
+> Use this window to push that metal flap down. Then nothing's holding the wire in, and we can pull it out. It really helps to push the wire up to the top first, so the flat-head can get in there and push that flap down. It's kind of tough. You've got to practice a little bit.
+>
+> **[The screwdriver under the flat flap, prying it up]**
+>
+> Now this metal tip is pretty flat. Just take the screwdriver, push it under, and get that flap back up. There we go.
+>
+> **[The wire into its new slot, a click, a tug]**
+>
+> Now we push it into the slot we want, and hear that click. *(new)* Give it a little tug. We've switched the order.
+>
+> **[The finished plug in hand]**
+>
+> *(new)* There's a learning curve, and you can mangle a contact, so take your time. But with a little patience, you can do it. Easy peasy.
+
+### Changes from take 3
+
+- **Added the warning:** "this order matters: if it's wrong, we can fry the board", from take 1.
+- **Added the tool:** the small flat-head, before it's used.
+- **Cut the LED line** ("this is exactly what we're going to have to do for our LED"): the RGB plug comes made up in the kit.
+- **One removal, not two:** take 3 pulled the yellow wire out twice and said "push that down, nothing's holding it" three times.
+- **Added:** the tug check after reinserting, and the patience close from the first draft.
+
+<details>
+<summary>Take 3 transcript (moving-a-wire-between-jst-xh-connectors_take3_raw, 4:57)</summary>
+
+```
+For this video, I want to talk about JST-XH connectors.
+This build is full of them, primarily on this board.
+So, here you can see the pins that we need to connect, and the slot.
+So, here, let's say this is a 3-pin connector for JST-XH, see it just clicks right in there.
+So, these connectors are really great, but we will need to modify them, specifically on that X-Limit switch.
+We'll get into that more so, but I just want to talk about these connectors a little bit, as just a general prerequisite skill.
+So, here, let's take one of these wires.
+You can't really see very well, but on this side down here, there's a little piece of metal that flips out.
+That's going to be very crucial.
+If you look this way, you can see it.
+It's kind of a tube, and that's what grips around the pin, and then that's what makes a connection.
+So, if you wanted to wire this up, see how this has that extra slot at the bottom?
+Well, that's where this pin would go and lock in.
+So, see, we can just connect like this.
+And when you push, you'll hear a click, and then as you go like this, it's not going to come out.
+So, then we could take another one, for example, and this is exactly what we're going to have to do for our LED.
+So, we're going to take this data pin, there we go, right, but let's just say we accidentally did this wrong,
+and now we actually forgot, we wanted this yellow one over here, simple mistake.
+Well, so this is the actual skill that is tough, but really necessary for the limit switch.
+So, here, we're going to use this flat-head screw, and you can push in here,
+and remember that piece of metal that was flipped up, we're going to push that down,
+and then nothing's going to be holding it.
+So, we're going to push that down, and then nothing's going to be holding it.
+So, we're going to push that down, and then nothing's going to be holding this wire in, so we can take it out.
+So, let's see, so it's kind of tough, you got to practice a little bit.
+Push down in there, and this is where this flat is really important.
+Push down in there, still not good enough.
+So, sometimes you got to push this thing up to the top, and then you can get in there and really push that pin down.
+Okay, so let's say you wanted to change the order of this wire.
+Let's say you put the yellow one in here, or, for example, this was your limit switch,
+which we will need to rearrange the order of these.
+So let's say you want to remove the yellow, put it in this side.
+Well, that's where that little metal that flips up is where it comes into play.
+Because that's what holds this in here.
+So we're going to want to use this window right in here to go ahead and flatten that metal so we can pull this out.
+Then what we'll do is use this flathead to pry the metal back up and then reinsert it back into here.
+So this can be a little challenging, but it really helps if you can push this yellow one up to the top.
+And then use the flathead that really gets in there and push that thing down.
+See, we can pull it out.
+So now this metal tip down here is pretty flat.
+But what we can do real easy is just take our screwdriver and push it under.
+And we'll...
+We'll get that flap back up.
+See, there we go.
+So now we say we want it in this bottom one.
+Well, we're good.
+We have the flap up.
+We can push that guy in and hear that click.
+And we're good.
+We've switched the order.
+Easy peasy.
+```
+
+</details>
+
+<details>
+<summary>First draft script (from the dictated plan)</summary>
+
+> Some connectors, mostly on the Pico board, are JST XH connectors. For the limit switch, we need to reorder the individual wires in the connector housing. And this order matters: if it's wrong, it can fry the board. The limit switch step shows exactly which wire goes where, and how to check it before you plug in.
+>
+> To do this, you need a very small flat-head screwdriver.
+>
+> Each wire ends in a metal contact with a small clip on it. The clip sits under a little window in the plastic housing.
+>
 > Press the screwdriver into the clip to flatten it. Then you can ease the wire out.
 >
-> **[Prying the clip back up, then the wire going into a new slot]**
->
-> Once the wire is out, pry the clip back open with the screwdriver. Then slide the wire into the slot you want, *(new)* with the clip facing the window, until it clicks. Give it a little tug to make sure it's locked.
->
-> **[Back to Nick, the finished plug in hand]**
+> Once the wire is out, pry the clip back open with the screwdriver. Then slide the wire into the slot you want, with the clip facing the window, until it clicks. Give it a little tug to make sure it's locked.
 >
 > This is an important skill. There is a learning curve, and it is possible to mangle a contact. But with some care and patience, you can do it.
+
+</details>
 
 <details>
 <summary>Dictated plan</summary>
@@ -64,4 +164,5 @@ wire. But with some carefulness and patience, I think you can do it.
 - **"Pushing it out with the screwdriver"** in the take became "ease the wire out": the site's steps have you hold the clip down and pull the wire back gently.
 - **The LED plug comes made** (Nick, 2026-12-17): Nick builds the JST XH plug for the board's RGB header himself and sends it in the kit, with just data and ground fitted. So the limit switch is the only place builders use this skill.
 - **"Fry the board"** comes from the limit switch step's warning: a straight 3-pin cable puts the board's 5 V onto a 3.3 V input, and every press of the lever shorts 5 V to ground.
+- **Filmed takes (2026-12-18):** take 1 and take 2 are false starts (take 1 has the fry-the-board warning at 0:00 to 0:20); take 3 is a full take, 4:57. Take 4 is to be filmed from the second draft.
 - **For the site revamp:** replace the beats with the outline above; say in the intro that the limit switch is the one place the build uses it; list the made-up RGB plug in "Wire the box harnesses" and the hardware kit; move the skill into the "Low-voltage electronics" category.
