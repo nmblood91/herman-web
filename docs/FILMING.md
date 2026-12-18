@@ -4,7 +4,7 @@ How Nick's filmed takes get processed. Transcription runs on the **desktop** (RT
 
 ## Where the footage goes
 
-Nick drops each take in `C:\Users\BigCheese\Documents\herman\videos` on the desktop. When he says new footage is in, process every file that doesn't end in `_raw` yet.
+Nick drops each take in `C:\Users\Higgins\Desktop\herman video dump` on the desktop, phone clips with their `PXL_` names. He keeps only the takes he likes: when he names them, rename those and send the rest (false starts, silent clips, test photos) to the Recycle Bin. When he says new footage is in, process every file that doesn't end in `_raw` yet.
 
 ## For each new file
 

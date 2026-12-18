@@ -77,8 +77,8 @@ The videos that aren't a build step. A skill that's shot as part of a step video
 - [x] What is Herman? (Explore): [01-what-is-herman.md](nicks-video-outlines/01-what-is-herman.md) · filmed ☐ · edited ☐ · YouTube ☐
 - [x] Skills overview (Explore): [02-skills-overview.md](nicks-video-outlines/02-skills-overview.md) · filmed ☐ · edited ☐ · YouTube ☐
 - [x] Low voltage safety: [low-voltage-safety.md](nicks-video-outlines/skills/low-voltage-safety.md) · filmed ☐ · edited ☐ · YouTube ☐
-- [x] Stripping wire: [stripping-wire.md](nicks-video-outlines/skills/stripping-wire.md) · filmed ☐ · edited ☐ · YouTube ☐
-- [x] Lever connectors: [lever-connectors.md](nicks-video-outlines/skills/lever-connectors.md) · filmed ☐ · edited ☐ · YouTube ☐
+- [x] Stripping wire: [stripping-wire.md](nicks-video-outlines/skills/stripping-wire.md) · filmed ☑ 2026-12-17 · edited ☐ · YouTube ☐
+- [x] Lever connectors: [lever-connectors.md](nicks-video-outlines/skills/lever-connectors.md) · filmed ☑ 2026-12-17 · edited ☐ · YouTube ☐
 - [x] Screw terminals: [screw-terminals.md](nicks-video-outlines/skills/screw-terminals.md) · filmed ☐ · edited ☐ · YouTube ☐
 - [ ] Heat shrink 101: [heat-shrink.md](nicks-video-outlines/skills/heat-shrink.md), waiting on Nick's take · filmed ☐ · edited ☐ · YouTube ☐
 - [x] Reading polarity and pin numbers: [reading-polarity-and-pin-numbers.md](nicks-video-outlines/skills/reading-polarity-and-pin-numbers.md) · filmed ☐ · edited ☐ · YouTube ☐
@@ -115,7 +115,7 @@ From step 7 on, a step video is a fast "what goes where" take, and each skill ge
 - [ ] **Cable chain bracket:** its distance from the right end and the back edge, and its screws (size, length, pilot drill).
 - [ ] **Carriage wheels:** the order of wheel, spacer and nut, and the eccentric nuts' size.
 - [ ] **Lid** filament-change layers, for a printer without multicolour.
-- [ ] **Lever connector** strip lengths, checked on the real parts (and which Wago series and lever nut brand).
+- [ ] **Lever connector** strip lengths: Wago 11 mm, confirmed on camera 2026-12-17. Still to name: the Wago series and the lever nut brand.
 - [ ] **Hairdryer test:** does one shrink the heat shrink? Before saying it on camera.
 - [ ] **Buy the parts:** say the Pi 3 A+ is in production until 2030, or not? Does the hardware kit check belong here or in Unpack the kit?
 - [ ] **SSH:** check that `sudo apt update` doesn't ask for a password on the filmed Pi.
