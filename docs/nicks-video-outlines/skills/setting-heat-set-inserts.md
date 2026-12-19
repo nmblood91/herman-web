@@ -6,7 +6,7 @@
 **Filmed on:** the insert test block, not a real part
 **Tools:**
 - A soldering iron. Any iron works; it doesn't need a temperature setting.
-- **A heat-set insert tip that fits it. Required.** Amazon link to come.
+- **A heat-set insert tip that fits it. Required.** [The set Nick uses](https://www.amazon.com/dp/B0DPL9N5FW): M2 to M8 tips.
 
 No tweezers, and no ordinary soldering tip: always the insert tip.
 
@@ -131,4 +131,4 @@ people this can burn you. also i will warn not to go too deep
 - **Changed from the site's plan (Nick, 2026-12-17):** the insert tip is required, not "ideally"; no tweezers; no iron temperatures, since Nick's own iron has no setting; no ordinary tip shown or compared; no difference between PLA and PETG.
 - **The test block's holes** are three different diameters for each size (INSERTS.md: M3 5.5 / 5.6 / 5.7, M4 6.1 / 6.2 / 6.3, M5 7.8 × 3). That's for tuning the hole size in the CAD; the video doesn't need to mention it.
 - **Updated on the site (2026-12-17):** the skill's tools and beats, the build step "Print the parts and fit the inserts" (tools, the temperature line, the tweezers caution) and the Maker tools list.
-- **To do:** the Amazon link for the insert tip set, in the skill's tools and the Maker tools list.
+- **Done (2026-12-17):** the insert tip set's Amazon link is in the skill's tools, Print the parts and the Maker tools list.

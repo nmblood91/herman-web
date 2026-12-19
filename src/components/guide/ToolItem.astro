@@ -1,0 +1,24 @@
+---
+// One line of a step's or skill's tool list. A tool may end in a markdown
+// link, "A heat-set insert tip ([buy](https://...))": the link becomes a real one.
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+const parts = text.split(/(\[[^\]]+\]\([^)\s]+\))/);
+---
+
+<li>
+  {
+    parts.map((p) => {
+      const m = p.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+      return m ? (
+        <a href={m[2]} class="underline" rel="noopener sponsored" target="_blank">
+          {m[1]}
+        </a>
+      ) : (
+        p
+      );
+    })
+  }
+</li>

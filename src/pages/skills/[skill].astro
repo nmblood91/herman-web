@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Callout from '../../components/guide/Callout.astro';
+import ToolItem from '../../components/guide/ToolItem.astro';
 import Shot from '../../components/guide/Shot.astro';
 import Todo from '../../components/guide/Todo.astro';
 import Photo from '../../components/guide/Photo.astro';
@@ -47,7 +48,7 @@ const usedIn = users.filter(({ step }) => (seen.has(step.id) ? false : (seen.add
       d.tools.length > 0 && (
         <div class="mb-6 rounded-2xl border border-soil-100 bg-white p-4">
           <h2 class="mb-2 font-bold">You'll need</h2>
-          <ul class="list-disc space-y-1 pl-5 text-sm">{d.tools.map((t) => <li>{t}</li>)}</ul>
+          <ul class="list-disc space-y-1 pl-5 text-sm">{d.tools.map((t) => <ToolItem text={t} />)}</ul>
         </div>
       )
     }

@@ -145,7 +145,7 @@ From step 7 on, a step video is a fast "what goes where" take, and each skill ge
 Each of these is a `<Todo>` on the page. Most need photos or measurements from the real build.
 
 - [ ] **Assemble the shelf:** which screw stays out, with a photo (Nick, once he has the VITTSJÖ). Fitting the support rings, once they exist.
-- [ ] **Prepare:** a buy link for each tool. (The heat-set insert tip's Amazon link is the first one needed.)
+- [ ] **Prepare:** a buy link for each tool. (Heat-set insert tip done 2026-12-17: amazon.com/dp/B0DPL9N5FW.)
 - [ ] **Buy the parts:** a link for each part, in `src/data/shopping.ts`.
 - [ ] **Unpack the kit:** the final packing list, with a photo of each hardware bag.
 - [ ] **Build the carriage:** the wheel assembly, with photos.

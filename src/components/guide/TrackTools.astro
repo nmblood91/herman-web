@@ -18,6 +18,12 @@ const { track } = Astro.props;
             <span>
               <strong>{t.name}</strong>
               {t.note && <span class="text-soil-700">: {t.note}</span>}
+              {t.url && (
+                <>
+                  {' '}
+                  <a href={t.url} class="text-sm underline" rel="noopener sponsored" target="_blank">Where to buy</a>
+                </>
+              )}
             </span>
           </li>
         ))}

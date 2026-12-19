@@ -67,7 +67,7 @@ We don't have to have anything about the water away from the electronics. I gues
   - It has a new section, "What you buy besides the kit": the shelf (about $80), the rail (about $50), the Maker's electronics, cable chain and filament, the jug, and pots and soil, with a link to the soil profiles.
   - The checklist has lines for those purchases.
   - The safety skill is now "Low voltage safety", with the agreed beats. The water rule is one line in its script.
-- **Tool links:** the tool lists have no links yet. The step has a Todo; Nick to supply where to buy each tool (the heat-set insert tip's Amazon link is already pending).
+- **Tool links:** the tool lists have no links yet. The step has a Todo; Nick to supply where to buy each tool (the heat-set insert tip's link is in, 2026-12-17).
 - **Still open on the page:** the VITTSJÖ's footprint and height and the clearance around it; how Printed Parts Pack and Ready Kit buyers choose colours, and which colours are offered.
 - **To do soon (Nick, 2026-12-17): 3D printed pot covers.** Covers for the four pots, to make them look good. They belong in the commercial too.
 - **To do soon (Nick, 2026-12-17): 3D printed support rings.** Rings that sit between the floor and the bottom shelf as extra support, because full pots get heavy.

@@ -27,6 +27,8 @@ export interface Tool {
   name: string;
   // What it's for, or when you can do without it.
   note?: string;
+  // Where to buy it.
+  url?: string;
 }
 
 export interface Track {
@@ -124,7 +126,7 @@ export const tracks: Track[] = [
       { name: 'A desktop or laptop computer', note: 'with a USB-C cable and a microSD card reader, to flash the motion board and set up the Pi. Not needed with the Boards Pack' },
       { name: 'A 3D printer', note: 'about 1 kg of PLA. Not needed with the Printed Parts Pack' },
       { name: 'A soldering iron and solder', note: 'the sensor address pads, the LED strip cable, the DC jack and the pump leads. Not needed with the Boards, Sensor, Light and Gantry Packs' },
-      { name: 'A heat-set insert tip', note: 'required: fits your soldering iron, to press in the threaded inserts. Not needed with the Printed Parts Pack' },
+      { name: 'A heat-set insert tip', note: 'required: fits your soldering iron, to press in the threaded inserts. Not needed with the Printed Parts Pack', url: 'https://www.amazon.com/dp/B0DPL9N5FW' },
       { name: 'A heat gun', note: 'for heat shrink' },
       { name: 'The tools IKEA lists for the VITTSJÖ' },
       { name: 'Spray paint', note: 'optional, any kind, to paint the frame to your color scheme' },
