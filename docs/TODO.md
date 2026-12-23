@@ -140,6 +140,12 @@ From step 7 on, a step video is a fast "what goes where" take, and each skill ge
 - [ ] **Camera module mount** (paid add-on): design and weigh.
 - [ ] **Insert test block:** weigh it.
 - [ ] **Pot covers** and **support rings:** see Soon.
+- [ ] **Customizer: the lid stays white in the Water and Motor end views** (found 2026-12-22). The box lid shows in those two shots, but only Face and Whole planter get masks for the lid's raised parts, so the "Herman" lettering, border and inlays never take a colour. *Do on the laptop, which has the CAD (`Documents\herman\cad`).* Steps:
+  1. Add `water` and `motor` to `lidViews` in `scripts/color-preview.cjs`, and set `lid: true` on both views in `src/data/colors.ts`.
+  2. Open `cad\renders\assembly-renders.sc`, update links, take a checkpoint, and run `node scripts/color-preview.cjs batches <folder>`.
+  3. With the `water` and `motor` cameras from `scripts/guide-renders.json`, render all five passes for each view: `base`, `a`, `b`, `c` and `d`. Do all five, not just `c` and `d`, so the masks line up with the base images if any part has changed since 16 Dec. Restore the checkpoint afterwards.
+  4. Run `node scripts/color-preview.cjs images <folder>`. The script's `images` step reads all four views' renders, so first copy the existing `hero` and `face` renders into that folder or re-render those two as well. Then check `/customize/` with a few lid styles.
+- [ ] **One home for the CAD across the desktop and laptop** (2026-12-22). The CAD lives only on the laptop. SolidCraft on the desktop can read only inside `C:\Users\Higgins\Craft`. Idea: a synced `C:\Users\Higgins\Craft\herman-cad` at the same path on both machines (OneDrive or Syncthing), so the render scene's links still work. Never have the same `.sc` file open on both machines. Then update the path in `docs/renders.md`.
 
 ## Guide pages: photos and missing detail
 
