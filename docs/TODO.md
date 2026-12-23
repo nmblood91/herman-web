@@ -111,7 +111,7 @@ From step 7 on, a step video is a fast "what goes where" take, and each skill ge
 - [ ] **Gantry harness** length, and how much to leave free at the box.
 - [ ] **LED strip** heat shrink size and length for the three joints.
 - [ ] **Sensor seal** heat shrink: the three sizes, their lengths and order, and how much cable end to leave free.
-- [ ] **VITTSJÖ** footprint and height, and the clearance Herman needs around it.
+- [ ] **VITTSJÖ** footprint and height, and the clearance Herman needs in front and above. Side to side: at least 45 in for the shelf and the jug (Nick, 2026-12-23; in Before you start).
 - [ ] **Rail** height above the bottom shelf, and where each holder rear screws to the frame.
 - [ ] **Cable chain bracket:** its distance from the right end and the back edge, and its screws (size, length, pilot drill).
 - [ ] **Carriage wheels:** the order of wheel, spacer and nut, and the eccentric nuts' size.
@@ -170,7 +170,7 @@ Each of these is a `<Todo>` on the page. Most need photos or measurements from t
 
 - [ ] **Routine care** says updates are an SSH command and asks whether the app needs an update button. GreenThumb's ROADMAP says the .deb package and the **Hold to update** button exist (2026-12-10). Rewrite the step to match.
 - [ ] **Install the software** may also need updating for the package.
-- [ ] **The guide renders show a white bottom board** (2026-12-23). IKEA stopped selling the VITTSJÖ with a white board, so the customizer now always shows dark brown. The six guide renders use the guide scene, where the board is set back to white (`docs/renders.md`). Reshoot them with the board brown, and change the guide scene in `docs/renders.md` and `scripts/guide-renders.json` to match.
+- [x] **The guide renders show a white bottom board** (2026-12-23; done 2026-12-23, renders in `cad\renders\reshoot\guide-1223`). IKEA stopped selling the VITTSJÖ with a white board, so the customizer now always shows dark brown. The six guide renders use the guide scene, where the board is set back to white (`docs/renders.md`). Reshoot them with the board brown, and change the guide scene in `docs/renders.md` and `scripts/guide-renders.json` to match.
 - [ ] **GreenThumb PRINTED_PARTS.md** print settings say "PLA or PETG" and "supports only where a part needs them". The guide now says PLA, no supports.
 
 ## Shop and pricing
