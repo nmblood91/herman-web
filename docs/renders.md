@@ -13,8 +13,8 @@ All shots are rendered from a **copy** of `Documents\herman\cad\herman assembly.
   - a 2 L reservoir on the floor beside the right end
   - a soil sensor per pot: a black cord out of the side slot of its sub hub, arching 17 mm out and down to a green probe with a black head. Only 8 mm of green shows above the soil.
 
-  The bottom shelf stays white, as it is in the kit. In practice the guide scene is the home scene with the plants, pots, soil and sensors hidden and the bottom shelf (top face included) set back to `#F4F3EF`, so the guide pictures show the chain, tubes and reservoir and the lid in the default colours.
-- **Home scene:** the guide scene plus four 1.75 gal pots of blocky succulents on the bottom shelf, and the bottom shelf in dark brown (`#3B2A22`). `node scripts/render-plants.cjs <out.json>` writes the SolidCraft batch that builds the pots and plants. Build the plants before the props, because the sensors go in the pots.
+  The bottom shelf is dark brown (`#3B2A22`), as in every scene: IKEA no longer sells the VITTSJÖ with a white board. In practice the guide scene is the home scene with the plants, pots, soil and sensors hidden, so the guide pictures show the chain, tubes and reservoir and the lid in the default colours.
+- **Home scene:** the guide scene plus four 1.75 gal pots of blocky succulents on the bottom shelf. `node scripts/render-plants.cjs <out.json>` writes the SolidCraft batch that builds the pots and plants. Build the plants before the props, because the sensors go in the pots.
   - The pots are 215 mm across the top and 185 mm tall.
   - They're centred front to back on the board, and their rims stay 30 mm clear of the chain behind them.
   - Each pot's centre is 109 mm from the side wall of its sub hub, so all four sensor cords arch alike: x ±121.25 and ±369.25.
@@ -52,7 +52,7 @@ The `motor` camera in the JSON isn't on the home page any more: only the colour 
 1. Open the home scene, `Documents\herman\cad\renders\assembly-renders.sc`. It already has the plants, props, LED chips and brown shelf, and its parts are **linked** to the real files in `Documents\herman\cad` (electronics box, gantry left, gantry adapter, sensor branch, VITTSJÖ frame). Run `component.update_links` (Update Links in the app) so it picks up your latest saves. The three right gantry parts are still Fusion STEP imports and don't follow their files.
 2. To build a scene from scratch instead: copy the current assembly, run the plant batch and turn the bottom shelf brown for home shots, then run the props batch from `render-props.cjs` (add `--no-strip` if the copy already has the strip).
 3. For each shot, save its camera with `render.settings.set`. Set what it shows, then render it and export it under the shot's `file` name.
-4. Run `node scripts/crop-renders.cjs <export folder>`. It writes every picture to its place in `src/assets/`.
+4. Run `node scripts/crop-renders.cjs <export folder>`. It writes every picture to its place in `src/assets/`. Add `guide` or `home` to crop only those shots.
 
 Things to know:
 

@@ -1,18 +1,20 @@
 // Crops the site's CAD renders into src/assets/, as scripts/guide-renders.json
 // says (src/assets/guide/ unless a shot names another `dir`). See docs/renders.md.
 //
-//   node scripts/crop-renders.cjs <folder with the exported PNGs>
+//   node scripts/crop-renders.cjs <folder with the exported PNGs> [guide|home]
+//
+// Give guide or home to crop only that folder's shots.
 
 const { mkdirSync } = require('node:fs');
 const sharp = require('sharp');
 const { shots, background } = require('./guide-renders.json');
 
-const from = process.argv[2];
+const [from, only] = process.argv.slice(2);
 if (!from) throw new Error('Give the folder with the exported renders');
 const [r, g, b] = background;
 
 (async () => {
-  for (const shot of shots) {
+  for (const shot of shots.filter((s) => !only || (s.dir ?? 'guide') === only)) {
     const file = `${from}/${shot.file}.png`;
     const pad = shot.transparent ? { r: 0, g: 0, b: 0, alpha: 0 } : { r, g, b };
     const img =

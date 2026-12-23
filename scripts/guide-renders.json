@@ -2,7 +2,7 @@
   "about": "Every CAD render on the site: camera, what it shows and how it's cropped. docs/renders.md explains each shot and how to reshoot. Cameras are SolidCraft render.settings.set cameras (mm, radians, fov 0.6, up z). World axes: front is -y, the rail runs along x at z 405-425, the bottom shelf top is at z 120, the glass top at z 911-930.",
   "background": [240, 238, 233],
   "setup": "Every shot: node scripts/render-props.cjs <out.json> writes the batch that adds the LED strip, cable chain, pump tubes, reservoir and soil sensors (see docs/renders.md). For home shots, run home_setup first, because the sensors go in the pots.",
-  "home_setup": "Home shots only, before setup: node scripts/render-plants.cjs <out.json> writes the batch that adds four 1.75 gal pots with succulents; then set Shelf bottom (white board) to #3B2A22 (dark brown).",
+  "home_setup": "Home shots only, before setup: node scripts/render-plants.cjs <out.json> writes the batch that adds four 1.75 gal pots with succulents. Every scene has Shelf bottom (white board) in #3B2A22 (dark brown): the name is the CAD's, but IKEA no longer sells the white board.",
   "shots": [
     {
       "out": "render-shelf",
