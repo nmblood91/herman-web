@@ -140,7 +140,7 @@ From step 7 on, a step video is a fast "what goes where" take, and each skill ge
 - [ ] **Camera module mount** (paid add-on): design and weigh.
 - [ ] **Insert test block:** weigh it.
 - [ ] **Pot covers** and **support rings:** see Soon.
-- [ ] **Customizer: the lid stays white in the Water and Motor end views** (found 2026-12-22). The box lid shows in those two shots, but only Face and Whole planter get masks for the lid's raised parts, so the "Herman" lettering, border and inlays never take a colour. *Do on the laptop, which has the CAD (`Documents\herman\cad`).* Steps:
+- [x] **Customizer: the lid stays white in the Water and Motor end views** (found 2026-12-22; done 2026-12-23: all four views re-rendered into `cad\renders\reshoot\lid-1223`). The box lid shows in those two shots, but only Face and Whole planter get masks for the lid's raised parts, so the "Herman" lettering, border and inlays never take a colour. *Do on the laptop, which has the CAD (`Documents\herman\cad`).* Steps:
   1. Add `water` and `motor` to `lidViews` in `scripts/color-preview.cjs`, and set `lid: true` on both views in `src/data/colors.ts`.
   2. Open `cad\renders\assembly-renders.sc`, update links, take a checkpoint, and run `node scripts/color-preview.cjs batches <folder>`.
   3. With the `water` and `motor` cameras from `scripts/guide-renders.json`, render all five passes for each view: `base`, `a`, `b`, `c` and `d`. Do all five, not just `c` and `d`, so the masks line up with the base images if any part has changed since 16 Dec. Restore the checkpoint afterwards.

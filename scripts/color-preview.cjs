@@ -8,7 +8,7 @@
 //     green), mask-c.json (lid border red, lettering green, corner inlays blue)
 //     and mask-d.json (lid side inlays red, accents green). Take an
 //     edit.checkpoint first and restore it after: they repaint the whole model.
-//     mask-c and mask-d are only rendered for the views that show the lid.
+//     mask-c and mask-d are rendered for every view: all four show the lid.
 //
 //   node scripts/color-preview.cjs images <folder>
 //     reads <view>-base.png, <view>-a.png and <view>-b.png (and for the lid
@@ -24,7 +24,7 @@ const path = require("path");
 const views = ["hero", "face", "water", "motor"];
 // The views that show the electronics box lid, whose parts get masks of their
 // own (src/data/colors.ts, lidParts).
-const lidViews = ["hero", "face"];
+const lidViews = ["hero", "face", "water", "motor"];
 
 const range = (n, f) => Array.from({ length: n }, (_, i) => f(i + 1));
 // SolidCraft names a feature's extra bodies "name (2)", "name (3)"...
