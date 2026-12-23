@@ -3,7 +3,7 @@
 **Status:** Draft (2026-12-17), from Nick's plan
 **Belongs to:** the build step "Wire the LED strip"
 **Format:** camera, one continuous take
-**Free sample:** yes (Nick, 2026-12-17)
+**Free sample:** no. A guide step, so the strip soldering stays for buyers (Nick, 2026-12-18; was yes on 2026-12-17)
 
 One video, filmed straight through, like [the DC jack video](wire-the-dc-jack.md). The pad soldering skill plays it from the start of the soldering:
 
@@ -11,7 +11,7 @@ One video, filmed straight through, like [the DC jack video](wire-the-dc-jack.md
 |---|---|---|
 | 1. Measure, don't cut | 60 LEDs, 1 m, and why the strip stays uncut | |
 | 2. Solder the pads | tape down, tin the pads, strip, join; the bad joints | [Soldering a wire to a pad](skills/soldering-a-wire-to-a-pad.md) |
-| 3. Heat shrink and cut | seal the joints, then cut to length | (a second heat shrink example; the heat shrink skill page plays the DC jack video, not this one) |
+| 3. Heat shrink and cut | seal the joints, then cut to length | The same session gives [Heat shrink 101](skills/heat-shrink.md), filmed on these joints |
 
 ## Part 1: measure, don't cut
 
@@ -73,4 +73,4 @@ One video, filmed straight through, like [the DC jack video](wire-the-dc-jack.md
 - **The cut:** a 12 V WS2811 strip can only be cut at the marked lines across its copper pads, every 3 LEDs. 60 LEDs is 20 of those sections, so 1 m lands on a cut line. If the first section is cut off after a bad joint, measure the meter from the new end.
 - **The wire colours** are from the polarity video (red +12 V, green data, white ground). Check them against the cable in the kit.
 - **No tinning the wire:** Nick lays the bare wire on the tinned pad and heats through it. The site's pad skill beat "tin the wire and the pad separately" changes to match.
-- **One heat shrink video is enough** (Nick, 2026-12-17). Part 3 shows it again because it's part of the step, but the heat shrink skill page plays only the DC jack video.
+- **Heat shrink 101 is filmed on this strip** (Nick, 2026-12-18): after the soldering, the heat shrink is shot as its own skill video. Part 3 here can be a short version of it, or point to it.

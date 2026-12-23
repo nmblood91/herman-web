@@ -25,7 +25,7 @@ Nick's drafts of the individual skills videos listed in [Skills overview](02-ski
 | [Stripping wire](skills/stripping-wire.md) | Low-voltage electronics | Draft | Filmed: take 3 is the keeper |
 | [Lever connectors](skills/lever-connectors.md) | Low-voltage electronics | Draft | Filmed: take 3 is the keeper, plus a shot from take 2 |
 | [Screw terminals](skills/screw-terminals.md) | Low-voltage electronics | Draft | Filmed: one full take, kept |
-| [Heat shrink](skills/heat-shrink.md) | Low-voltage electronics | Draft | Its own video, "Heat shrink 101": waiting on Nick's take |
+| [Heat shrink 101](skills/heat-shrink.md) | Low-voltage electronics | Draft | First draft script: waiting on Nick's take |
 | [Reading polarity and pin numbers](skills/reading-polarity-and-pin-numbers.md) | Low-voltage electronics | Draft | First draft, from dictated plan |
 | [Moving a wire between JST XH connectors](skills/moving-a-wire-between-jst-xh-connectors.md) | Low-voltage electronics | Draft | Filmed: take 4 is the keeper, with the animation |
 | [Flashing a Raspberry Pi SD card](skills/flashing-an-sd-card.md) | Computers and software | Draft | First draft, from dictated plan |
@@ -47,7 +47,7 @@ Build steps that get split into shorter sub-step videos. These belong to the gui
 |---|---|
 | [Build the gantry](build-the-gantry.md) | Stub |
 | [The DC jack video](wire-the-dc-jack.md) (Wire the power) | Draft: one take, two skills, a free sample |
-| [The LED strip video](wire-the-led-strip.md) (Wire the LED strip) | Draft: one take, the pad soldering skill, a free sample |
+| [The LED strip video](wire-the-led-strip.md) (Wire the LED strip) | Draft: one take, the pad soldering skill; a guide step, not a free sample. Heat shrink 101 is filmed on the same strip |
 | [The print the parts video](print-the-parts.md) (Print the parts) | Draft: the printing skill, a free sample |
 | [The fit the rail video](fit-the-rail.md) (Fit the rail) | Draft: the rail skill, a free sample |
 | [The belt video](tension-the-belt.md) (Fit and tension the belt) | Draft: the last build step, the belt skill, a free sample |

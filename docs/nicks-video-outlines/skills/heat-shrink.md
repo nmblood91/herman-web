@@ -1,18 +1,57 @@
-# Skill: Insulating with heat shrink
+# Skill: Heat shrink 101
 
-**Status:** Its own short video, "Heat shrink 101", showing a range of uses (Nick, 2026-12-17). Waiting on Nick's take. Until then, the plan below is the old one, from when it was part 3 of [the DC jack video](../wire-the-dc-jack.md).
+**Status:** First draft (2026-12-18), on the LED strip. Its own short video (Nick, 2026-12-17). Waiting on Nick's take.
 **Category:** Low-voltage electronics
-**Tools:** a heat gun (required); heat shrink tubing
-**Free sample:** no. (The DC jack video, which still shows heat shrink on the jack, stays a free sample.)
+**Format:** camera, on the bench
+**Length:** about 2 min
+**Filmed on:** the LED strip, straight after soldering it for [the LED strip video](../wire-the-led-strip.md) (Nick, 2026-12-18). The soldering stays in that guide step; this video starts with the three joints already made.
+**Tools:**
+- **A heat gun. Required.**
+- Heat shrink for the strip's joints (size and length still TBD)
+- A book or anything heavy and flat
 
-## What it covers
+**Free sample:** no.
 
-1. **The tool.** A heat gun. A hairdryer at a push; a lighter or a candle works but isn't recommended.
-2. **Slide it over the joint.** It went on the lead before the soldering, in part 1 of the same video, which shows the "slide it on first" rule for real.
-3. **Shrink it.** Don't burn the wire or melt the plastic: be quick and keep the heat moving.
-4. **Flatten it.** While it's still warm, press it flat under something heavy, like a book, and let it cool.
+## Outline
 
-The words are in [the DC jack video](../wire-the-dc-jack.md), part 3.
+1. **What it is.** Tubing that shrinks tight around whatever it's on when you heat it. It covers bare metal so nothing shorts.
+2. **The tool.** A heat gun is required. A hot hairdryer at a push. A lighter or a candle works, but don't.
+3. **Size.** Pick one that slides on easily: it shrinks to about a third.
+4. **Slide it on.** On the strip it slides on from the cable's free end. When both ends are taken, like the DC jack, it has to go on before the joint is made.
+5. **Shrink it.** Keep the heat moving and be quick. Don't burn the wire or melt the plastic.
+6. **Flatten it.** While it's still warm, press it under a book and let it cool.
+
+## Script
+
+**Status:** First draft (2026-12-18), from Nick's dictated plan. Nick's own words where they fit; lines marked *(new)* fill gaps.
+
+> **[The LED strip's input end, three wires soldered on, the heat gun beside it]**
+>
+> This next video is about heat shrink. *(new)* It's tubing that shrinks tight around whatever it's on when you heat it, so no bare metal is left to short out. We'll do it on the LED strip.
+>
+> **[The heat gun]**
+>
+> The required tool is a heat gun. You could use a lighter or a candle, but I don't recommend that. I'd use a hairdryer before that. *(new)* It has to be a hot one, and it'll be slow.
+>
+> **[The heat shrink held against the joints]**
+>
+> *(new)* Pick a size that slides on easily. It shrinks to about a third, so it'll still go tight.
+>
+> **[Sliding it down the cable from the free end, over the joints]**
+>
+> *(new)* Here it slides on from the other end of the cable. But if both ends are already connected, put it on before you make the joint, or there's no way to get it on after.
+>
+> **[Close: the heat gun moving over it, the tube shrinking]**
+>
+> Then heat it. Don't burn the wire, don't melt your plastic. Just be quick and nimble, and keep the heat moving.
+>
+> **[Pressing it under a book]**
+>
+> While it's still warm, press it flat under something heavy, like a book, and let it cool. That gives it a nice flat finish.
+>
+> **[The finished end, no copper showing]**
+>
+> *(new)* And that's it: no bare copper anywhere.
 
 <details>
 <summary>Nick's dictated plan (2026-12-17)</summary>
@@ -32,8 +71,7 @@ less.
 
 ## Notes
 
-- **Only the DC jack video** (Nick, 2026-12-17): the LED strip video shows heat shrink again in its part 3, but one heat shrink video is enough, so this page doesn't link it.
-- **One video for two skills** (Nick, 2026-12-17): the DC jack is filmed straight through, and this skill page plays it from the start of the heat shrink part. Once it's up, give the page `video: { id, start }` with that second.
-- **Hairdryer:** most heat shrink needs about 90 °C or more to shrink fully, and many hairdryers don't get that hot. Test one before saying it on camera, or say "a hot hairdryer can work, slowly".
-- **Cut,** from the site's beats: choosing the tubing size, and folding a spare wire end back (the limit switch step can show that).
-- **For the site revamp:** make the heat gun the required tool, in place of "A heat gun or lighter"; replace the beats with the outline above; fix the summary, which says the build uses heat shrink only on the limit switch's spare wire (it's also on the DC jack, the pump, the LED strip, the gantry harness and the sensors); move the skill into the "Low-voltage electronics" category.
+- **Where the build uses it**, from the step pages: the DC jack's two lugs (two 1 in pieces), the pump's two terminals (small), the LED strip's three joints, the limit switch's spare 5 V wire (folded under), the gantry harness (3/4" 3:1, about 20 in) and the sensor seals (three sizes). The video shows only the LED strip.
+- **Hairdryer:** most heat shrink needs about 90 °C or more to shrink fully, and many hairdryers don't get that hot. The TODO's hairdryer test is still open: until it's done, the script says "a hot one, and it'll be slow".
+- **The LED strip, not a range** (Nick, 2026-12-18): one example, the strip's three joints. The soldering is the guide step's, so this video doesn't give it away. The DC jack video still shows heat shrink on the jack.
+- **For the site revamp:** make the heat gun the required tool; replace the beats with the outline above; fix the summary, which names only the DC jack and the limit switch; keep the "Low-voltage electronics" category.

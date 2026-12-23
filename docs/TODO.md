@@ -80,7 +80,7 @@ The videos that aren't a build step. A skill that's shot as part of a step video
 - [x] Stripping wire: [stripping-wire.md](nicks-video-outlines/skills/stripping-wire.md) · filmed ☑ 2026-12-17 · edited ☐ · YouTube ☐
 - [x] Lever connectors: [lever-connectors.md](nicks-video-outlines/skills/lever-connectors.md) · filmed ☑ 2026-12-17 · edited ☐ · YouTube ☐
 - [x] Screw terminals: [screw-terminals.md](nicks-video-outlines/skills/screw-terminals.md) · filmed ☑ 2026-12-18 · edited ☐ · YouTube ☐
-- [ ] Heat shrink 101: [heat-shrink.md](nicks-video-outlines/skills/heat-shrink.md), waiting on Nick's take · filmed ☐ · edited ☐ · YouTube ☐
+- [ ] Heat shrink 101: [heat-shrink.md](nicks-video-outlines/skills/heat-shrink.md), first draft script, waiting on Nick's take · filmed ☐ · edited ☐ · YouTube ☐
 - [x] Reading polarity and pin numbers: [reading-polarity-and-pin-numbers.md](nicks-video-outlines/skills/reading-polarity-and-pin-numbers.md) · filmed ☐ · edited ☐ · YouTube ☐
 - [x] Moving a wire between JST XH connectors: [moving-a-wire-between-jst-xh-connectors.md](nicks-video-outlines/skills/moving-a-wire-between-jst-xh-connectors.md) · filmed ☑ 2026-12-18 · edited ☐ · YouTube ☐
 - [x] Connecting to the Pi with SSH: [ssh-into-the-pi.md](nicks-video-outlines/skills/ssh-into-the-pi.md) · filmed ☐ · edited ☐ · YouTube ☐
@@ -92,7 +92,8 @@ The videos that aren't a build step. A skill that's shot as part of a step video
 From step 7 on, a step video is a fast "what goes where" take, and each skill gets its own short video. Free samples are rare: the belt and the DC jack stay, because the build itself is the best example of each.
 
 - [x] The DC jack video stays the terminal soldering skill and a free sample (2026-12-17).
-- [ ] **Heat shrink 101:** a new short skill video showing a range of uses. *Nick: the take.*
+- [ ] **Heat shrink 101:** a short skill video on the LED strip, filmed straight after its soldering (2026-12-18). *Nick: the take.*
+- [x] The LED strip video is a guide step, not a free sample (2026-12-18).
 - [ ] After shooting, revisit the other one-take videos that also serve a skill: the LED strip (pad soldering), Print the parts, and Fit the rail. Decide whether each skill gets its own video, and which stay Explore sneak peeks.
 
 ### Skill scripts written without a take
