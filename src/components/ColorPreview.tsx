@@ -7,7 +7,7 @@ import {
   patternParts,
   previewViews,
   schemes,
-  shelfOptions,
+  shelfColor,
   type GroupId,
   type PatternPart,
   type Swatch,
@@ -131,6 +131,7 @@ export default function ColorPreview() {
                 ...groups
                   .filter((g) => !g.lidPart || v.lid)
                   .map((g) => ({ id: (g.lidPart ?? g.id) as string, color: choice[g.id] })),
+                { id: 'shelf', color: shelfColor },
                 ...(v.lid ? patternParts.map((p) => ({ id: p as string, color: patternColor(p) })) : []),
               ].map((g) => {
                 const mask = `url(/preview/${v.id}-${g.id}.png)`;
@@ -196,7 +197,7 @@ export default function ColorPreview() {
         {groups
           .filter((g) => !g.lidPart)
           .map((g) => {
-            const list = g.kind === 'filament' ? filaments : g.kind === 'shelf' ? shelfOptions : framePresets;
+            const list = g.kind === 'filament' ? filaments : framePresets;
             return (
               <SwatchRow key={g.id} label={g.label} hint={g.hint} list={list} value={choice[g.id]} onPick={(hex) => set(g.id, hex)}>
                 {g.kind === 'paint' && (

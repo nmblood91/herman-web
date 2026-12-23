@@ -45,18 +45,17 @@ export const framePresets: Swatch[] = [
   { name: 'Mint', hex: '#A8DCC4' },
 ];
 
-export const shelfOptions: Swatch[] = [
-  { name: 'White', hex: '#F4F3EF' },
-  { name: 'Dark brown', hex: '#3B2A22' },
-];
+// The bottom board is always dark brown: IKEA no longer sells the VITTSJÖ
+// with a white one. The preview still paints its mask, but it isn't a choice.
+export const shelfColor = '#3B2A22';
 
-export type GroupId = 'frame' | 'rears' | 'fronts' | 'text' | 'covers' | 'shelf';
+export type GroupId = 'frame' | 'rears' | 'fronts' | 'text' | 'covers';
 
 export interface Group {
   id: GroupId;
   label: string;
   hint: string;
-  kind: 'filament' | 'paint' | 'shelf';
+  kind: 'filament' | 'paint';
   // A group that is one of the lid's parts: its mask is that part's, and only
   // the views with `lid` have it.
   lidPart?: LidPart;
@@ -68,7 +67,6 @@ export const groups: Group[] = [
   { id: 'fronts', label: 'Fronts', hint: 'Box cover, gantry fronts and face', kind: 'filament' },
   { id: 'text', label: 'Lid text', hint: 'The "Herman" on the box lid', kind: 'filament', lidPart: 'lettering' },
   { id: 'covers', label: 'Rail covers', hint: 'The two caps on the rail ends', kind: 'filament' },
-  { id: 'shelf', label: 'Shelf', hint: 'The bottom board', kind: 'shelf' },
 ];
 
 // Ready-made looks for the scheme drop-down. The first is what the page starts with.
@@ -85,23 +83,23 @@ export interface Scheme {
 export const schemes: Scheme[] = [
   {
     name: 'Herman',
-    colors: { frame: '#D9C4A0', rears: '#3F8E43', fronts: '#5E43B7', text: '#FEC600', covers: '#00AE42', shelf: '#F4F3EF' },
+    colors: { frame: '#D9C4A0', rears: '#3F8E43', fronts: '#5E43B7', text: '#FEC600', covers: '#00AE42' },
     accent: '#FFFFFF',
     lidStyle: '4 colour',
   },
   {
     name: 'Ocean',
-    colors: { frame: '#F08A6C', rears: '#0056B8', fronts: '#00B1B7', text: '#FFFFFF', covers: '#0086D6', shelf: '#F4F3EF' },
+    colors: { frame: '#F08A6C', rears: '#0056B8', fronts: '#00B1B7', text: '#FFFFFF', covers: '#0086D6' },
     accent: '#FF6A13',
   },
   {
     name: 'Mesa',
-    colors: { frame: '#7FB7E0', rears: '#9D2235', fronts: '#FEC600', text: '#000000', covers: '#FF6A13', shelf: '#3B2A22' },
+    colors: { frame: '#7FB7E0', rears: '#9D2235', fronts: '#FEC600', text: '#000000', covers: '#FF6A13' },
     accent: '#FF6A13',
   },
   {
     name: 'Blossom',
-    colors: { frame: '#A8DCC4', rears: '#F4EE2A', fronts: '#F5547C', text: '#FFFFFF', covers: '#EC008C', shelf: '#F4F3EF' },
+    colors: { frame: '#A8DCC4', rears: '#F4EE2A', fronts: '#F5547C', text: '#FFFFFF', covers: '#EC008C' },
     accent: '#00AE42',
   },
 ];

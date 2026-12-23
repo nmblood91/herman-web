@@ -170,6 +170,7 @@ Each of these is a `<Todo>` on the page. Most need photos or measurements from t
 
 - [ ] **Routine care** says updates are an SSH command and asks whether the app needs an update button. GreenThumb's ROADMAP says the .deb package and the **Hold to update** button exist (2026-12-10). Rewrite the step to match.
 - [ ] **Install the software** may also need updating for the package.
+- [ ] **The guide renders show a white bottom board** (2026-12-23). IKEA stopped selling the VITTSJÖ with a white board, so the customizer now always shows dark brown. The six guide renders use the guide scene, where the board is set back to white (`docs/renders.md`). Reshoot them with the board brown, and change the guide scene in `docs/renders.md` and `scripts/guide-renders.json` to match.
 - [ ] **GreenThumb PRINTED_PARTS.md** print settings say "PLA or PETG" and "supports only where a part needs them". The guide now says PLA, no supports.
 
 ## Shop and pricing
