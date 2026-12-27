@@ -145,7 +145,13 @@ From step 7 on, a step video is a fast "what goes where" take, and each skill ge
   2. Open `cad\renders\assembly-renders.sc`, update links, take a checkpoint, and run `node scripts/color-preview.cjs batches <folder>`.
   3. With the `water` and `motor` cameras from `scripts/guide-renders.json`, render all five passes for each view: `base`, `a`, `b`, `c` and `d`. Do all five, not just `c` and `d`, so the masks line up with the base images if any part has changed since 16 Dec. Restore the checkpoint afterwards.
   4. Run `node scripts/color-preview.cjs images <folder>`. The script's `images` step reads all four views' renders, so first copy the existing `hero` and `face` renders into that folder or re-render those two as well. Then check `/customize/` with a few lid styles.
-- [ ] **One home for the CAD across the desktop and laptop** (2026-12-22). The CAD lives only on the laptop. SolidCraft on the desktop can read only inside `C:\Users\Higgins\Craft`. Idea: a synced `C:\Users\Higgins\Craft\herman-cad` at the same path on both machines (OneDrive or Syncthing), so the render scene's links still work. Never have the same `.sc` file open on both machines. Then update the path in `docs/renders.md`.
+- [ ] **The desktop is the hub: move the CAD onto it** (decided 2026-12-27). The desktop shares `C:\Users\Higgins\Craft\herman` (with `cad`, `renders` and `footage` folders) on the home network as `\\DESKTOP-NCQVATM\herman` (also `\\192.168.1.149\herman`). Only the desktop's `Higgins` account has access, and only on Private networks. The desktop no longer sleeps on mains power. Its side was set up 2026-12-27. The code repos stay in git: pull before work and push after. Never have the same `.sc` file open on both machines. *Do on the laptop:*
+  1. Make sure the laptop's network is set to Private (Settings › Network › the connection › Private).
+  2. In File Explorer, open `\\DESKTOP-NCQVATM\herman`. Sign in as `DESKTOP-NCQVATM\Higgins` with the desktop's password, and tick "Remember my credentials".
+  3. Copy everything inside `Documents\herman\cad` into the share's `cad` folder. Keep the laptop's copy until the desktop has opened `cad\renders\assembly-renders.sc` and updated its links.
+  4. Link the same path on the laptop: if `C:\Users\Higgins\Craft\herman` already exists there, rename it first. Then, in an admin Command Prompt, run `mklink /D C:\Users\Higgins\Craft\herman \\DESKTOP-NCQVATM\herman`. Both machines then see the CAD at `C:\Users\Higgins\Craft\herman\cad`, so the scene's links work on either.
+  5. Optional: save footage from the bench camera straight into the share's `footage` folder.
+  6. Then: point `docs/renders.md` and the README at `C:\Users\Higgins\Craft\herman\cad`.
 
 ## Guide pages: photos and missing detail
 
