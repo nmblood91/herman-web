@@ -152,6 +152,7 @@ From step 7 on, a step video is a fast "what goes where" take, and each skill ge
   4. Link the same path on the laptop: if `C:\Users\Higgins\Craft\herman` already exists there, rename it first. Then, in an admin Command Prompt, run `mklink /D C:\Users\Higgins\Craft\herman \\DESKTOP-NCQVATM\herman`. Both machines then see the CAD at `C:\Users\Higgins\Craft\herman\cad`, so the scene's links work on either.
   5. Optional: save footage from the bench camera straight into the share's `footage` folder.
   6. Then: point `docs/renders.md` and the README at `C:\Users\Higgins\Craft\herman\cad`.
+  7. **The 3D prints folder too** (shared 2026-12-27). The desktop also shares `C:\Users\Higgins\3d prints` as `\\DESKTOP-NCQVATM\3d-prints`: about 6 GB of STL, 3MF and other print files, again for the desktop's `Higgins` account only. If the laptop has its own `C:\Users\Higgins\3d prints`, copy into the share anything the desktop's copy lacks, then rename the laptop's folder to `3d prints (old)`. Then, in an admin Command Prompt, run `mklink /D "C:\Users\Higgins\3d prints" \\DESKTOP-NCQVATM\3d-prints`. Slicer projects that point at files by path keep working on both machines.
 
 ## Guide pages: photos and missing detail
 
