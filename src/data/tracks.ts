@@ -190,7 +190,14 @@ export const tracks: Track[] = [
           },
         ],
       },
-      inOrder('Final install', 'Put the carriage on the rail, fit the rail and build the gantry on it, put the modules on the shelf, connect them to the electronics box, fit the belt last, and home the robot.', finalInstall),
+      // Connect to Wi-Fi is for a Boards Pack box, which comes set up and joins
+      // through its setup hotspot; a box built here is already on the Wi-Fi
+      // typed in when its SD card was flashed, and the step says to skip it.
+      inOrder('Final install', 'Put the carriage on the rail, fit the rail and build the gantry on it, put the modules on the shelf, connect them to the electronics box, join the Wi-Fi if your box came as the Boards Pack, fit the belt last, and home the robot.', [
+        ...finalInstall.slice(0, 6),
+        'power-on-and-connect',
+        ...finalInstall.slice(6),
+      ]),
     ],
   }),
   track({

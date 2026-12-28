@@ -55,6 +55,7 @@ Build steps that get split into shorter sub-step videos. These belong to the gui
 | [The Buy the parts video](buy-the-parts.md) (Buy parts and electronics) | Stub: screen only, no camera |
 | [The shelf video](assemble-the-shelf.md) (Buy and assemble the VITTSJÖ) | Draft |
 | [The screw terminals video](wire-the-screw-terminals.md) (Wire the board's screw terminals) | Draft: step only |
+| [The Wi-Fi video](connect-to-wifi.md) (Connect to Wi-Fi) | Draft: written from the decision, no take yet; films once the setup hotspot exists |
 
 ## Conventions
 

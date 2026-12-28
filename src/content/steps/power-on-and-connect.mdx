@@ -1,25 +1,65 @@
 ---
 title: Connect to Wi-Fi
-summary: Put Herman on your Wi-Fi network and open the app.
-time: 15 min
+summary: Put Herman on your Wi-Fi from your phone, through its setup hotspot, and open the app.
+time: 10 min
 tools:
-  - Your phone or computer
+  - Your phone
+  - "The setup card from the box, with Herman's hotspot password"
+  - Your Wi-Fi name and password
 parts: []
 checklist:
   - The power supply is plugged in, and the motion board's light is on
+  - Herman joined my Wi-Fi, and its setup hotspot has gone
   - I can open Herman's app in my browser
 walkthrough:
   format: "camera + screen"
   length: "3 min"
   beats:
-    - "Getting Herman onto your Wi-Fi (to film once the Ready Kit Wi-Fi method is decided)"
-    - "Opening herman.local, or finding Herman in the router if it doesn't open"
+    - "Plug in and wait two minutes"
+    - "On the phone: join Herman's setup hotspot with the password from the card"
+    - "The setup page: type the Wi-Fi name and password"
+    - "Herman joins the Wi-Fi; open herman.local, or the address the page showed"
+    - "If it goes wrong: the hotspot comes back, so try again"
 ---
 
-Everything is connected and the supply is plugged in. Now Herman joins your Wi-Fi.
+Everything is connected and the supply is plugged in. Now Herman joins your Wi-Fi. You do it from your phone: Herman has no screen, so until it knows your network it makes a small Wi-Fi network of its own, its **setup hotspot**, just for this.
+
+<Callout type="note">
+**Built your own electronics box?** If you flashed the SD card yourself, you typed your Wi-Fi in then, and Herman is already on it. Skip to the last section, [Open the app](#open-the-app). This step is for the Ready Kit and the Boards Pack, whose boxes come set up.
+</Callout>
 
 <Todo>
-Decide how a Ready Kit (and a Boards Pack) joins the customer's Wi-Fi. Today the Wi-Fi details are written onto the SD card when it's flashed. Options: ask for the network at checkout and preload it (that collects a password, which is a privacy issue); ship with a setup hotspot (needs building; see BLE/Wi-Fi provisioning on the roadmap); or have the customer reflash the card with Raspberry Pi Imager. Write this step to match the choice.
+The setup hotspot is being built (GreenThumb ROADMAP, "Getting onto the customer's Wi-Fi"). Fill in once it exists: the hotspot's exact name, where its password is printed (the card in the box, or a sticker on the box), whether the setup page shows a list of nearby networks or only a box to type the name in, and how long Herman waits before its hotspot comes back. Then film this step.
 </Todo>
 
-Once it's on your network, open **http://herman.local** in a browser on the same Wi-Fi. If that doesn't open, find Herman's address in your router's list of connected devices and open that instead.
+## Join Herman's setup hotspot
+
+1. Plug in the power supply and wait **about two minutes** while Herman starts up.
+2. On your phone, open the Wi-Fi settings. Look for a network called **Herman-Setup**, followed by a short code.
+3. Join it, using the **hotspot password** printed on the setup card in the box. Keep the card: the same password is how you prove a Herman is yours if you ever set it up again.
+
+Your phone may warn that this network has no internet. That's expected: stay connected to it.
+
+<Shot desc="Phone screen: the Wi-Fi list with Herman-Setup-4F2A in it, then the password box." />
+
+## Tell Herman your Wi-Fi
+
+Herman's setup page usually opens on its own once your phone joins, the way a hotel's Wi-Fi page does. If it doesn't, open a browser and go to any web address: you'll land on the setup page.
+
+1. Type your **Wi-Fi name** exactly as it appears on your phone, capitals and spaces included.
+2. Type your **Wi-Fi password**.
+3. Tap **Connect**.
+
+The page shows Herman's address on your network, something like `192.168.1.42`. Note it down: it's a backup way into the app. Then Herman leaves its hotspot and joins your Wi-Fi. Your phone drops back to your home network on its own.
+
+<Shot desc="Phone screen: Herman's setup page with the Wi-Fi name and password filled in, then the success screen with Herman's address." />
+
+<Callout type="caution">
+Herman can't join a network that makes you sign in on a web page first, like a hotel's, a café's or some apartment buildings'. Use your home router's own Wi-Fi.
+</Callout>
+
+**If it didn't work:** a typo in the name or password is the usual cause. After a couple of minutes without reaching your network, Herman brings its setup hotspot back. Join it again and retype the details. The same happens if you ever change your router or your Wi-Fi password: the hotspot comes back, and you set it up again the same way.
+
+## Open the app
+
+Once it's on your network, open **http://herman.local** in a browser on the same Wi-Fi. If that doesn't open, use the address the setup page showed you, or find Herman in your router's list of connected devices and open that address instead.

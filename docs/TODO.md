@@ -58,7 +58,7 @@ Each video line: the checkbox is the **script**, then three marks: **filmed**, *
 Shares Prepare and the final install with the Maker track. Its own steps:
 
 - [ ] Unpack the kit · filmed ☐ · edited ☐ · YouTube ☐
-- [ ] Connect to Wi-Fi (waits on the Wi-Fi decision below) · filmed ☐ · edited ☐ · YouTube ☐
+- [x] Connect to Wi-Fi: [connect-to-wifi.md](nicks-video-outlines/connect-to-wifi.md) (2026-12-27; written from the decision, no take yet). Also the Boards Pack's step in the Maker track. Films once the setup hotspot is built · filmed ☐ · edited ☐ · YouTube ☐
 
 ### Set up and care
 
@@ -123,7 +123,7 @@ From step 7 on, a step video is a fast "what goes where" take, and each skill ge
 
 ## Decisions (Nick)
 
-- [ ] **How a Ready Kit or Boards Pack joins the customer's Wi-Fi.** Preload it at checkout (collects a password), a setup hotspot (needs building), or the customer reflashes the card. "Connect to Wi-Fi" is written once this is decided.
+- [x] **How a Ready Kit or Boards Pack joins the customer's Wi-Fi:** a **setup hotspot** (Nick, 2026-12-27). With no working Wi-Fi, Herman broadcasts a password-protected `Herman-Setup-…` network; the customer joins it from their phone, types their Wi-Fi name and password on the setup page, and Herman switches over. It comes back on its own when Herman can't reach its network, so it's also the recovery path. Ruled out: preloading at checkout (collects customers' Wi-Fi passwords, against the privacy spec, and a typo or new router can't be fixed) and reflashing the card (wipes the preinstalled software, needs a card reader). Bluetooth setup from a phone app can come later. "Connect to Wi-Fi" is written around it, and is now in the Maker track too, for a Boards Pack box; a box built in the Maker track skips it.
 - [ ] **How Printed Parts Pack and Ready Kit buyers choose colours,** and which colours are offered.
 - [ ] **The print download:** one 3MF, a set of STLs, or both. (Claude's suggestion: both.)
 - [ ] **How DIY buyers get the software:** a public repo, or in the download? The install step's clone line follows.
@@ -185,6 +185,18 @@ Each of these is a `<Todo>` on the page. Most need photos or measurements from t
 
 - [ ] Hours per pack, and shipping quotes, for the price sheet.
 - [ ] Replace "Price coming soon" with real prices when they're set (drafts are in `fixtures/products.json`).
+
+## Software (GreenThumb)
+
+- [ ] **Build the setup hotspot** (decided 2026-12-27). It must work before any Ready Kit or Boards Pack ships: a shipped Pi 3 A+ has no Ethernet and no free USB port, so a unit that can't reach Wi-Fi can't be recovered without pulling the SD card. The plan, from GreenThumb's ROADMAP ("Getting onto the customer's Wi-Fi"):
+  - **Pin the OS image first,** then build on Raspberry Pi OS's own network manager (its built-in hotspot) with a small setup page in the existing FastAPI service, not balena wifi-connect, comitup or RaspAP, which struggle with the current OS.
+  - **Password-protected,** with the password on a card in the box, so a neighbour can't set it up first. The same code can later be the pairing code for the app's login.
+  - **A page built around typing** the network name: the chip can't scan while it's a hotspot. Try scanning once at startup, before the hotspot comes up, to offer a list as well.
+  - **Opens on its own** when the phone joins (captive portal), and ends by showing Herman's IP address.
+  - **Comes back on its own** after a couple of minutes without reaching the saved network: a typo, a new router or a changed password.
+  - Built together with the .deb package and the factory SD card image, as the ROADMAP says.
+  - Then fill in the details on the step page's `<Todo>` and in the script, and film the step.
+- [ ] **The setup card** in each Ready Kit and Boards Pack box, with that unit's hotspot password. Goes with the packing list.
 
 ## BOM (GreenThumb)
 
