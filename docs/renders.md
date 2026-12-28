@@ -4,7 +4,7 @@ Every rendered picture on the site comes from the Herman assembly in SolidCraft.
 
 ## The two scenes
 
-All shots are rendered from a **copy** of `Documents\herman\cad\herman assembly.sc`, never the original, because each scene adds things the real assembly doesn't have.
+All shots are rendered from a **copy** of `C:\Users\Higgins\Craft\herman\cad\herman assembly.sc`, never the original, because each scene adds things the real assembly doesn't have.
 
 - **Guide scene:** the assembly plus the props the CAD leaves out. `node scripts/render-props.cjs <out.json>` writes the SolidCraft batch that adds them (it replaces the `setup` steps in the JSON):
   - a stand-in LED strip down the middle of the underside of the glass, with its cable at the left end, and 56 yellow 5 mm LED chips on it (60 a metre) so it reads as a strip
@@ -49,7 +49,7 @@ The `motor` camera in the JSON isn't on the home page any more: only the colour 
 
 ## Reshooting
 
-1. Open the home scene, `Documents\herman\cad\renders\assembly-renders.sc`. It already has the plants, props, LED chips and brown shelf, and its parts are **linked** to the real files in `Documents\herman\cad` (electronics box, gantry left, gantry adapter, sensor branch, VITTSJÖ frame). Run `component.update_links` (Update Links in the app) so it picks up your latest saves. The three right gantry parts are still Fusion STEP imports and don't follow their files.
+1. Open the home scene, `C:\Users\Higgins\Craft\herman\cad\renders\assembly-renders.sc`. The CAD lives on the desktop and is shared to the laptop at the same path (see the hub item in [TODO.md](TODO.md)). The scene already has the plants, props, LED chips and brown shelf, and its parts are **linked**, by relative path, to the real files one folder up (VITTSJÖ frame, gantry left, gantry right, electronics box, gantry adapter, and sensor branch for both sub hubs). Run `component.update_links` (Update Links in the app) so it picks up your latest saves. Never have the scene open on both machines at once.
 2. To build a scene from scratch instead: copy the current assembly, run the plant batch and turn the bottom shelf brown for home shots, then run the props batch from `render-props.cjs` (add `--no-strip` if the copy already has the strip).
 3. For each shot, save its camera with `render.settings.set`. Set what it shows, then render it and export it under the shot's `file` name.
 4. Run `node scripts/crop-renders.cjs <export folder>`. It writes every picture to its place in `src/assets/`. Add `guide` or `home` to crop only those shots.

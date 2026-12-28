@@ -8,11 +8,13 @@ Nick drops each take in `C:\Users\Higgins\Desktop\herman video dump` on the desk
 
 ## For each new file
 
-1. **Transcribe it** with Whisper (setup below):
+1. **Transcribe it** on the GPU (setup below):
 
    ```
-   whisper "<file>" --model medium --language en --output_format txt --output_dir "C:\Users\BigCheese\Documents\herman\videos" --device cuda
+   transcribe "<file>"
    ```
+
+   It writes `<name>.txt`, `<name>.srt` and `<name>.timestamps.txt` beside the video, and skips a file that already has a `.txt` (add `--force` to redo it). A folder works too: `transcribe "C:\Users\Higgins\Desktop\herman video dump"`.
 
 2. **Work out which video it is.** Nick says the step's name at the start of each take ("this is Wire the power, take one"). Otherwise match the transcript against the scripts in `docs/nicks-video-outlines/` and the step list in `src/data/tracks.ts`. If it's still unclear, pull a few frames (`ffmpeg -i "<file>" -vf "fps=1/15,scale=768:-1" frame_%03d.jpg`) and look. If you're still unsure, ask Nick before renaming.
 3. **Rename it** after the step slug (or skill or Explore video), with `_raw` at the end, and the transcript beside it:
@@ -25,19 +27,8 @@ Nick drops each take in `C:\Users\Higgins\Desktop\herman video dump` on the desk
 
 Keep the transcripts short in conversation: read the `.txt` files, don't paste whole transcripts back to Nick.
 
-## One-time setup on the desktop
+## The setup on the desktop
 
-Run these once in PowerShell if `whisper` and `ffmpeg` aren't found:
+`transcribe` is `C:\Users\Higgins\tools\whisper\transcribe.cmd`, which is on the PATH. It runs `transcribe.py` in that folder with the folder's own `.venv`: faster-whisper, the `large-v3` model, on the RTX 2070 with CUDA. The venv uses python.org Python (`py -3.12`), not a uv-downloaded one, because Windows Smart App Control blocked uv Python's unsigned DLLs. For the same reason the script decodes audio with ffmpeg (`winget install Gyan.FFmpeg`) and doesn't use PyAV. Options: `--model` and `--lang en`.
 
-```
-winget install Gyan.FFmpeg
-winget install astral-sh.uv
-uv tool install --python 3.12 openai-whisper --with torch --extra-index-url https://download.pytorch.org/whl/cu124 --index-strategy unsafe-best-match
-uv tool update-shell
-```
-
-Open a new terminal afterwards so the PATH changes take effect. In Git Bash, prepend the tools folder if needed: `export PATH="/c/Users/BigCheese/.local/bin:$PATH"`.
-
-**Check it's on the GPU:** a run with `--device cuda` fails straight away if torch can't see the card. If that happens, the CPU build of torch got installed: run the `uv tool install` line again with `--reinstall`. The 2070 has 8 GB, enough for the `medium` model (the best trade-off for speed and accuracy); `small` is faster if needed.
-
-On the laptop (CPU only), the same commands work with `--model base --device cpu --fp16 False`, just slowly.
+Transcribe only on the desktop: the laptop has no GPU.
